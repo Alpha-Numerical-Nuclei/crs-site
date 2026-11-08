@@ -1,0 +1,27 @@
+---
+// Inner-page hero: breadcrumbs, title, lead and an optional slot (level tabs).
+const { trail = [], title, lead = '', tall = false } = Astro.props;
+---
+<section class:list={['relative bg-ground-alt text-ink border-b border-line overflow-hidden pt-10 md:pt-14', tall ? 'pb-20 md:pb-24' : 'pb-12 md:pb-16']}>
+  <div class="absolute inset-0 opacity-20 pointer-events-none animate-crs-drift" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs><pattern id="pg-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="#2563eb" stroke-width="0.3" /></pattern></defs>
+      <rect width="100" height="100" fill="url(#pg-grid)" />
+    </svg>
+  </div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    {trail.length > 0 && (
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 mb-6 font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle">
+        {trail.map((t, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="opacity-40" aria-hidden="true">/</span>}
+            {i < trail.length - 1 ? <a href={t.href} class="hover:text-accent transition-colors">{t.title}</a> : <span aria-current="page" class="text-accent font-semibold">{t.title}</span>}
+          </li>
+        ))}
+      </ol>
+    )}
+    <h1 class="font-disp font-black uppercase tracking-tight leading-[0.98] text-balance max-w-4xl animate-crs-fade" style="font-size:clamp(30px,4.2vw,58px)">{title}</h1>
+    {lead && <p class="mt-5 text-lg text-ink-muted max-w-2xl leading-relaxed animate-crs-fade">{lead}</p>}
+    <slot />
+  </div>
+</section>

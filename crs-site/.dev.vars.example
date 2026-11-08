@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local `wrangler pages dev`. In production set these in
+# Cloudflare Pages > Settings > Variables and Secrets (RESEND_API_KEY as a secret).
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+MAIL_FROM="CRS Website <enquiries@your-verified-domain.co.uk>"
+MAIL_TO=office@your-domain.co.uk

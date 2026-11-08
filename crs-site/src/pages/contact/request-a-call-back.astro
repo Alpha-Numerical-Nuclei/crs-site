@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site, courses } from '../../lib/data.js';
+---
+<Layout title="Request a Call Back" description="Leave your details and a CRS Training adviser will call you back.">
+  <section class="hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/contact/">Contact</a></li><li>Request a call back</li></ol>
+      <h1>Request a call back</h1>
+      <p class="lead">Leave your number and we'll call you, usually the same working day.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p id="sent" class="hidden target:block mb-6 max-w-xl rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">Thanks, we've got your details and will be in touch shortly.</p>
+      <p id="error" class="hidden target:block mb-6 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">Sorry, that didn't send. Please check your details or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      <!-- Handled by functions/api/ (Cloudflare Pages Function → Resend) -->
+      <form class="form" method="post" action="/api/callback">
+        <label>Name <input name="name" required autocomplete="name" /></label>
+        <label>Phone <input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label>Course of interest
+          <select name="course" id="course">
+            <option value="">Not sure yet</option>
+            {courses.map((c) => <option>{c.navTitle}</option>)}
+          </select>
+        </label>
+        <label>Best time to call
+          <select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select>
+        </label>
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="btn btn-primary" type="submit">Call me back</button>
+        <p class="muted">Prefer to talk now? <a href={site.phoneHref}>{site.phone}</a></p>
+      </form>
+    </div>
+  </section>
+</Layout>
+<script>
+  // Pre-select the course when arriving from a course page (?course=…)
+  const c = new URLSearchParams(location.search).get('course');
+  const sel = document.getElementById('course');
+  if (c && sel) [...sel.options].forEach((o) => { if (o.text === c) o.selected = true; });
+</script>

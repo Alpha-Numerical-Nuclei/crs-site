@@ -1,0 +1,200 @@
+---
+/**
+ * One route file generates every category hub, group hub and course page
+ * from src/data/*.json. URLs match the existing WordPress site exactly.
+ */
+import Layout from '../layouts/Layout.astro';
+import CourseCard from '../components/CourseCard.astro';
+import PageHero from '../components/emergent/PageHero.astro';
+import { Check } from 'lucide-react';
+import {
+  site, courses, categories, allGroups, category, group, course,
+  coursesIn, coursesInGroup, navFor, crumbs, levelsFor, related, url,
+} from '../lib/data.js';
+import wp from '../data/wp-pages.json';
+
+export function getStaticPaths() {
+  const coursePaths = new Set(courses.map((c) => c.path));
+  return [
+    ...categories.filter((c) => !coursePaths.has(c.path)).map((c) => ({ params: { slug: c.path }, props: { kind: 'category' } })),
+    ...allGroups.map((g) => ({ params: { slug: g.path }, props: { kind: 'group' } })),
+    ...courses.map((c) => ({ params: { slug: c.path }, props: { kind: 'course' } })),
+  ];
+}
+
+const { kind } = Astro.props;
+const path = Astro.params.slug;
+const trail = crumbs(path);
+
+let data, title, desc;
+if (kind === 'course') {
+  data = course(path);
+  title = data.title;
+  desc = data.summary;
+} else if (kind === 'group') {
+  data = group(path);
+  title = `${data.title} ${category(data.category).path === 'elearning' ? 'Online Courses' : 'Training Courses'}`;
+  desc = data.blurb;
+} else {
+  data = category(path);
+  title = data.title === 'Instructor Training' ? 'Forklift Instructor Training' : `${data.title} Courses`;
+  desc = data.blurb;
+}
+
+const original = kind === 'course' && site.useOriginalCopy ? wp[path] : null;
+const factLabels ={ duration: 'Duration', delegates: 'Group size', certification: 'Certification', location: 'Location', prerequisites: 'Entry requirements' };
+const levels = kind === 'course' ? levelsFor(data) : [];
+const levelName = (c) => c.path.split('/').pop().replace(/^\w/, (m) => m.toUpperCase());
+const sideList = kind === 'course'
+  ? (data.group ? coursesInGroup(data.group) : coursesIn(data.category))
+  : [];
+const sideTitle = kind === 'course' ? (group(data.group)?.title ?? category(data.category)?.title) : '';
+
+const schema = kind === 'course'
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: data.title,
+      description: data.summary,
+      provider: { '@type': 'Organization', name: site.name, sameAs: 'https://crstraining.co.uk' },
+    }
+  : null;
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, item: `https://crstraining.co.uk${t.href}` })),
+};
+---
+<Layout title={title} description={desc} schema={schema ? [schema, crumbSchema] : crumbSchema}>
+  <PageHero trail={trail} title={title} lead={kind === 'course' ? data.summary : data.blurb} tall={kind === 'course'}>
+    {levels.length > 0 && (
+      <nav class="flex flex-wrap gap-2 mt-8" aria-label="Course level">
+        {levels.map((l) => (
+          <a href={url(l.path)} aria-current={l.path === path ? 'page' : undefined}
+             class="px-5 py-2.5 rounded border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-[current=page]:bg-accent aria-[current=page]:border-accent aria-[current=page]:text-white aria-[current=page]:shadow-md aria-[current=page]:shadow-accent/25">
+            {levelName(l)}
+          </a>
+        ))}
+      </nav>
+    )}
+  </PageHero>
+
+  {kind === 'course' && (
+    <>
+      <div class="max-w-6xl mx-auto px-6">
+        <dl class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] max-sm:grid-cols-2 [&>:last-child:nth-child(odd)]:max-sm:col-span-2 gap-px bg-line border border-line rounded-xl overflow-hidden -mt-10 relative z-10 shadow-xl">
+          {Object.entries(factLabels).filter(([k]) => data.facts?.[k]).map(([k, label]) => (
+            <div class="bg-white px-5 py-4">
+              <dt class="font-mono-crs text-[10px] uppercase tracking-widest text-accent font-semibold mb-1.5">{label}</dt>
+              <dd class="text-sm font-bold text-ink leading-snug">{data.facts[k]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-12 lg:gap-16 py-14 md:py-20 items-start">
+        <article>
+          {original ? <div class="prose-crs" set:html={original.html} /> : data.sections.map((s) => (
+            <section class="py-6 border-b border-line last:border-0 first:pt-0">
+              <h2 class="font-disp font-extrabold uppercase tracking-tight text-xl text-ink mb-4">{s.heading}</h2>
+              {s.table ? (
+                <div class="overflow-x-auto border border-line rounded-xl">
+                  <table class="w-full text-sm text-left">
+                    <thead class="bg-ground-alt"><tr>{s.table[0].map((h) => <th class="px-4 py-3 font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle font-semibold">{h}</th>)}</tr></thead>
+                    <tbody>{s.table.slice(1).map((r) => <tr class="border-t border-line">{r.map((d) => <td class="px-4 py-3 text-ink-muted">{d}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              ) : Array.isArray(s.body) ? (
+                <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                  {s.body.map((b) => <li class="flex items-start gap-2.5 text-ink-muted leading-snug"><Check className="w-4 h-4 text-accent shrink-0 mt-0.5" />{b}</li>)}
+                </ul>
+              ) : (
+                <p class="text-ink-muted leading-relaxed">{s.body}</p>
+              )}
+            </section>
+          ))}
+        </article>
+        <aside class="lg:sticky lg:top-28 space-y-6">
+          <div class="bg-ground-form border border-line-accent rounded-xl p-6 shadow-lg">
+            <p class="font-mono-crs text-xs uppercase tracking-widest text-accent font-semibold mb-2">Book this course</p>
+            <h3 class="font-disp font-bold text-lg text-ink">{data.navTitle}</h3>
+            <a class="block font-disp font-black text-2xl text-ink hover:text-accent transition-colors my-4" href={site.phoneHref}>{site.phone}</a>
+            <a class="block text-center bg-accent text-white font-disp font-extrabold text-xs uppercase tracking-widest px-6 py-4 rounded hover:bg-accent-hover transition-colors shadow-lg shadow-accent/25 mb-3" href={`/contact/request-a-call-back/?course=${encodeURIComponent(data.navTitle)}`}>Request a call back</a>
+            <a class="block text-center bg-white border border-line-input text-ink font-disp font-semibold text-xs uppercase tracking-widest px-6 py-4 rounded hover:bg-slate-100 transition-colors" href="/contact/">Send an enquiry</a>
+          </div>
+          {sideList.length > 1 && (
+            <nav aria-label={`Other ${sideTitle} courses`}>
+              <h4 class="font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle font-semibold mb-3">{sideTitle}</h4>
+              <ul class="border-l-2 border-line">
+                {sideList.map((c) => (
+                  <li><a href={url(c.path)} aria-current={c.path === path ? 'page' : undefined}
+                    class="block -ml-0.5 pl-4 py-1.5 text-sm text-ink-muted border-l-2 border-transparent hover:text-accent transition-colors aria-[current=page]:border-accent aria-[current=page]:text-ink aria-[current=page]:font-bold">{c.navTitle}</a></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </aside>
+      </div>
+      {related(data).length > 0 && (
+        <section class="bg-ground-alt border-t border-line py-16 md:py-20">
+          <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-disp font-extrabold uppercase tracking-tight text-2xl mb-8">Related courses</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{related(data).map((c) => <CourseCard c={c} />)}</div>
+          </div>
+        </section>
+      )}
+    </>
+  )}
+
+  {kind === 'category' && (
+    <section class="py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        {navFor(data).length > 0 ? navFor(data).map((g) => (
+          <div class="[&+&]:mt-14">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="font-mono-crs text-xs uppercase tracking-widest text-accent mb-1 block font-semibold">{data.title}</span>
+                <h2 class="font-disp font-extrabold uppercase tracking-tight text-2xl md:text-3xl">{g.title}</h2>
+                {g.path && <p class="text-ink-subtle text-sm mt-1 max-w-xl">{group(g.path)?.blurb}</p>}
+              </div>
+              {g.path && <a href={url(g.path)} class="text-xs font-bold text-accent hover:underline uppercase tracking-wider">{g.title} overview →</a>}
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{g.items.map((c) => <CourseCard c={c} />)}</div>
+          </div>
+        )) : (
+          <>
+            {data.howItWorks && (
+              <div class="mb-12 p-8 rounded-xl bg-ground-alt border border-line max-w-3xl">
+                <h2 class="font-disp font-extrabold uppercase tracking-tight text-xl mb-4">How our online courses work</h2>
+                <ul class="space-y-2.5">{data.howItWorks.map((h) => <li class="flex items-start gap-2.5 text-ink-muted"><Check className="w-4 h-4 text-accent shrink-0 mt-1" />{h}</li>)}</ul>
+              </div>
+            )}
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {data.groups.map((g) => (
+                <a href={url(g.path)} class="group flex flex-col bg-white border border-line rounded-xl p-6 shadow-sm hover:border-accent hover:shadow-md transition-all">
+                  <h3 class="font-disp font-bold text-lg text-ink mb-2">{g.title}</h3>
+                  <p class="text-sm text-ink-subtle leading-relaxed flex-1">{g.blurb}</p>
+                  <span class="mt-4 text-xs font-bold text-accent uppercase tracking-wider">View →</span>
+                </a>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  )}
+
+  {kind === 'group' && (
+    <section class="py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        {coursesInGroup(path).length > 0 ? (
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{coursesInGroup(path).map((c) => <CourseCard c={c} />)}</div>
+        ) : (
+          <div class="max-w-2xl p-8 rounded-xl bg-ground-alt border border-line">
+            <p class="text-ink-muted leading-relaxed mb-6">{data.blurb} Courses are video-based and completed online at each learner's own pace. Contact us for the current course list and pricing, or to set up a business account.</p>
+            <a class="inline-block bg-accent text-white font-disp font-extrabold text-xs uppercase tracking-widest px-7 py-4 rounded hover:bg-accent-hover transition-colors shadow-lg shadow-accent/25" href="/contact/request-a-call-back/">Ask about {data.title} courses</a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+</Layout>

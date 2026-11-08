@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CourseCard from '../components/CourseCard.astro';
+import PageHero from '../components/emergent/PageHero.astro';
+import { Search } from 'lucide-react';
+import { courses, categories } from '../lib/data.js';
+const cats = categories.filter((c) => courses.some((x) => x.category === c.path));
+const trail = [{ title: 'Home', href: '/' }, { title: 'All Courses', href: '/courses/' }];
+---
+<Layout title="All Training Courses" description="Search every CRS training course: forklift, MEWP, HIAB, towing, first aid, manual handling, fire safety and instructor courses.">
+  <PageHero trail={trail} title="All courses" lead={`${courses.length} courses. Search or filter to find the right one.`} />
+  <section class="py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap gap-3 items-center mb-10">
+        <div class="relative flex-1 basis-72">
+          <Search className="w-4 h-4 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input id="q" type="search" placeholder="Search e.g. reach, refresher, first aid, crane…" aria-label="Search courses"
+            class="w-full bg-ground-alt border border-line-input rounded-lg pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-accent focus:bg-white transition-colors" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="filter px-4 py-2.5 rounded-full border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white" data-f="all" aria-pressed="true">All</button>
+          {cats.map((c) => <button class="filter px-4 py-2.5 rounded-full border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white" data-f={c.path} aria-pressed="false">{c.title}</button>)}
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="list">{courses.map((c) => <CourseCard c={c} />)}</div>
+      <p class="p-10 text-center text-ink-subtle" id="empty" style="display:none">No courses match. Try another term, or <a class="text-accent underline" href="/contact/request-a-call-back/">ask us</a>.</p>
+    </div>
+  </section>
+</Layout>
+<script>
+  const q = document.getElementById('q');
+  const cards = [...document.querySelectorAll('#list [data-card]')];
+  const btns = [...document.querySelectorAll('.filter')];
+  let f = new URLSearchParams(location.search).get('cat') || 'all';
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    cards.forEach((c) => {
+      const show = (f === 'all' || c.dataset.cat === f) && (!term || c.dataset.search.includes(term));
+      c.hidden = !show; if (show) n++;
+    });
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    document.getElementById('empty').style.display = n ? 'none' : 'block';
+  }
+  btns.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f; apply(); }));
+  q.addEventListener('input', apply);
+  apply();
+</script>

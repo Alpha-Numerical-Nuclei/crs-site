@@ -1,0 +1,150 @@
+{
+  "name": "CRS Training Services",
+  "useOriginalCopy": false,
+  "phone": "01594 563 820",
+  "phoneHref": "tel:+441594563820",
+  "base": "Lydney, Gloucestershire",
+  "accreditations": [
+    "ITSSAR approved forklift training",
+    "JAUPT approved Driver CPC provider",
+    "TOPS registered"
+  ],
+  "areas": {
+    "Gloucestershire & Forest of Dean": [
+      "Lydney",
+      "Cinderford",
+      "Coleford",
+      "Gloucester",
+      "Cheltenham",
+      "Stonehouse"
+    ],
+    "Bristol & Somerset": [
+      "Bristol",
+      "Avonmouth",
+      "Yate",
+      "Bath"
+    ],
+    "South Wales & Monmouthshire": [
+      "Chepstow",
+      "Caldicot",
+      "Monmouth",
+      "Newport",
+      "Cardiff",
+      "Port Talbot",
+      "Swansea"
+    ],
+    "Wider area": [
+      "Herefordshire",
+      "Wiltshire"
+    ]
+  },
+  "categories": [
+    {
+      "path": "forklift-training-courses",
+      "title": "Forklift Training",
+      "blurb": "ITSSAR-accredited counterbalance, reach, VNA and telehandler courses, from novice to refresher.",
+      "groups": [
+        {
+          "path": "forklift-training-courses/counterbalance",
+          "title": "Counterbalance",
+          "blurb": "The most common forklift. Novice, experienced, refresher and conversion courses at our Lydney centre."
+        },
+        {
+          "path": "forklift-training-courses/reach",
+          "title": "Reach",
+          "blurb": "Warehouse reach truck courses for every experience level."
+        },
+        {
+          "path": null,
+          "title": "Specialist Trucks",
+          "blurb": ""
+        }
+      ],
+      "navLabel": "Forklift"
+    },
+    {
+      "path": "operator-training",
+      "title": "Operator Training",
+      "blurb": "Lifting equipment, driving, health & safety and fire courses, delivered at our centre or on your site.",
+      "groups": [
+        {
+          "path": "operator-training/mechanical-lifting",
+          "title": "Mechanical Lifting",
+          "blurb": "MEWPs, overhead cranes and lorry-mounted cranes (HIAB)."
+        },
+        {
+          "path": "operator-training/driving",
+          "title": "Driving",
+          "blurb": "Towing, driver assessment, tow tractors, tail lifts, banksman and quad bikes."
+        },
+        {
+          "path": "operator-training/health-safety-training",
+          "title": "Health & Safety",
+          "blurb": "Manual handling, first aid and abrasive wheels."
+        },
+        {
+          "path": "operator-training/fire-risk",
+          "title": "Fire Risk",
+          "blurb": "Fire warden and staff fire awareness training."
+        }
+      ],
+      "navLabel": "Operator"
+    },
+    {
+      "path": "instructor",
+      "title": "Instructor Training",
+      "blurb": "Become an ITSSAR-registered forklift instructor or examiner, or renew your registration.",
+      "groups": [],
+      "navLabel": "Instructor"
+    },
+    {
+      "path": "elearning",
+      "title": "eLearning",
+      "blurb": "Video-based online courses your staff complete at their own pace.",
+      "groups": [
+        {
+          "path": "elearning/elearning-health-and-safety",
+          "title": "Health & Safety",
+          "blurb": "Online health and safety courses covering transport, social care and hospitality."
+        },
+        {
+          "path": "elearning/business-skills",
+          "title": "Business Skills",
+          "blurb": "Online courses to improve productivity and workplace practice."
+        },
+        {
+          "path": "elearning/hospitality",
+          "title": "Hospitality",
+          "blurb": "Online courses for people working in hospitality."
+        },
+        {
+          "path": "elearning/health-and-social-care",
+          "title": "Health & Social Care",
+          "blurb": "Legal and best-practice training to support compliance."
+        },
+        {
+          "path": "elearning/mental-health-and-wellbeing",
+          "title": "Mental Health & Wellbeing",
+          "blurb": "Online courses on mental health awareness and wellbeing at work."
+        }
+      ],
+      "howItWorks": [
+        "Set up a business account to manage your staff",
+        "Buy one or more courses",
+        "Assign courses to staff by email",
+        "Staff create their own login and complete courses at their own pace",
+        "Video-based, can be paused and resumed; some include knowledge checks",
+        "Works on desktop, tablet and mobile"
+      ],
+      "navLabel": "eLearning"
+    },
+    {
+      "path": "tachograph-analysis",
+      "title": "Tachograph Analysis",
+      "blurb": "Data downloads, analysis and compliance reports for haulage operators.",
+      "groups": [],
+      "isService": true,
+      "navLabel": "Tachograph"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, navFor, url } from '../../lib/data.js';
+---
+<Layout title="Site Map" description="Every page on the CRS Training website.">
+  <section class="hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/contact/">Contact</a></li><li>Site map</li></ol>
+      <h1>Site map</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap cards" style="align-items:start">
+      {categories.map((cat) => (
+        <div>
+          <h3><a href={url(cat.path)}>{cat.title}</a></h3>
+          {navFor(cat).map((g) => (
+            <>
+              <p class="eyebrow" style="margin:14px 0 6px">{g.path ? <a href={url(g.path)}>{g.title}</a> : g.title}</p>
+              <ul>{g.items.map((c) => <li><a href={url(c.path)}>{c.navTitle}</a></li>)}</ul>
+            </>
+          ))}
+          {!navFor(cat).length && <ul>{cat.groups.map((g) => <li><a href={url(g.path)}>{g.title}</a></li>)}</ul>}
+        </div>
+      ))}
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/courses/">All courses</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/contact/request-a-call-back/">Request a call back</a></li>
+          <li><a href="/contact/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects — old/footer URLs → canonical URLs (301 keeps SEO)
+/driving/                    /operator-training/driving/                                    301
+/driving                     /operator-training/driving/                                    301
+/about/                      /contact/about/                                                301
+/about                       /contact/about/                                                301
+/manual-handling-course/     /operator-training/health-safety-training/manual-handling-course/ 301
+/manual-handling-course      /operator-training/health-safety-training/manual-handling-course/ 301
+/health-safety-training/     /operator-training/health-safety-training/                     301
+/health-safety-training      /operator-training/health-safety-training/                     301

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/data.js';
+import Hero from '../components/emergent/Hero.astro';
+import Marquee from '../components/emergent/Marquee.astro';
+import Courses from '../components/emergent/Courses.astro';
+import Delivery from '../components/emergent/Delivery.astro';
+import Reviews from '../components/emergent/Reviews.astro';
+import EnquiryForm from '../components/emergent/EnquiryForm.jsx';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'CRS Training Services Ltd',
+  description: 'ITSSAR accredited forklift truck and workplace safety training provider established 2004.',
+  telephone: '+44 1594 563820',
+  url: 'https://crstraining.co.uk/',
+  areaServed: ['Bristol', 'Gloucestershire', 'Forest of Dean', 'South Wales', 'Newport', 'Monmouthshire'],
+};
+---
+<Layout
+  title="Forklift Truck Training Bristol & Gloucestershire"
+  description={`ITSSAR accredited forklift truck training in Bristol, Gloucester, Newport & South Wales since 2004. Counterbalance, reach, instructor & workplace safety courses at our centre or your site. Call ${site.phone}.`}
+  schema={schema}
+>
+  <Hero />
+  <Marquee />
+  <Courses />
+  <Delivery />
+  <Reviews />
+  <EnquiryForm client:visible phone={site.phone} phoneHref={site.phoneHref} />
+</Layout>

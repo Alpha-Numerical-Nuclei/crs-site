@@ -1,0 +1,68 @@
+/* Emergent "Kinetic Technical" design language, ported to Tailwind 4.
+   Tokens were hard-coded hex arbitrary values in the original; they are
+   named here so components can use bg-accent, text-ink, etc. */
+/* Layer order: legacy global.css sits below components/utilities so Tailwind
+   utilities win on restyled pages. Remove the legacy layer once step 5 is done. */
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss";
+@import "@fontsource/archivo/latin-400.css";
+@import "@fontsource/archivo/latin-600.css";
+@import "@fontsource/archivo/latin-700.css";
+@import "@fontsource/archivo/latin-800.css";
+@import "@fontsource/archivo/latin-900.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "./global.css" layer(legacy);
+
+@theme {
+  --font-disp: "Archivo", "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-mono-crs: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-ground-alt: #f8fafc;
+  --color-ground-form: #f0f6ff;
+  --color-ground-image: #eff6ff;
+  --color-line: #e2e8f0;
+  --color-line-input: #cbd5e1;
+  --color-line-accent: #bfdbfe;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+
+  --animate-crs-fade: crs-fade 0.8s 0.45s cubic-bezier(0.2, 0.7, 0, 1) both;
+  --animate-crs-drift: crs-drift 18s ease-in-out infinite alternate;
+  --animate-crs-mq: crs-mq 32s linear infinite;
+}
+
+@keyframes crs-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes crs-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes crs-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-3%,-4%) scale(1.04); } }
+@keyframes crs-mq { to { transform: translateX(-50%); } }
+
+@layer components {
+  .crs-ln { display: block; overflow: hidden; }
+  .crs-ln > span { display: block; animation: crs-up 0.9s cubic-bezier(0.2, 0.7, 0, 1) both; }
+  .crs-ln:nth-child(2) > span { animation-delay: 0.12s; }
+  .crs-ln:nth-child(3) > span { animation-delay: 0.24s; }
+  .crs-stagger-1 { animation: crs-up 0.8s 0.6s cubic-bezier(0.2, 0.7, 0, 1) both; }
+  .crs-stagger-2 { animation: crs-up 0.8s 0.72s cubic-bezier(0.2, 0.7, 0, 1) both; }
+  .crs-stagger-3 { animation: crs-up 0.8s 0.84s cubic-bezier(0.2, 0.7, 0, 1) both; }
+  .crs-mq { display: flex; width: max-content; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crs-ln > span, .animate-crs-fade, .crs-stagger-1, .crs-stagger-2,
+  .crs-stagger-3, .animate-crs-drift, .animate-crs-mq { animation: none !important; }
+}
+
+/* Basic typography for imported WordPress HTML (only used when site.useOriginalCopy is on) */
+@layer components {
+  .prose-crs { max-width: 48rem; color: var(--color-ink-muted); line-height: 1.7; }
+  .prose-crs h2 { font-family: var(--font-disp); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: var(--color-ink); font-size: 1.4rem; margin: 2rem 0 .75rem; }
+  .prose-crs h3 { font-weight: 700; color: var(--color-ink); margin: 1.5rem 0 .5rem; }
+  .prose-crs p { margin: 0 0 1rem; }
+  .prose-crs ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
+  .prose-crs a { color: var(--color-accent); text-decoration: underline; }
+}

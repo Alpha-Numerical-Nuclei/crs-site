@@ -1,0 +1,565 @@
+[
+  {
+    "path": "forklift-training-courses/counterbalance/novice",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/counterbalance",
+    "navTitle": "Counterbalance – Novice",
+    "title": "Novice Counterbalance Forklift Operator Training",
+    "summary": "For people with little or no experience on counterbalance forklifts. Covers the theory, safety knowledge and practical skills needed to operate the machine safely.",
+    "facts": {
+      "duration": "3–5 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR novice certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "None"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "To teach the basic skills and associated job safety knowledge required by operators of industrial forklift trucks." },
+      { "heading": "Who should attend", "body": "Delegates with no previous experience, or limited experience, on the machine type in question." },
+      { "heading": "Duration & ratios", "body": "Typically 3 to 5 days depending on the number of trainees. ITSSAR-accredited lift truck courses are limited to 3 delegates per instructor on one machine, in line with Approved Code of Practice L117." },
+      { "heading": "Theoretical knowledge", "body": ["The need for training and statutory requirements", "Counterbalance principles", "Rated capacities", "Stability and instability", "Operator safety code", "Suitable safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine", "Control familiarisation", "Daily checks and refuelling procedures", "Battery charging and simple battery maintenance", "Basic driving and steering", "Advanced driving and steering", "Load handling and weight assessment", "Stacking and de-stacking procedures", "Bulk stacking and de-stacking exercises", "Stacking and de-stacking corner-locating loads*", "Handling awkward loads", "Vehicle loading and unloading*", "Pre-use check test", "Practical skills test"] },
+      { "heading": "Certification", "body": "Successful delegates receive a novice operator certificate of basic skill and ability, endorsed by ITSSAR with their registration number and recorded on the Trained Operator Passport Scheme (TOPS)." },
+      { "heading": "Pedestrian-operated trucks", "body": "Novice courses are also available for pedestrian-operated lift trucks, with shorter durations. Timings confirmed on request." },
+      { "heading": "Notes", "body": "* Included where applicable to company operations. Delegates receive course handouts to support the theory." }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/counterbalance/experienced",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/counterbalance",
+    "navTitle": "Counterbalance – Experienced",
+    "title": "Experienced Counterbalance Forklift Operator Training",
+    "summary": "For operators who regularly use a counterbalance truck but have never had formal training. Builds on existing experience and leads to a recognised certificate.",
+    "facts": {
+      "duration": "2–3 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR experienced operator certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "Regular use of the truck type; short informal assessment"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Enhance the experience of existing operators with no formal training by teaching basic skill requirements and associated job safety knowledge." },
+      { "heading": "Entry requirements", "body": ["Existing experienced operator who regularly uses the lift truck type in question", "Passes a brief informal assessment to confirm suitability for the course"] },
+      { "heading": "Theoretical knowledge", "body": ["The need to train and statutory requirements", "Counterbalance principles", "Rated capacities", "Stability and instability", "Operator safety code", "Suitable safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine", "Control familiarisation", "Daily checks and refuelling procedures", "Battery charging and simple battery maintenance", "Basic and advanced driving and steering", "Load handling and weight assessment", "Stacking and de-stacking procedures", "Bulk stacking and de-stacking exercises", "Corner-locating loads (where applicable)", "Handling awkward loads", "Vehicle loading and unloading (where applicable)", "Pre-use check test", "Practical skills test"] },
+      { "heading": "Certification", "body": "Experienced operator certificate of basic skill and ability, endorsed by ITSSAR with the delegate's TOPS registration number." },
+      { "heading": "Pedestrian-operated trucks", "body": "Experienced operator courses are also available for pedestrian-operated lift trucks, with shorter durations." }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/counterbalance/refresher",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/counterbalance",
+    "navTitle": "Counterbalance – Refresher",
+    "title": "Counterbalance Forklift Refresher Training",
+    "summary": "A one-day refresher that updates certificated counterbalance operators on skills and safety knowledge, ending with theory and practical tests.",
+    "facts": {
+      "duration": "1 day (5–7.5 hrs)",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR Safety Refresher & Test certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "Existing basic skills certificate on this truck type"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Update the basic skill requirements and related job safety knowledge of existing certificated industrial lift truck operators." },
+      { "heading": "Who should attend", "body": "Operators who already hold, or can show evidence of, basic skills certification on the relevant machine type." },
+      { "heading": "Theoretical content", "body": ["The need for training and statutory requirements", "Counterbalance principles", "Rated capacities", "Stability and instability", "Operator safety code", "Relevant safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine (centre only)", "Control familiarisation (centre only)", "Refresher daily checks and refuelling", "Refresher advanced driving and steering", "Refresher load handling", "Refresher stacking and de-stacking", "Pre-use check test", "Practical skill test"] },
+      { "heading": "Certification", "body": "Safety Refresher and Test certificate of basic skill and ability, endorsed by ITSSAR and recorded on TOPS." }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/counterbalance/conversion",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/counterbalance",
+    "navTitle": "Counterbalance – Conversion",
+    "title": "Counterbalance Conversion Forklift Training",
+    "summary": "For certificated operators moving from another lift truck type (e.g. reach) onto counterbalance.",
+    "facts": {
+      "duration": "1–2 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR novice certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "Existing basic skills certificate on another truck type"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Teach the basic skill requirements and associated job safety knowledge for operators converting from one lift truck type or group to another." },
+      { "heading": "Duration", "body": ["Usually 1 to 2 days depending on group size and the machine being converted from", "Reach to counterbalance: about 1 day", "Counterbalance to reach: up to 2 days"] },
+      { "heading": "Theoretical knowledge", "body": ["Why training is needed and statutory requirements", "Counterbalance principles", "Rated capacities", "Stability and instability", "Operator safety code", "Safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine", "Control familiarisation", "Daily checks and refuelling", "Battery charging and basic maintenance", "Basic and advanced driving and steering", "Load handling and weight assessment", "Stacking and de-stacking, including bulk exercises", "Handling awkward loads", "Vehicle loading and unloading (where applicable)", "Pre-use check test", "Practical skills test"] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/reach/novice",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/reach",
+    "navTitle": "Reach – Novice",
+    "title": "Novice Reach Forklift Operator Training",
+    "summary": "Entry-level reach truck course for people with little or no experience. Classroom theory, safety instruction and hands-on practical training.",
+    "facts": {
+      "duration": "3–5 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR novice certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "None"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Teach the core skills and job-related safety knowledge needed to operate industrial reach trucks." },
+      { "heading": "Who should attend", "body": "Anyone with no previous experience, or only limited experience, on reach trucks." },
+      { "heading": "Theoretical knowledge", "body": ["Training needs and statutory requirements", "Reach truck principles", "Rated capacities", "Stability and instability", "Operator safety code", "Safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine and its controls", "Daily checks and battery charging procedures", "Basic and advanced driving and steering", "Load handling and weight assessment", "Stacking and de-stacking, including bulk work and awkward loads", "Vehicle loading and unloading (where applicable)", "Pre-use check test", "Practical skills test"] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/reach/experienced",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/reach",
+    "navTitle": "Reach – Experienced",
+    "title": "Experienced Reach Truck Operator Training",
+    "summary": "For regular reach truck operators with no formal training. Includes a short informal assessment to confirm suitability.",
+    "facts": {
+      "duration": "2–3 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR experienced operator certificate, recorded on TOPS",
+      "location": "Your site, or Lydney centre",
+      "prerequisites": "Regular use of the truck type; short informal assessment"
+    },
+    "sections": [
+      { "heading": "Entry requirements", "body": ["Existing experienced operator who uses the lift truck type regularly", "Passes a brief informal assessment to confirm suitability"] },
+      { "heading": "Theoretical knowledge", "body": ["Need for training and statutory requirements", "Reach truck principles", "Rated capacities", "Stability and instability", "Operator safety code", "Suitable safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine (centre only)", "Control familiarisation (centre only)", "Daily checks and battery maintenance", "Basic and advanced driving and steering", "Load handling and weight assessment", "Stacking and de-stacking, including bulk exercises", "Handling awkward loads", "Pre-use check test", "Practical skills test"] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/reach/refresher",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/reach",
+    "navTitle": "Reach – Refresher",
+    "title": "Reach Truck Refresher Training",
+    "summary": "One-day refresher for certificated reach truck operators, ending with theory and practical tests.",
+    "facts": {
+      "duration": "1 day (5–7.5 hrs)",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR Safety Refresher & Test certificate, recorded on TOPS",
+      "location": "Your site, or Lydney centre",
+      "prerequisites": "Existing basic skills certificate on this truck type"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Refresh basic skill requirements and related job safety knowledge for existing certificated lift truck operators." },
+      { "heading": "Theory", "body": ["Training requirements and statutory obligations", "Reach truck principles", "Rated capacities", "Stability and instability", "Operator safety code", "Safety films", "Multiple-choice theory test"] },
+      { "heading": "Practical", "body": ["Machine introduction (centre only)", "Control familiarisation (centre only)", "Daily checks", "Advanced driving and steering", "Load handling", "Stacking and de-stacking", "Pre-use check test", "Practical skill test"] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/reach/conversion",
+    "category": "forklift-training-courses",
+    "group": "forklift-training-courses/reach",
+    "navTitle": "Reach – Conversion",
+    "title": "Reach Truck Conversion Training",
+    "summary": "For certificated operators converting onto reach trucks from another type, typically counterbalance.",
+    "facts": {
+      "duration": "1–2 days",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR novice certificate, recorded on TOPS",
+      "location": "Lydney training centre",
+      "prerequisites": "Existing basic skills certificate on another truck type"
+    },
+    "sections": [
+      { "heading": "Duration", "body": ["Typically 1 to 2 days depending on trainee numbers", "Counterbalance to reach: up to two days", "Reach to counterbalance: typically one day"] },
+      { "heading": "Theoretical content", "body": ["The need for training and statutory requirements", "Engineering principles of the machine", "Rated capacities", "Stability and instability", "Operator safety code for the machine type", "Safety films", "Machine-specific multiple-choice theory test"] },
+      { "heading": "Practical skill instruction", "body": ["Introduction to the machine", "Control familiarisation", "Daily checks and battery maintenance", "Driving and steering with and without a load", "Use of additional hydraulic controls", "Load weight assessment and handling", "Stacking and de-stacking, including bulk and cup post pallets", "Pre-use check test", "Practical skill test"] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/very-narrow-aisle",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Very Narrow Aisle (VNA)",
+    "title": "Very Narrow Aisle (VNA) Forklift Training",
+    "summary": "Tailored VNA training for operator-up trucks, adapted to individual and company needs.",
+    "facts": {
+      "duration": "5–22.5 hrs depending on level and group size",
+      "delegates": "1–3",
+      "certification": null,
+      "location": "On site",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": "Build the core operating skills and job-related safety knowledge needed to run a very narrow aisle truck safely and efficiently." },
+      { "heading": "What the course covers", "body": ["Introduction to the truck", "Driving the truck", "Manoeuvring laden and unladen", "Hydraulic controls", "Battery best practice", "Placing and retrieving loads", "Handling awkward loads"] },
+      { "heading": "Durations – VNA Operator Up (F1 & F2)", "table": [["Course", "1 person", "2 people", "3 people"], ["Safety Refresher", "5 hrs", "6.25 hrs", "7.5 hrs"], ["Experienced Operator", "11.25 hrs", "15 hrs", "22.5 hrs"]] }
+    ]
+  },
+  {
+    "path": "forklift-training-courses/telehandler-courses",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Telehandler",
+    "title": "Telehandler Training Courses",
+    "summary": "On-site telehandler training for construction and farming, using your own equipment. Novice, conversion and refresher options.",
+    "facts": {
+      "duration": "Novice 3–5 days · Conversion 1 day · Refresher 1 day",
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": "Your site",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Overview", "body": "Telehandlers combine features of a tractor and a counterbalance forklift. They're common on construction sites and modern farms, where their ability to move heavy loads and lift in difficult conditions boosts productivity." },
+      { "heading": "Course objectives", "body": "Teach the core skills and related job safety knowledge needed to operate a telehandler productively and safely." },
+      { "heading": "Courses offered", "table": [["Course", "Duration"], ["Novice", "3–5 days"], ["Conversion", "1 day"], ["Refresher", "1 day"]] },
+      { "heading": "Novice course for farmers and construction workers", "body": "The 3-day novice course prepares operators to drive and operate a telehandler safely in the workplace, with both theory and practical tests." },
+      { "heading": "Dumper trucks", "body": "Dumper truck training is also available. Contact us for details." }
+    ]
+  },
+  {
+    "path": "operator-training/mechanical-lifting/mewps",
+    "category": "operator-training",
+    "group": "operator-training/mechanical-lifting",
+    "navTitle": "MEWPs",
+    "title": "MEWP Training – Scissor Lifts, Booms & Cherry Pickers",
+    "summary": "Safety and operating skills for mobile elevating work platforms: static and mobile booms, vertical platforms and scissor lifts.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3",
+      "certification": "Individual certificate plus ID card listing permitted MEWP categories",
+      "location": "Your site, or our centre",
+      "prerequisites": "Novices, or operators with no formal training"
+    },
+    "sections": [
+      { "heading": "Course content", "body": ["Health and safety legislation", "Basic MEWP types and specifications", "Safe working loads", "Outriggers and stabilisers", "Travelling in operational mode", "Main duties of the operator", "Safety precautions", "Daily operational checks", "Required safety equipment", "Barriers and signs"] },
+      { "heading": "Practical training", "body": ["Setting up the MEWP", "Travelling with the MEWP", "Positioning the platform at height", "Emergency lowering procedures", "Inspection and servicing", "Theory test", "Practical assessment"] },
+      { "heading": "Machine options", "body": ["Scissor lifts", "Telescopic boom", "Cherry picker"] }
+    ]
+  },
+  {
+    "path": "operator-training/mechanical-lifting/overhead-crane-training",
+    "category": "operator-training",
+    "group": "operator-training/mechanical-lifting",
+    "navTitle": "Overhead Crane",
+    "title": "Overhead Crane Training",
+    "summary": "Trains operators to use overhead cranes safely and competently. Delivered on your own site, ideal for manufacturing facilities.",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": "Certificate on successful completion (ITSSAR-aligned)",
+      "location": "Your site",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Learning outcomes", "body": ["Operate the crane safely following the manufacturer's handbook", "Understand the relevant Approved Codes of Practice", "Competent use of crane controls and hoist", "Estimate load weights and centres of gravity", "Use correct crane signals and communication", "Identify lifting equipment types and uses", "Apply suitable slinging methods, accounting for lift angles", "Isolate faulty equipment and report faults", "Protect loads from damage in transit", "Plan a lift from start to finish"] },
+      { "heading": "Training methods", "body": ["Hands-on practical skill development", "Tutorial sessions", "Practical assessment", "Written test"] }
+    ]
+  },
+  {
+    "path": "operator-training/mechanical-lifting/hiab",
+    "category": "operator-training",
+    "group": "operator-training/mechanical-lifting",
+    "navTitle": "HIAB / Lorry Loader",
+    "title": "HIAB – Lorry Mounted Crane Training",
+    "summary": "Safe and efficient operation of lorry mounted cranes (commonly called HIAB). Theory, machine handling and a practical skills test.",
+    "facts": {
+      "duration": "1 day (novice groups of 2–3: 2 days)",
+      "delegates": "Max 3",
+      "certification": null,
+      "location": "Your site",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course options", "table": [["Course", "Duration"], ["Novice – 1 person", "1 day"], ["Novice – 2 or 3 people", "2 days"], ["Experienced operator (no previous certificate), up to 3", "1 day"], ["Safety refresher", "1 day"]] },
+      { "heading": "Theory", "body": ["Statutory requirements", "Relevant health and safety legislation", "Safe working practice", "Load stability"] },
+      { "heading": "Practical", "body": ["Introduction to the machine", "Operator checks and maintenance", "Practical operating skills test"] },
+      { "heading": "Why training matters", "body": "Lorry loaders can save hours when unloading pallets, but correct training is essential to prevent serious accidents." }
+    ]
+  },
+  {
+    "path": "operator-training/driving/trailer-caravan-be-towing",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Trailer & Caravan (B+E)",
+    "title": "Trailer & Caravan Towing (B+E)",
+    "summary": "Practical training to tow a trailer, caravan, horsebox or boat safely and confidently, including hitching, reversing and handling. Our vehicles, our reversing area.",
+    "facts": {
+      "duration": "1–3 days",
+      "delegates": null,
+      "certification": "[CLIENT TO CONFIRM]",
+      "location": "Our site and vehicles",
+      "prerequisites": "Full Category B licence, aged 17+"
+    },
+    "sections": [
+      { "heading": "Why training matters", "body": "Since December 2021, car licence holders can legally tow trailers up to 3,500kg MAM without a separate test, and DVSA still strongly recommends professional training. Hitching, reversing, snaking and load distribution are where untrained drivers come unstuck." },
+      { "heading": "How training works", "body": ["Training on site using our own vehicles", "Dedicated reversing area for practice", "Coupling, uncoupling and pre-drive checks", "Weight limits, speed limits and the law"] },
+      { "heading": "Course options", "table": [["Option", "Suited to", "Duration"], ["1", "Good at reversing, some trailer experience", "1 day"], ["2", "Confident reversing, limited trailer experience", "2 days"], ["3", "Novice, no trailer experience", "3 days"]] },
+      { "heading": "Before you book", "body": "An assessment lesson is strongly recommended so we can place you on the right option." }
+    ]
+  },
+  {
+    "path": "operator-training/driving/driver-assessment",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Driver Assessment",
+    "title": "Driver Assessment",
+    "summary": "On-site driver assessments for transport operators across the UK. Assessors ride with drivers during a normal working day and finish with a plain-English report.",
+    "facts": {
+      "duration": "One normal working shift",
+      "delegates": "1 driver per assessment",
+      "certification": "DSA-registered assessors; JAUPT-approved Driver CPC provider",
+      "location": "Anywhere in the UK",
+      "prerequisites": "Driver's current licence; relevant driver history"
+    },
+    "sections": [
+      { "heading": "Our approach", "body": "The assessor accompanies the driver in their usual working environment. No vehicle is taken out of service for a test route, and your operation keeps running." },
+      { "heading": "Assessment reports", "body": "Written in plain, easy-to-read language with no complex scoring. Each concludes with a written summary of the driver's ability and attitude." },
+      { "heading": "Before the assessment", "body": ["Provide useful records, e.g. accident history and vehicle misuse incidents", "The driver must produce their current driving licence"] },
+      { "heading": "Driver CPC", "body": "We're approved to deliver Driver CPC and can incorporate many types of training towards it." }
+    ]
+  },
+  {
+    "path": "operator-training/driving/tow-tractor",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Tow Tractor",
+    "title": "Tow Tractor (Tow Tug) Training",
+    "summary": "Tow tractor training for airports, railway stations, event arenas and the automotive industry. Tailored to you and delivered on site, UK-wide.",
+    "facts": {
+      "duration": "1 day (standard)",
+      "delegates": null,
+      "certification": null,
+      "location": "Your site, UK-wide",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Areas covered", "body": ["Health and safety", "Vehicle instruments and controls", "Daily inspections", "Driving techniques", "Power sources: battery and diesel", "Reversing", "Coupling and uncoupling trailers"] },
+      { "heading": "Courses offered", "body": ["Novice", "Experienced", "Refresher", "Conversion"] }
+    ]
+  },
+  {
+    "path": "operator-training/driving/tail-lift",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Tail Lift",
+    "title": "Tail Lift Training",
+    "summary": "For new and experienced users: tail lift controls, routine maintenance, fault diagnosis and basic repairs.",
+    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "sections": [
+      { "heading": "Course overview", "body": ["Tail lift controls", "Routine maintenance requirements", "Fault diagnosis", "Basic repair procedures", "Correct working practices"] },
+      { "heading": "Equipment covered", "body": ["Tail lifts", "Roller shutters", "Decks"] }
+    ]
+  },
+  {
+    "path": "operator-training/driving/banksman",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Banksman",
+    "title": "Banksman Training",
+    "summary": "Guiding reversing vehicles safely in confined areas: hazards, hand signals and the differences between articulated and rigid vehicles.",
+    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site, or our centre", "prerequisites": null, "online": true },
+    "sections": [
+      { "heading": "Learning outcomes", "body": ["The risks posed by reversing vehicles", "Communicating with standard hand signals", "The banksman's responsibilities", "Relevant Highway Code guidance", "Suitable clothing for the role"] },
+      { "heading": "Online option", "body": "An online version of this course is also available." }
+    ]
+  },
+  {
+    "path": "operator-training/driving/quad-bike-training-course",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Quad Bike / ATV",
+    "title": "Quad Bike (ATV) Training",
+    "summary": "For anyone who rides a quad bike or ATV at work: safe operation, risk awareness and legal requirements.",
+    "facts": {
+      "duration": "1–2 days, approx. 9am–4:30pm",
+      "delegates": null,
+      "certification": "Certificate on completion",
+      "location": "On site",
+      "prerequisites": "None (experienced course: must already ride an ATV)"
+    },
+    "sections": [
+      { "heading": "Suitable for", "body": ["Farmers and farm workers", "Forestry", "Golf courses", "Parks and gardens", "Leisure activities", "Outdoor shows and events"] },
+      { "heading": "Course content", "body": ["Legal requirements and safe practice", "Identifying risks", "Clothing, gloves, footwear and headwear", "Understanding accidents", "Controls and instruments", "Daily and pre-start checks", "Fault finding", "Driving over varied ground and slopes", "Hill starts", "Route planning", "Towing considerations", "Public road requirements", "Loading and unloading from another vehicle"] },
+      { "heading": "What you'll need", "body": ["Appropriate PPE", "Two passport photographs", "A quad bike"] }
+    ]
+  },
+  {
+    "path": "operator-training/health-safety-training/manual-handling-course",
+    "category": "operator-training",
+    "group": "operator-training/health-safety-training",
+    "navTitle": "Manual Handling",
+    "title": "Manual Handling Training",
+    "summary": "One-day course on safe lifting, carrying, pushing and pulling. Reduces injuries, improves productivity and meets your legal duty to train staff.",
+    "facts": {
+      "duration": "1 day",
+      "delegates": "Up to 10",
+      "certification": "Certificate of attendance",
+      "location": "Your site, or our centre",
+      "prerequisites": "None"
+    },
+    "sections": [
+      { "heading": "Why it matters", "body": "Poor manual handling is linked to around a third of workplace injuries. Employers are legally required to train anyone who lifts, carries, pushes or pulls as part of their job." },
+      { "heading": "Legislation covered", "body": ["Manual Handling Operations Regulations 1992", "Health and Safety at Work etc. Act 1974", "RIDDOR reporting", "PPE at Work Regulations 1992"] },
+      { "heading": "Risk factors (TILE)", "body": ["The task", "Individual capability", "The load", "The working environment"] },
+      { "heading": "Course content", "body": ["Common injuries and their causes", "Risk assessment and risk reduction", "Ergonomic approaches", "Kinetic lifting principles", "Practical technique using your own daily tasks"] }
+    ]
+  },
+  {
+    "path": "operator-training/health-safety-training/first-aid",
+    "category": "operator-training",
+    "group": "operator-training/health-safety-training",
+    "navTitle": "First Aid",
+    "title": "First Aid Training",
+    "summary": "HSE-approved First Aid at Work, refresher and one-day Emergency First Aid courses, run regularly at our Lydney base.",
+    "facts": {
+      "duration": "Emergency First Aid: 1 day (9:00–3:30)",
+      "delegates": null,
+      "certification": "HSE-approved certificate, valid 3 years",
+      "location": "Lydney centre",
+      "prerequisites": "Refresher: valid First Aid certificate",
+      "online": true
+    },
+    "sections": [
+      { "heading": "Legal requirement", "body": "All UK employers must provide adequate first aid provision for their employees." },
+      { "heading": "First Aid at Work – content", "body": ["Aims and principles of first aid", "Preventing cross infection", "Resuscitation and CPR", "Managing the unconscious casualty", "Assessing and treating shock", "Epilepsy"] },
+      { "heading": "Refresher courses", "body": "For holders of a valid First Aid at Work certificate. If your certificate has expired, you'll need the full course." },
+      { "heading": "Emergency First Aid", "body": ["Covers general first aid plus forklift-related incidents", "1 day, 9:00–3:30, at our Lydney base", "Tea and coffee included", "We recommend at least two trained people per company"] },
+      { "heading": "Online option", "body": "An online Emergency First Aid at Work annual refresher is also available." }
+    ]
+  },
+  {
+    "path": "operator-training/abrasive-wheel-safety-training",
+    "category": "operator-training",
+    "group": "operator-training/health-safety-training",
+    "navTitle": "Abrasive Wheels",
+    "title": "Abrasive Wheel Safety Training",
+    "summary": "Nearly half of abrasive wheel accidents come from operator error or unsafe systems of work. This course covers legislation, mounting, inspection and safe use.",
+    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site, or our centre", "prerequisites": null, "online": true },
+    "sections": [
+      { "heading": "Course content", "body": ["Legal duties under PUWER 1998 and HSWA 1974", "Employer and employee responsibilities", "Hazards and precautions, including hand-arm vibration", "Wheel markings and their meaning", "Correct mounting and balancing", "Inspection and testing: who, how and how often", "Safe operation, maintenance and storage", "Selecting and inspecting PPE", "Risk assessments and method statements", "Test paper and review"] },
+      { "heading": "Who needs it", "body": "All operators who use any type of abrasive wheel, and their employers." }
+    ]
+  },
+  {
+    "path": "operator-training/fire-risk/fire-warden",
+    "category": "operator-training",
+    "group": "operator-training/fire-risk",
+    "navTitle": "Fire Warden / Marshal",
+    "title": "Fire Warden (Fire Marshal) Training",
+    "summary": "Prepares staff to lead evacuations, sweep the building, take the roll call and promote fire safety day to day.",
+    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "sections": [
+      { "heading": "The role", "body": "A fire warden checks the building is clear, takes a roll call at the assembly point and makes sure no one re-enters until it's declared safe." },
+      { "heading": "Duties covered", "body": ["Developing and applying emergency procedures", "Monitoring fire risk controls", "Raising fire safety awareness", "Instructing colleagues on emergency response", "Leading fire drills and evacuations", "Accounting for everyone", "Assisting people during an emergency"] }
+    ]
+  },
+  {
+    "path": "operator-training/fire-risk/staff-basic-fire-training",
+    "category": "operator-training",
+    "group": "operator-training/fire-risk",
+    "navTitle": "Staff Fire Awareness",
+    "title": "Staff Basic Fire Training",
+    "summary": "Foundational fire safety for all employees, helping employers meet their duty to train staff for fire emergencies.",
+    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "sections": [
+      { "heading": "Course content", "body": ["Employer duties for fire training", "Building and using a fire action plan", "How fires start and spread", "Choosing the right extinguisher for each fire type"] },
+      { "heading": "Tailored to your industry", "body": "We cover the fundamentals and, where possible, focus on fire risks specific to your sector." }
+    ]
+  },
+  {
+    "path": "instructor/instructional-techniques",
+    "category": "instructor",
+    "group": null,
+    "navTitle": "Instructional Techniques",
+    "title": "Instructional Techniques & Methods",
+    "summary": "For prospective instructors who want to plan and deliver structured theory and practical training in the workplace.",
+    "facts": {
+      "duration": "5 days",
+      "delegates": null,
+      "certification": "ITSSAR accredited, externally monitored",
+      "location": "Lydney centre, or your site",
+      "prerequisites": "Qualified operator / qualified in the discipline taught"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": ["Explain health and safety requirements for the discipline", "Explain training recommendations", "Describe instructional techniques, including basic task analysis", "Demonstrate the required operating standard", "Write structured lesson plans", "Deliver a structured classroom lesson", "Deliver a structured practical session", "Produce clear, concise reports"] },
+      { "heading": "Course content", "body": ["Instructor role and responsibilities", "Learning incentives and methods", "Principles of instruction", "Lesson planning", "Classroom delivery and Q&A technique", "Training aids", "Teaching by demonstration", "Running practical sessions", "Assessment methods", "Report writing", "Preparing syllabuses and programmes"] },
+      { "heading": "Assessment & materials", "body": "Continuous assessment throughout. Delegates receive the current ITSSAR compendium and additional training aids." }
+    ]
+  },
+  {
+    "path": "instructor/forklift-examiner-course",
+    "category": "instructor",
+    "group": null,
+    "navTitle": "Forklift Instructor / Examiner",
+    "title": "Forklift Instructor & Examiner Course",
+    "summary": "For experienced, qualified lift truck operators who want to train and test operators to the L117 standard and join the ITSSAR register.",
+    "facts": {
+      "duration": "10 days",
+      "delegates": null,
+      "certification": "Entry on the ITSSAR instructor/examiner register, certificate and ID card",
+      "location": "Lydney centre, or your site",
+      "prerequisites": "Workplace forklift experience; refresher & test within 6 months (we can arrange)"
+    },
+    "sections": [
+      { "heading": "Course aim", "body": "Qualify prospective instructors to teach and test operators, in theory and practice, to the standard in HSC Approved Code of Practice L117 'Rider Operated Lift Trucks – Operator Training'." },
+      { "heading": "Learning objectives", "body": ["Health and safety legislation for lift trucks and work equipment", "Training recommendations", "Instructional techniques and methods", "Operating ability to the required standard", "Deliver a structured classroom lesson", "Deliver a practical demonstration and practical session", "Apply the Basic Skills Test", "Write a concise report with recommendations"] },
+      { "heading": "Assessment & materials", "body": "Continuous assessment throughout. Delegates receive the ITSSAR compendium and additional resources." }
+    ]
+  },
+  {
+    "path": "instructor/examiner-refresher-course",
+    "category": "instructor",
+    "group": null,
+    "navTitle": "Examiner Refresher",
+    "title": "Instructor / Examiner Refresher Course",
+    "summary": "Re-qualifies ITSSAR-registered instructors to keep teaching and testing lift truck operators to the L117 standard.",
+    "facts": {
+      "duration": "3–5 days",
+      "delegates": null,
+      "certification": "Re-entry on the ITSSAR register, new certificate and ID card",
+      "location": "Lydney centre, or your site",
+      "prerequisites": "Current ITSSAR registration (6-month grace period)"
+    },
+    "sections": [
+      { "heading": "Course objectives", "body": ["Health and safety law for lift trucks and work equipment", "Training recommendations", "Instructional techniques", "Required operating standard", "Classroom lesson, practical demonstration and practical session", "Basic skills testing principles", "Clear, concise reporting"] },
+      { "heading": "Entry requirements", "body": "You must still be registered. ITSSAR allows a 6-month grace period after the expiry date on your certificate and ID card." }
+    ]
+  },
+  {
+    "path": "instructor/forklift-direct-entry",
+    "category": "instructor",
+    "group": null,
+    "navTitle": "Direct Entry (RTITB/NPORS/AITT)",
+    "title": "Direct Entry for RTITB, NPORS & AITT Instructors",
+    "summary": "Already a registered forklift instructor with another body? Transfer to the ITSSAR register.",
+    "facts": {
+      "duration": "5 days",
+      "delegates": null,
+      "certification": "Entry on the ITSSAR register, certificate and ID card",
+      "location": "Lydney centre, or your site",
+      "prerequisites": "Current RTITB, NPORS or AITT instructor registration"
+    },
+    "sections": [
+      { "heading": "Course aim", "body": "Train existing registered instructors in the methods ITSSAR recognises for teaching and testing lift truck operators, following L117." },
+      { "heading": "Course objectives", "body": ["Health and safety at work for lift trucks", "Training recommendations", "Instructional techniques", "Required operating standard", "Classroom lesson, demonstration and practical session", "Basic skills test principles", "Clear, concise reporting"] }
+    ]
+  },
+  {
+    "path": "tachograph-analysis",
+    "category": "tachograph-analysis",
+    "group": null,
+    "navTitle": "Tachograph Analysis",
+    "title": "Tachograph Analysis",
+    "summary": "We download, analyse and report on your tachograph data so you stay compliant with DVSA drivers' hours and record-keeping rules.",
+    "facts": {
+      "duration": "Weekly, fortnightly or monthly",
+      "delegates": "Fleets of 1–20 vehicles",
+      "certification": null,
+      "location": "Gloucester, Bristol, Avonmouth, Newport, Hereford",
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "The service", "body": ["Download your tachograph data", "Analyse the data", "Produce reports, delivered in hard copy"] },
+      { "heading": "What we pick up", "body": ["Missing driver cards", "Missing mileage", "Working Time Directive compliance", "Drivers' hours infringements"] },
+      { "heading": "Transport consultancy", "body": "Correct driver and vehicle paperwork shortens roadside DVSA checks and protects contracts and reputation. Led by Clive Skinner, our consultancy also works with the local Traffic Commissioner to help operators fix compliance issues." },
+      { "heading": "Free quotation", "body": "No-obligation quotes for operators with 1 to 20 vehicles." }
+    ]
+  }
+]

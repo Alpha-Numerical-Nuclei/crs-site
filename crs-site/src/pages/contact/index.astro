@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site, courses } from '../../lib/data.js';
+---
+<Layout title="Contact Us" description={`Contact CRS Training Services on ${site.phone} or send an enquiry about any course.`}>
+  <section class="hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li>Contact</li></ol>
+      <h1>Contact us</h1>
+      <p class="lead">Call <a href={site.phoneHref} style="color:var(--accent)">{site.phone}</a>. Out of hours, send the form below and we'll call you back.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p id="sent" class="hidden target:block mb-6 max-w-xl rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">Thanks, we've got your details and will be in touch shortly.</p>
+      <p id="error" class="hidden target:block mb-6 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">Sorry, that didn't send. Please check your details or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      <!-- Handled by functions/api/ (Cloudflare Pages Function → Resend) -->
+      <form class="form" method="post" action="/api/enquiry">
+        <label>Name <input name="name" required autocomplete="name" /></label>
+        <label>Company <input name="company" autocomplete="organization" /></label>
+        <label>Phone <input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" /></label>
+        <label>Course
+          <select name="course">
+            <option value="">Not sure / general enquiry</option>
+            {courses.map((c) => <option>{c.navTitle}</option>)}
+          </select>
+        </label>
+        <label>Number of delegates <input name="delegates" type="number" min="1" /></label>
+        <label>Message <textarea name="message" rows="5"></textarea></label>
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</Layout>
