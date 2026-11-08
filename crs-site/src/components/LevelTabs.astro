@@ -1,0 +1,36 @@
+---
+// Novice / Experienced / Refresher / Conversion tabs for levelled courses.
+// Each level is still its own page (own URL, title, meta, schema). Astro's
+// ClientRouter (enabled on these pages via <Layout router>) swaps between them
+// without a full reload. This component's script only ships where it renders.
+import { url } from '../lib/data.js';
+const { levels, current } = Astro.props;
+const levelName = (c) => c.path.split('/').pop().replace(/^\w/, (m) => m.toUpperCase());
+---
+<nav class="flex flex-wrap gap-2 mt-8" aria-label="Course level">
+  {levels.map((l) => (
+    <a href={url(l.path)} data-level-tab data-astro-prefetch="hover" aria-current={l.path === current ? 'page' : undefined}
+       class="px-5 py-2.5 rounded border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-[current=page]:bg-accent aria-[current=page]:border-accent aria-[current=page]:text-white aria-[current=page]:shadow-md aria-[current=page]:shadow-accent/25">
+      {levelName(l)}
+    </a>
+  ))}
+</nav>
+
+<script>
+  // Only level tabs use client-side navigation; every other link does a normal page load
+  // (otherwise the router would fetch pages that have no router, then reload them anyway).
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (a && !a.hasAttribute('data-level-tab')) a.setAttribute('data-astro-reload', '');
+  }, true);
+
+  // Keep the reader's scroll position when switching level, instead of jumping to the top.
+  let keepY = null;
+  document.addEventListener('astro:before-preparation', (e) => {
+    keepY = e.sourceElement?.closest?.('[data-level-tab]') ? window.scrollY : null;
+  });
+  document.addEventListener('astro:after-swap', () => {
+    if (keepY !== null) window.scrollTo({ top: keepY, behavior: 'instant' });
+    keepY = null;
+  });
+</script>

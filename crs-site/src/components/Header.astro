@@ -15,6 +15,7 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold te
     </a>
 
     <nav class="hidden xl:flex items-center ml-auto" aria-label="Main">
+      <a class={linkCls} href="/" aria-current={isHome ? 'page' : undefined}>Home</a>
       {categories.map((cat) => {
         const cols = navFor(cat);
         if (cat.isService || (!cols.length && !cat.groups.length)) {
@@ -70,6 +71,7 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold te
 </header>
 
 <nav id="mnav" class="hidden xl:hidden fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-white px-6 pt-3 pb-28" aria-label="Mobile">
+  <a href="/" aria-current={isHome ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">Home</a>
   {categories.map((cat) => {
     const cols = navFor(cat);
     return (
@@ -97,15 +99,22 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold te
 </nav>
 
 <script>
-  const b = document.querySelector(".js-burger");
-  const m = document.getElementById('mnav');
-  b?.addEventListener('click', () => {
-    const open = m.classList.toggle('hidden') === false;
-    b.setAttribute('aria-expanded', String(open));
-    b.querySelector('.icon-open').classList.toggle('hidden', open);
-    b.querySelector('.icon-close').classList.toggle('hidden', !open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
+  // Runs on first load, and again after client-side swaps (course level tabs),
+  // because the swap replaces the header markup.
+  function initMenu() {
+    const b = document.querySelector('.js-burger');
+    const m = document.getElementById('mnav');
+    document.body.style.overflow = '';
+    b?.addEventListener('click', () => {
+      const open = m.classList.toggle('hidden') === false;
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('.icon-open').classList.toggle('hidden', open);
+      b.querySelector('.icon-close').classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+  }
+  initMenu();
+  document.addEventListener('astro:after-swap', initMenu);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.activeElement instanceof HTMLElement) document.activeElement.blur();
   });
