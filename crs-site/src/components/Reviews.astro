@@ -1,0 +1,22 @@
+---
+// Section of Google review cards. Renders nothing when there are no reviews.
+import ReviewCard from './ReviewCard.astro';
+const { reviews = [], title = 'What our customers say', showLink = true, eyebrow = 'Google reviews', tone = 'white' } = Astro.props;
+const cols = reviews.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : reviews.length === 2 ? 'md:grid-cols-2' : 'max-w-2xl';
+---
+{reviews.length > 0 && (
+  <section class:list={['py-16 md:py-24 border-t border-line text-ink', tone === 'alt' ? 'bg-ground-alt' : 'bg-white']}>
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono-crs text-xs uppercase tracking-widest text-accent mb-2 block font-semibold">{eyebrow}</span>
+          <h2 class="font-disp font-extrabold uppercase tracking-tight text-3xl md:text-4xl">{title}</h2>
+        </div>
+        {showLink && <a href="/testimonials/" class="text-xs font-bold text-accent hover:underline uppercase tracking-wider">See all testimonials →</a>}
+      </div>
+      <div class:list={['grid gap-6', cols]}>
+        {reviews.map((r) => <ReviewCard review={r} />)}
+      </div>
+    </div>
+  </section>
+)}

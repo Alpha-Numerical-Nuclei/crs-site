@@ -5,7 +5,8 @@ import Hero from '../components/emergent/Hero.astro';
 import Marquee from '../components/emergent/Marquee.astro';
 import Courses from '../components/emergent/Courses.astro';
 import Delivery from '../components/emergent/Delivery.astro';
-import Reviews from '../components/emergent/Reviews.astro';
+import Reviews from '../components/Reviews.astro';
+import { homeReviews } from '../lib/reviews.js';
 import EnquiryForm from '../components/emergent/EnquiryForm.jsx';
 
 const schema = {
@@ -26,7 +27,7 @@ const schema = {
   <Hero />
   <Marquee />
   <Courses />
+  <Reviews reviews={homeReviews} title="Trusted by local employers" />
   <Delivery />
-  <Reviews />
   <EnquiryForm client:visible phone={site.phone} phoneHref={site.phoneHref} />
 </Layout>

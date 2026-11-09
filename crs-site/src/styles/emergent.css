@@ -1,9 +1,6 @@
 /* Emergent "Kinetic Technical" design language, ported to Tailwind 4.
    Tokens were hard-coded hex arbitrary values in the original; they are
    named here so components can use bg-accent, text-ink, etc. */
-/* Layer order: legacy global.css sits below components/utilities so Tailwind
-   utilities win on restyled pages. Remove the legacy layer once step 5 is done. */
-@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
 @import "@fontsource/archivo/latin-400.css";
 @import "@fontsource/archivo/latin-600.css";
@@ -13,7 +10,6 @@
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
-@import "./global.css" layer(legacy);
 
 @theme {
   --font-disp: "Archivo", "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
@@ -36,6 +32,13 @@
   --animate-crs-mq: crs-mq 32s linear infinite;
 }
 
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-disp); color: var(--color-ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  /* Room for the fixed mobile call bar (Footer.astro, hidden from sm up) */
+  @media (width < 40rem) { body { padding-bottom: 52px; } }
+}
+
 @keyframes crs-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
 @keyframes crs-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes crs-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-3%,-4%) scale(1.04); } }
@@ -52,9 +55,28 @@
   .crs-mq { display: flex; width: max-content; }
 }
 
+/* Mobile menu (Header.astro): panel fades/slides down, items rise in sequence,
+   accordions expand smoothly where the browser supports animating to height:auto. */
+@layer components {
+  .mnav {
+    opacity: 0; transform: translateY(-8px); visibility: hidden;
+    transition: opacity .2s ease, transform .3s cubic-bezier(0.2, 0.7, 0, 1), visibility 0s linear .3s;
+  }
+  .mnav[data-open] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .mnav > * { opacity: 0; transform: translateY(10px); transition: opacity .25s ease, transform .4s cubic-bezier(0.2, 0.7, 0, 1); }
+  .mnav[data-open] > * { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i, 0) * 35ms); }
+  :root { interpolate-size: allow-keywords; }
+  .mnav details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .3s cubic-bezier(0.2, 0.7, 0, 1), content-visibility .3s allow-discrete;
+  }
+  .mnav details[open]::details-content { block-size: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .crs-ln > span, .animate-crs-fade, .crs-stagger-1, .crs-stagger-2,
   .crs-stagger-3, .animate-crs-drift, .animate-crs-mq { animation: none !important; }
+  .mnav, .mnav > *, .mnav details::details-content { transition: none !important; }
 }
 
 /* Basic typography for imported WordPress HTML (only used when site.useOriginalCopy is on) */

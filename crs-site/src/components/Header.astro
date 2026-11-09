@@ -5,13 +5,12 @@ const current = Astro.url.pathname;
 const isHome = current === '/';
 const isIn = (p) => current.startsWith(url(p));
 const bookHref = isHome ? '#enquiry' : '/contact/request-a-call-back/';
-const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold text-[11px] uppercase tracking-widest text-ink-subtle hover:text-accent focus-visible:text-accent transition-colors aria-[current=page]:text-accent';
+const linkCls = 'inline-flex items-center gap-1 h-20 px-2 whitespace-nowrap font-disp font-bold text-[11px] uppercase tracking-wider text-ink-subtle hover:text-accent focus-visible:text-accent transition-colors aria-[current=page]:text-accent';
 ---
 <header class="bg-white border-b border-line sticky top-0 z-50 text-ink">
-  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center gap-4">
+  <div class="max-w-7xl min-[1600px]:max-w-[90rem] mx-auto px-6 h-20 flex items-center gap-4">
     <a href="/" class="flex items-center gap-3 shrink-0" aria-label="CRS Training Services – home">
       <img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-11 w-auto" width="120" height="44" />
-      <span class="hidden 2xl:block font-mono-crs text-[10px] tracking-widest text-accent uppercase">Forklift &amp; Plant Safety</span>
     </a>
 
     <nav class="hidden xl:flex items-center ml-auto" aria-label="Main">
@@ -55,29 +54,32 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold te
         );
       })}
       <a class={linkCls} href="/courses/" aria-current={current === '/courses/' ? 'page' : undefined}>All Courses</a>
+      <a class={linkCls} href="/testimonials/" aria-current={current === '/testimonials/' ? 'page' : undefined}>Testimonials</a>
+      <a class={linkCls} href="/contact/about/" aria-current={current === '/contact/about/' ? 'page' : undefined}>About</a>
       <a class={linkCls} href="/contact/" aria-current={current === '/contact/' ? 'page' : undefined}>Contact</a>
     </nav>
 
     <div class="flex items-center gap-4 ml-auto xl:ml-4">
-      <a href={site.phoneHref} class="hidden 2xl:flex items-center gap-2 text-xs font-bold text-ink hover:text-accent transition-colors whitespace-nowrap">
+      <a href={site.phoneHref} class="hidden min-[1600px]:flex items-center gap-2 text-xs font-bold text-ink hover:text-accent transition-colors whitespace-nowrap">
         <Phone className="w-4 h-4 text-accent" /> {site.phone}
       </a>
       <a href={bookHref} class="hidden sm:inline-block bg-accent text-white font-disp font-bold text-xs uppercase tracking-wider px-5 py-3 rounded hover:bg-accent-hover transition-colors shadow-sm whitespace-nowrap">Book Course</a>
-      <button class="js-burger xl:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
-        <Menu className="w-6 h-6 icon-open" /><X className="w-6 h-6 icon-close hidden" />
+      <button class="js-burger group/b relative xl:hidden w-10 h-10 -mr-2 grid place-items-center" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <Menu className="col-start-1 row-start-1 w-6 h-6 transition duration-300 ease-out group-aria-expanded/b:opacity-0 group-aria-expanded/b:rotate-90 group-aria-expanded/b:scale-75 motion-reduce:transition-none" />
+        <X className="col-start-1 row-start-1 w-6 h-6 text-accent opacity-0 -rotate-90 scale-75 transition duration-300 ease-out group-aria-expanded/b:opacity-100 group-aria-expanded/b:rotate-0 group-aria-expanded/b:scale-100 motion-reduce:transition-none" />
       </button>
     </div>
   </div>
 </header>
 
-<nav id="mnav" class="hidden xl:hidden fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-white px-6 pt-3 pb-28" aria-label="Mobile">
-  <a href="/" aria-current={isHome ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">Home</a>
-  {categories.map((cat) => {
+<nav id="mnav" class="mnav xl:hidden fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-white px-6 pt-3 pb-28" aria-label="Mobile">
+  <a href="/" style="--i:0" aria-current={isHome ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">Home</a>
+  {categories.map((cat, i) => {
     const cols = navFor(cat);
     return (
-      <details class="border-b border-line group/m">
-        <summary class="flex items-center justify-between py-4 font-disp font-extrabold uppercase tracking-wider text-sm cursor-pointer list-none">
-          {cat.title}<ChevronDown className="w-4 h-4 text-accent transition-transform group-open/m:rotate-180" />
+      <details class="border-b border-line group/m" style={`--i:${i + 1}`}>
+        <summary class="flex items-center justify-between py-4 font-disp font-extrabold uppercase tracking-wider text-sm cursor-pointer list-none group-open/m:text-accent transition-colors">
+          {cat.title}<ChevronDown className="w-4 h-4 text-accent transition-transform duration-300 group-open/m:rotate-180 motion-reduce:transition-none" />
         </summary>
         <ul class="pb-3 pl-2">
           <li><a href={url(cat.path)} class="block py-2 text-sm font-bold text-accent">Overview →</a></li>
@@ -92,30 +94,44 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-3 font-disp font-bold te
       </details>
     );
   })}
-  {[['/courses/', 'All Courses'], ['/contact/', 'Contact'], ['/contact/about/', 'About']].map(([href, label]) => (
-    <a href={href} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm">{label}</a>
+  {[['/courses/', 'All Courses'], ['/testimonials/', 'Testimonials'], ['/contact/about/', 'About'], ['/contact/', 'Contact']].map(([href, label], i) => (
+    <a href={href} style={`--i:${categories.length + 1 + i}`} aria-current={current === href ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">{label}</a>
   ))}
-  <a href={bookHref} class="mt-6 block text-center bg-accent text-white font-disp font-bold text-xs uppercase tracking-wider px-5 py-4 rounded">Book Course</a>
+  <a href={bookHref} style={`--i:${categories.length + 5}`} class="mt-6 block text-center bg-accent text-white font-disp font-bold text-xs uppercase tracking-wider px-5 py-4 rounded">Book Course</a>
 </nav>
 
 <script>
+  // Mobile menu. The open/close animation is CSS (.mnav in emergent.css), driven by
+  // [data-open] on the panel and aria-expanded on the button.
+  const getEls = () => ({ b: document.querySelector('.js-burger'), m: document.getElementById('mnav') });
+
+  function setMenu(open) {
+    const { b, m } = getEls();
+    if (!b || !m) return;
+    m.toggleAttribute('data-open', open);
+    b.setAttribute('aria-expanded', String(open));
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
   // Runs on first load, and again after client-side swaps (course level tabs),
   // because the swap replaces the header markup.
   function initMenu() {
-    const b = document.querySelector('.js-burger');
-    const m = document.getElementById('mnav');
+    const { b, m } = getEls();
     document.body.style.overflow = '';
-    b?.addEventListener('click', () => {
-      const open = m.classList.toggle('hidden') === false;
-      b.setAttribute('aria-expanded', String(open));
-      b.querySelector('.icon-open').classList.toggle('hidden', open);
-      b.querySelector('.icon-close').classList.toggle('hidden', !open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
+    b?.addEventListener('click', () => setMenu(b.getAttribute('aria-expanded') !== 'true'));
+    // Close after choosing a link (matters for same-page anchors like #enquiry).
+    m?.addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('a')) setMenu(false); });
   }
   initMenu();
   document.addEventListener('astro:after-swap', initMenu);
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    if (e.key !== 'Escape') return;
+    const { b } = getEls();
+    if (b?.getAttribute('aria-expanded') === 'true') { setMenu(false); b.focus(); }
+    else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   });
+  // Close if the window grows to the desktop layout.
+  matchMedia('(min-width: 80rem)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 </script>

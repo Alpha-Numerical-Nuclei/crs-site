@@ -7,6 +7,8 @@ import Layout from '../layouts/Layout.astro';
 import CourseCard from '../components/CourseCard.astro';
 import PageHero from '../components/emergent/PageHero.astro';
 import LevelTabs from '../components/LevelTabs.astro';
+import Reviews from '../components/Reviews.astro';
+import { reviewsForCourse, reviewsTagged } from '../lib/reviews.js';
 import { Check } from 'lucide-react';
 import {
   site, courses, categories, allGroups, category, group, course,
@@ -49,6 +51,9 @@ const sideList = kind === 'course'
   ? (data.group ? coursesInGroup(data.group) : coursesIn(data.category))
   : [];
 const sideTitle = kind === 'course' ? (group(data.group)?.title ?? category(data.category)?.title) : '';
+// Category hub sections: only groups that actually contain courses (eLearning groups have none,
+// so that hub falls through to its group cards + "how it works" block).
+const hubGroups = kind === 'category' ? navFor(data).filter((g) => g.items.length > 0) : [];
 
 const schema = kind === 'course'
   ? {
@@ -125,6 +130,7 @@ const crumbSchema = {
           )}
         </aside>
       </div>
+      <Reviews reviews={reviewsForCourse(path)} />
       {related(data).length > 0 && (
         <section class="bg-ground-alt border-t border-line py-16 md:py-20">
           <div class="max-w-6xl mx-auto px-6">
@@ -139,7 +145,7 @@ const crumbSchema = {
   {kind === 'category' && (
     <section class="py-14 md:py-20">
       <div class="max-w-6xl mx-auto px-6">
-        {navFor(data).length > 0 ? navFor(data).map((g) => (
+        {hubGroups.length > 0 ? hubGroups.map((g) => (
           <div class="[&+&]:mt-14">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
@@ -173,6 +179,8 @@ const crumbSchema = {
       </div>
     </section>
   )}
+
+  {kind === 'category' && <Reviews reviews={reviewsTagged(path)} title="What learners say" tone="alt" />}
 
   {kind === 'group' && (
     <section class="py-14 md:py-20">

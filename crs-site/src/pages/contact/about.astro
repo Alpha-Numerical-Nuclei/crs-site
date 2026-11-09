@@ -1,29 +1,51 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/emergent/PageHero.astro';
+import { Check, MapPin } from 'lucide-react';
 import { site } from '../../lib/data.js';
+import { btnPrimary, btnSecondary, eyebrow } from '../../lib/ui.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }, { title: 'About', href: '/contact/about/' }];
+const accreditations = [
+  'ITSSAR (Independent Training Standards Scheme and Register) approved forklift training',
+  'JAUPT approved training provider for Driver CPC',
+  'Approved Training Provider for the Royal Forest of Dean College',
+];
 ---
 <Layout title="About Us" description="CRS Training Services: ITSSAR-approved forklift training and JAUPT-approved Driver CPC provider based in Lydney, Gloucestershire.">
-  <section class="hero">
-    <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/contact/">Contact</a></li><li>About</li></ol>
-      <h1>About CRS Training Services</h1>
-      <p class="lead">A one-stop shop for workplace skills: forklift, operator, driving, health & safety and instructor training.</p>
+  <PageHero trail={trail} title="About CRS Training Services" lead="A one-stop shop for workplace skills: forklift, operator, driving, health & safety and instructor training." />
+
+  <section class="bg-white py-16 md:py-24 border-b border-line">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <p class={`${eyebrow} mb-2`}>Why CRS</p>
+        <h2 class="font-disp font-extrabold uppercase tracking-tight leading-tight mb-6" style="font-size:clamp(28px,3.4vw,44px)">One provider, one invoice</h2>
+        <p class="text-ink-muted text-lg leading-relaxed">Courses are competitively priced, tailored to your business and scheduled around your operation. Book all your training with us and receive a single invoice, cutting admin time and cost.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/courses/" class={btnPrimary}>Browse courses</a>
+          <a href="/contact/" class={btnSecondary}>Contact us</a>
+        </div>
+      </div>
+      <div class="p-8 bg-ground-alt border border-line rounded-xl shadow-sm">
+        <p class={`${eyebrow} mb-4`}>Accreditations</p>
+        <ul class="space-y-3">
+          {accreditations.map((a) => <li class="flex items-start gap-3 text-ink-muted"><Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />{a}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap prose">
-      <h2>One provider, one invoice</h2>
-      <p>Courses are competitively priced, tailored to your business and scheduled around your operation. Book all your training with us and receive a single invoice, cutting admin time and cost.</p>
-      <h2>Accreditations</h2>
-      <ul class="ticks">
-        <li>ITSSAR (Independent Training Standards Scheme and Register) approved forklift training</li>
-        <li>JAUPT approved training provider for Driver CPC</li>
-        <li>Approved Training Provider for the Royal Forest of Dean College</li>
-      </ul>
-      <h2>Areas we cover</h2>
-      {Object.entries(site.areas).map(([region, towns]) => (
-        <p><strong>{region}:</strong> {towns.join(', ')}</p>
-      ))}
+
+  <section class="bg-ground-alt py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class={`${eyebrow} mb-2`}>Coverage</p>
+      <h2 class="font-disp font-extrabold uppercase tracking-tight text-3xl md:text-4xl mb-10 flex items-center gap-3">Areas we cover</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {Object.entries(site.areas).map(([region, towns]) => (
+          <div class="p-6 bg-white border border-line rounded-xl shadow-sm">
+            <div class="flex items-center gap-2 font-mono-crs text-xs uppercase tracking-widest text-accent font-semibold mb-3"><MapPin className="w-4 h-4" />{region}</div>
+            <p class="text-sm text-ink-muted leading-relaxed">{towns.join(', ')}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>

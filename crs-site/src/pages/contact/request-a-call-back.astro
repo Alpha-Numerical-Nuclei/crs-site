@@ -1,36 +1,45 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/emergent/PageHero.astro';
+import FormStatus from '../../components/emergent/FormStatus.astro';
+import ContactAside from '../../components/emergent/ContactAside.astro';
 import { site, courses } from '../../lib/data.js';
+import { inputCls, labelCls, btnPrimary, eyebrow } from '../../lib/ui.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }, { title: 'Request a call back', href: '/contact/request-a-call-back/' }];
 ---
 <Layout title="Request a Call Back" description="Leave your details and a CRS Training adviser will call you back.">
-  <section class="hero">
-    <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/contact/">Contact</a></li><li>Request a call back</li></ol>
-      <h1>Request a call back</h1>
-      <p class="lead">Leave your number and we'll call you, usually the same working day.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <p id="sent" class="hidden target:block mb-6 max-w-xl rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">Thanks, we've got your details and will be in touch shortly.</p>
-      <p id="error" class="hidden target:block mb-6 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">Sorry, that didn't send. Please check your details or call <a href={site.phoneHref}>{site.phone}</a>.</p>
-      <!-- Handled by functions/api/ (Cloudflare Pages Function → Resend) -->
-      <form class="form" method="post" action="/api/callback">
-        <label>Name <input name="name" required autocomplete="name" /></label>
-        <label>Phone <input name="phone" type="tel" required autocomplete="tel" /></label>
-        <label>Course of interest
-          <select name="course" id="course">
-            <option value="">Not sure yet</option>
-            {courses.map((c) => <option>{c.navTitle}</option>)}
-          </select>
-        </label>
-        <label>Best time to call
-          <select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select>
-        </label>
-        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <button class="btn btn-primary" type="submit">Call me back</button>
-        <p class="muted">Prefer to talk now? <a href={site.phoneHref}>{site.phone}</a></p>
-      </form>
+  <PageHero trail={trail} title="Request a call back" lead="Leave your number and we'll call you, usually the same working day." />
+  <section class="bg-ground-form py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-10 items-start">
+      <div class="bg-white border border-line-accent rounded-2xl p-8 md:p-10 shadow-xl">
+        <p class={`${eyebrow} mb-2`}>Call back</p>
+        <h2 class="font-disp font-extrabold uppercase text-2xl md:text-3xl tracking-tight mb-8">We'll ring you</h2>
+        <FormStatus />
+        <!-- Handled by functions/api/callback.js (Cloudflare Pages Function → Resend) -->
+        <form class="space-y-6" method="post" action="/api/callback">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><label for="cb-name" class={labelCls}>Name *</label><input id="cb-name" name="name" required autocomplete="name" class={inputCls} /></div>
+            <div><label for="cb-phone" class={labelCls}>Phone *</label><input id="cb-phone" name="phone" type="tel" required autocomplete="tel" class={inputCls} /></div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label for="course" class={labelCls}>Course of interest</label>
+              <select name="course" id="course" class={inputCls}>
+                <option value="">Not sure yet</option>
+                {courses.map((c) => <option>{c.navTitle}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="cb-time" class={labelCls}>Best time to call</label>
+              <select id="cb-time" name="time" class={inputCls}><option>Any time</option><option>Morning</option><option>Afternoon</option></select>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute -left-[9999px]"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class={`${btnPrimary} w-full`} type="submit">Call me back</button>
+          <p class="text-sm text-ink-subtle text-center">Prefer to talk now? <a class="text-accent font-bold hover:underline" href={site.phoneHref}>{site.phone}</a></p>
+        </form>
+      </div>
+      <ContactAside showCallback={false} />
     </div>
   </section>
 </Layout>

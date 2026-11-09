@@ -6,7 +6,8 @@ import { ClientRouter } from 'astro:transitions';
 import { site } from '../lib/data.js';
 
 // router: enable client-side page swaps (used by course level tabs only)
-const { title, description = '', schema = null, router = false } = Astro.props;
+// ctaBand: set false on pages that render their own bottom CTA band
+const { title, description = '', schema = null, router = false, ctaBand = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://crstraining.co.uk');
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Forklift & Operator Training, Gloucestershire`;
 ---
@@ -26,9 +27,9 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Forklift &
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded focus:font-bold" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer ctaBand={ctaBand} />
   </body>
 </html>

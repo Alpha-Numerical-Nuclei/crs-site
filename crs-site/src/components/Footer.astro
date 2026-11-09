@@ -3,14 +3,15 @@ import { Phone, MapPin, Check } from 'lucide-react';
 import { site, categories, navFor, url } from '../lib/data.js';
 const cols = categories.filter((c) => ['forklift-training-courses', 'operator-training', 'instructor'].includes(c.path));
 const isHome = Astro.url.pathname === '/';
+const { ctaBand = true } = Astro.props;
 const company = [
-  ['/courses/', 'All courses'], ['/elearning/', 'eLearning'], ['/tachograph-analysis/', 'Tachograph analysis'],
+  ['/courses/', 'All courses'], ['/testimonials/', 'Testimonials'], ['/elearning/', 'eLearning'], ['/tachograph-analysis/', 'Tachograph analysis'],
   ['/contact/about/', 'About'], ['/contact/', 'Contact'], ['/contact/request-a-call-back/', 'Request a call back'], ['/contact/site-map/', 'Site map'],
 ];
 const h4 = 'text-white font-disp font-bold text-sm uppercase tracking-wider mb-4';
 const link = 'hover:text-white transition-colors';
 ---
-{!isHome && (
+{!isHome && ctaBand && (
   <section class="bg-accent text-white">
     <div class="max-w-6xl mx-auto px-6 py-12 flex flex-wrap items-center justify-between gap-6">
       <div>

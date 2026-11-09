@@ -1,36 +1,46 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/emergent/PageHero.astro';
+import FormStatus from '../../components/emergent/FormStatus.astro';
+import ContactAside from '../../components/emergent/ContactAside.astro';
 import { site, courses } from '../../lib/data.js';
+import { inputCls, labelCls, btnPrimary, eyebrow } from '../../lib/ui.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }];
 ---
 <Layout title="Contact Us" description={`Contact CRS Training Services on ${site.phone} or send an enquiry about any course.`}>
-  <section class="hero">
-    <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Home</a></li><li>Contact</li></ol>
-      <h1>Contact us</h1>
-      <p class="lead">Call <a href={site.phoneHref} style="color:var(--accent)">{site.phone}</a>. Out of hours, send the form below and we'll call you back.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <p id="sent" class="hidden target:block mb-6 max-w-xl rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800" role="status">Thanks, we've got your details and will be in touch shortly.</p>
-      <p id="error" class="hidden target:block mb-6 max-w-xl rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">Sorry, that didn't send. Please check your details or call <a href={site.phoneHref}>{site.phone}</a>.</p>
-      <!-- Handled by functions/api/ (Cloudflare Pages Function → Resend) -->
-      <form class="form" method="post" action="/api/enquiry">
-        <label>Name <input name="name" required autocomplete="name" /></label>
-        <label>Company <input name="company" autocomplete="organization" /></label>
-        <label>Phone <input name="phone" type="tel" required autocomplete="tel" /></label>
-        <label>Email <input name="email" type="email" autocomplete="email" /></label>
-        <label>Course
-          <select name="course">
-            <option value="">Not sure / general enquiry</option>
-            {courses.map((c) => <option>{c.navTitle}</option>)}
-          </select>
-        </label>
-        <label>Number of delegates <input name="delegates" type="number" min="1" /></label>
-        <label>Message <textarea name="message" rows="5"></textarea></label>
-        <div aria-hidden="true" style="position:absolute;left:-9999px"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
-        <button class="btn btn-primary" type="submit">Send enquiry</button>
-      </form>
+  <PageHero trail={trail} title="Contact us" lead={`Call ${site.phone}. Out of hours, send the form below and we'll call you back.`} />
+  <section class="bg-ground-form py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-10 items-start">
+      <div class="bg-white border border-line-accent rounded-2xl p-8 md:p-10 shadow-xl">
+        <p class={`${eyebrow} mb-2`}>Send an enquiry</p>
+        <h2 class="font-disp font-extrabold uppercase text-2xl md:text-3xl tracking-tight mb-8">Tell us what you need</h2>
+        <FormStatus />
+        <!-- Handled by functions/api/enquiry.js (Cloudflare Pages Function → Resend) -->
+        <form class="space-y-6" method="post" action="/api/enquiry">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><label for="c-name" class={labelCls}>Name *</label><input id="c-name" name="name" required autocomplete="name" class={inputCls} /></div>
+            <div><label for="c-company" class={labelCls}>Company</label><input id="c-company" name="company" autocomplete="organization" class={inputCls} /></div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div><label for="c-phone" class={labelCls}>Phone *</label><input id="c-phone" name="phone" type="tel" required autocomplete="tel" class={inputCls} /></div>
+            <div><label for="c-email" class={labelCls}>Email</label><input id="c-email" name="email" type="email" autocomplete="email" class={inputCls} /></div>
+          </div>
+          <div class="grid md:grid-cols-[1fr_200px] gap-6">
+            <div>
+              <label for="c-course" class={labelCls}>Course</label>
+              <select id="c-course" name="course" class={inputCls}>
+                <option value="">Not sure / general enquiry</option>
+                {courses.map((c) => <option>{c.navTitle}</option>)}
+              </select>
+            </div>
+            <div><label for="c-delegates" class={labelCls}>Delegates</label><input id="c-delegates" name="delegates" type="number" min="1" class={inputCls} /></div>
+          </div>
+          <div><label for="c-message" class={labelCls}>Message</label><textarea id="c-message" name="message" rows="5" class={inputCls}></textarea></div>
+          <div aria-hidden="true" class="absolute -left-[9999px]"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button class={`${btnPrimary} w-full`} type="submit">Send enquiry</button>
+        </form>
+      </div>
+      <ContactAside />
     </div>
   </section>
 </Layout>
