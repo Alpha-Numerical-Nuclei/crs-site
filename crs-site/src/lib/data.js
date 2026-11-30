@@ -31,6 +31,37 @@ export function navFor(cat) {
   return buckets;
 }
 
+/* ---------- Site navigation (site.json "nav") ----------
+ * The menu follows the client's proposed page structure (CRS Website Site Map v1),
+ * independent of URL folders, so URLs stay unchanged while each course appears
+ * in exactly one place. Checked at build time below. */
+export const nav = site.nav;
+export const companyNav = site.companyNav;
+
+/** Title for any page path used in the nav: course, group or category. */
+export const titleFor = (path) => course(path)?.navTitle ?? group(path)?.title ?? category(path)?.title;
+
+/** The top-level nav section a page sits under (null for company pages). */
+export function sectionOf(path) {
+  return nav.find((s) => s.path === path || s.columns.some((col) => col.path === path || col.items.includes(path))) ?? null;
+}
+
+// Build-time guard: every nav entry resolves, and every course is listed exactly once.
+{
+  const seen = new Map();
+  for (const s of nav) {
+    const paths = [s.path, ...s.columns.flatMap((c) => [c.path, ...c.items])].filter(Boolean);
+    for (const p of paths) {
+      if (!titleFor(p)) throw new Error(`site.json nav: "${p}" is not a course, group or category`);
+    }
+    for (const p of s.columns.flatMap((c) => c.items)) seen.set(p, (seen.get(p) ?? 0) + 1);
+  }
+  const dupes = [...seen].filter(([, n]) => n > 1).map(([p]) => p);
+  const missing = courses.map((c) => c.path).filter((p) => !seen.has(p) && !nav.some((s) => s.path === p));
+  if (dupes.length) throw new Error(`site.json nav: listed more than once: ${dupes.join(', ')}`);
+  if (missing.length) throw new Error(`site.json nav: courses missing from the menu: ${missing.join(', ')}`);
+}
+
 export function crumbs(path) {
   const parts = path.split('/');
   const out = [{ title: 'Home', href: '/' }];

@@ -3,7 +3,15 @@
   "useOriginalCopy": false,
   "phone": "01594 563 820",
   "phoneHref": "tel:+441594563820",
-  "base": "Lydney, Gloucestershire",
+  "address": [
+    "Unit 3, Princess Royal Industrial Estate",
+    "Whitecroft Road",
+    "Bream",
+    "Gloucestershire",
+    "GL15 4SU"
+  ],
+  "addressNote": "Address from the client's email signature (30 Nov 2026). Confirm before launch.",
+  "base": "Forest of Dean",
   "accreditations": [
     "ITSSAR approved forklift training",
     "TOPS registered"
@@ -50,12 +58,12 @@
         },
         {
           "path": "forklift-training-courses/reach",
-          "title": "Reach",
+          "title": "Reach & Straddle",
           "blurb": "Warehouse reach truck courses for every experience level."
         },
         {
           "path": null,
-          "title": "Specialist Trucks",
+          "title": "Other Lift Trucks",
           "blurb": ""
         }
       ],
@@ -64,16 +72,16 @@
     {
       "path": "operator-training",
       "title": "Operator Training",
-      "blurb": "Lifting equipment, driving, health & safety and fire courses, delivered at our centre or on your site.",
+      "blurb": "Lifting and crane, driving and vehicle, health and safety and fire courses, at our centre or on your site.",
       "groups": [
         {
           "path": "operator-training/mechanical-lifting",
-          "title": "Mechanical Lifting",
-          "blurb": "MEWPs, overhead cranes and lorry-mounted cranes (HIAB)."
+          "title": "Lifting & Crane",
+          "blurb": "MEWPs (scissor lifts and cherry pickers), overhead cranes and lorry loaders (HIAB)."
         },
         {
           "path": "operator-training/driving",
-          "title": "Driving",
+          "title": "Driving & Vehicles",
           "blurb": "Towing, driver assessment, tow tractors, tail lifts, banksman and quad bikes."
         },
         {
@@ -138,5 +146,178 @@
       "isService": true,
       "navLabel": "Tachograph"
     }
-  ]
+  ],
+  "nav": [
+    {
+      "title": "Forklift Training",
+      "label": "Forklift",
+      "path": "forklift-training-courses",
+      "blurb": "ITSSAR-accredited lift truck training, from novice to refresher and conversion.",
+      "columns": [
+        {
+          "title": "Counterbalance",
+          "path": "forklift-training-courses/counterbalance",
+          "items": [
+            "forklift-training-courses/counterbalance/novice",
+            "forklift-training-courses/counterbalance/experienced",
+            "forklift-training-courses/counterbalance/refresher",
+            "forklift-training-courses/counterbalance/conversion"
+          ]
+        },
+        {
+          "title": "Reach & Straddle",
+          "path": "forklift-training-courses/reach",
+          "items": [
+            "forklift-training-courses/reach/novice",
+            "forklift-training-courses/reach/experienced",
+            "forklift-training-courses/reach/refresher",
+            "forklift-training-courses/reach/conversion"
+          ]
+        },
+        {
+          "title": "Warehouse Trucks",
+          "items": [
+            "forklift-training-courses/very-narrow-aisle"
+          ]
+        },
+        {
+          "title": "Specialist Trucks",
+          "items": [
+            "forklift-training-courses/telehandler-courses"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lifting & Crane",
+      "label": "Lifting & Crane",
+      "path": "operator-training/mechanical-lifting",
+      "blurb": "MEWPs, overhead cranes and lorry loaders, trained on your equipment or ours.",
+      "columns": [
+        {
+          "title": "Lifting & Crane",
+          "items": [
+            "operator-training/mechanical-lifting/mewps",
+            "operator-training/mechanical-lifting/overhead-crane-training",
+            "operator-training/mechanical-lifting/hiab"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Other Courses",
+      "label": "Other Courses",
+      "path": "operator-training",
+      "blurb": "Driving, site safety, health and safety and fire courses.",
+      "columns": [
+        {
+          "title": "Driving & Vehicles",
+          "items": [
+            "operator-training/driving/tow-tractor",
+            "operator-training/driving/trailer-caravan-be-towing",
+            "operator-training/driving/quad-bike-training-course",
+            "operator-training/driving/driver-assessment",
+            "operator-training/driving/tail-lift"
+          ]
+        },
+        {
+          "title": "Site Safety",
+          "items": [
+            "operator-training/driving/banksman",
+            "operator-training/abrasive-wheel-safety-training"
+          ]
+        },
+        {
+          "title": "Health, Safety & Fire",
+          "items": [
+            "operator-training/health-safety-training/manual-handling-course",
+            "operator-training/health-safety-training/first-aid",
+            "operator-training/fire-risk/fire-warden",
+            "operator-training/fire-risk/staff-basic-fire-training"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "eLearning",
+      "label": "eLearning",
+      "path": "elearning",
+      "blurb": "Video-based online courses your staff complete at their own pace.",
+      "columns": [
+        {
+          "title": "Online courses",
+          "items": [
+            "elearning/elearning-health-and-safety",
+            "elearning/business-skills",
+            "elearning/hospitality",
+            "elearning/health-and-social-care",
+            "elearning/mental-health-and-wellbeing"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tachograph Analysis",
+      "label": "Tachograph",
+      "path": "tachograph-analysis",
+      "columns": []
+    }
+  ],
+  "companyNav": [
+    [
+      "/contact/about/",
+      "About us"
+    ],
+    [
+      "/testimonials/",
+      "Testimonials"
+    ],
+    [
+      "/contact/",
+      "Contact"
+    ],
+    [
+      "/contact/request-a-call-back/",
+      "Request a call back"
+    ],
+    [
+      "/contact/site-map/",
+      "Site map"
+    ]
+  ],
+  "faqs": [
+    {
+      "q": "Where does the training take place?",
+      "a": "At our training centre in Bream, in the Forest of Dean, or at your own premises. We regularly train on customers' sites across Gloucestershire, Bristol and South Wales, using your own trucks and equipment."
+    },
+    {
+      "q": "If successful, will my certificate be nationally recognised?",
+      "a": "All forklift training courses delivered by CRS Training are accredited by ITSSAR (Independent Training Standards Scheme and Register), one of the recognised accrediting bodies. Certificates are recorded on the Trained Operator Passport Scheme (TOPS)."
+    },
+    {
+      "q": "How soon will I receive my certificate?",
+      "a": "Upon successful completion of your training course, we aim to get certificates processed and out to you within 7 to 10 working days."
+    },
+    {
+      "q": "What is the maximum number of people per course?",
+      "a": "The maximum on any forklift course is three delegates per instructor. Course length depends on group size: for example, a novice course is around 3 days for one person, 4 days for two and 5 days for three."
+    },
+    {
+      "q": "Can I drive different types of forklift once I have my certificate?",
+      "a": "Your certificate covers the truck type you trained on. To operate a different type you will need a conversion course, which usually takes one to two days depending on the truck you are converting from."
+    },
+    {
+      "q": "Do I need to bring my own PPE?",
+      "a": "You will need to wear steel toe-capped footwear. All other PPE will be supplied by CRS."
+    },
+    {
+      "q": "Will food be provided?",
+      "a": "Tea and coffee are provided. Please bring your own lunch, or ask us about places to eat near the training centre."
+    },
+    {
+      "q": "Do you offer online courses?",
+      "a": "Yes. Our eLearning courses are video-based and completed online at each learner's own pace. Businesses can buy courses and assign them to staff from one account. See our eLearning pages for the full list."
+    }
+  ],
+  "faqsNote": "Migrated from crstraining.co.uk/faqs (Driver CPC questions removed as obsolete). The location and certificate answers are new, from the client brief and email signature. The food answer was reworded because the old one mentioned an on-site restaurant at the previous venue. Client to confirm."
 }

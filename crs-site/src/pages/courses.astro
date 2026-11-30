@@ -1,48 +1,56 @@
 ---
+// All courses: text search plus section filters (the same sections as the main menu).
+// Search matches titles, summaries and ITSSAR category codes (e.g. "B1", "M3").
 import Layout from '../layouts/Layout.astro';
 import CourseCard from '../components/CourseCard.astro';
-import PageHero from '../components/emergent/PageHero.astro';
+import PageHero from '../components/PageHero.astro';
 import { Search } from 'lucide-react';
-import { courses, categories } from '../lib/data.js';
-const cats = categories.filter((c) => courses.some((x) => x.category === c.path));
-const trail = [{ title: 'Home', href: '/' }, { title: 'All Courses', href: '/courses/' }];
+import { courses, nav, sectionOf } from '../lib/data.js';
+const sections = nav.filter((s) => courses.some((c) => sectionOf(c.path) === s));
+const trail = [{ title: 'Home', href: '/' }, { title: 'All courses', href: '/courses/' }];
+const chip = 'filter h-10 px-4 rounded-full border border-line-input bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand transition-colors cursor-pointer aria-pressed:bg-brand aria-pressed:border-brand aria-pressed:text-white';
 ---
-<Layout title="All Training Courses" description="Search every CRS training course: forklift, MEWP, HIAB, towing, first aid, manual handling, fire safety and more.">
-  <PageHero trail={trail} title="All courses" lead={`${courses.length} courses. Search or filter to find the right one.`} />
-  <section class="py-14 md:py-20">
+<Layout title="All Training Courses" description="Search every CRS training course: forklift, lifting and crane, plant, driving, first aid, manual handling, fire safety and more.">
+  <PageHero trail={trail} title="All courses" lead={`${courses.length} courses. Search by name or category code, or filter by type.`} />
+  <section class="py-14 md:py-20 bg-ground-alt">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-wrap gap-3 items-center mb-10">
-        <div class="relative flex-1 basis-72">
-          <Search className="w-4 h-4 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input id="q" type="search" placeholder="Search e.g. reach, refresher, first aid, crane…" aria-label="Search courses"
-            class="w-full bg-ground-alt border border-line-input rounded-lg pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-accent focus:bg-white transition-colors" />
+      <div class="flex flex-col gap-4 mb-10">
+        <div class="relative max-w-xl">
+          <label for="q" class="sr-only">Search courses</label>
+          <Search className="w-5 h-5 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+          <input id="q" type="search" placeholder="e.g. reach, refresher, B1, first aid, crane" autocomplete="off"
+            class="w-full h-13 bg-white border border-line-input rounded-full pl-12 pr-5 text-base text-ink focus:outline-2 focus:outline-brand focus:outline-offset-1" />
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button class="filter px-4 py-2.5 rounded-full border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white" data-f="all" aria-pressed="true">All</button>
-          {cats.map((c) => <button class="filter px-4 py-2.5 rounded-full border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white" data-f={c.path} aria-pressed="false">{c.title}</button>)}
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by course type">
+          <button type="button" class={chip} data-f="all" aria-pressed="true">All</button>
+          {sections.map((s) => <button type="button" class={chip} data-f={s.path} aria-pressed="false">{s.title}</button>)}
         </div>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="list">{courses.map((c) => <CourseCard c={c} />)}</div>
-      <p class="p-10 text-center text-ink-subtle" id="empty" style="display:none">No courses match. Try another term, or <a class="text-accent underline" href="/contact/request-a-call-back/">ask us</a>.</p>
+      <p id="count" class="text-sm text-ink-subtle mb-4" aria-live="polite"></p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="list">{courses.map((c) => <CourseCard c={c} section={sectionOf(c.path)?.path} />)}</div>
+      <p class="p-10 text-center text-ink-muted" id="empty" hidden>No courses match. Try another term, or <a class="text-accent underline underline-offset-4" href="/contact/#book">ask us</a>.</p>
     </div>
   </section>
 </Layout>
 <script>
-  const q = document.getElementById('q');
-  const cards = [...document.querySelectorAll('#list [data-card]')];
-  const btns = [...document.querySelectorAll('.filter')];
-  let f = new URLSearchParams(location.search).get('cat') || 'all';
+  const q = document.getElementById('q') as HTMLInputElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#list [data-card]')];
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const params = new URLSearchParams(location.search);
+  let f = params.get('type') || 'all';
+  if (params.get('q')) q.value = params.get('q')!;
   function apply() {
     const term = q.value.trim().toLowerCase();
     let n = 0;
     cards.forEach((c) => {
-      const show = (f === 'all' || c.dataset.cat === f) && (!term || c.dataset.search.includes(term));
+      const show = (f === 'all' || c.dataset.section === f) && (!term || c.dataset.search!.includes(term));
       c.hidden = !show; if (show) n++;
     });
     btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    document.getElementById('empty').style.display = n ? 'none' : 'block';
+    document.getElementById('empty')!.hidden = n > 0;
+    document.getElementById('count')!.textContent = `Showing ${n} of ${cards.length} courses`;
   }
-  btns.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f; apply(); }));
+  btns.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f!; apply(); }));
   q.addEventListener('input', apply);
   apply();
 </script>

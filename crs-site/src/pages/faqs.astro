@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'FAQs', href: '/faqs/' }];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: site.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout title="Frequently Asked Questions" description="Answers to common questions about CRS training courses: certificates, group sizes, venues, conversions and what to bring." schema={schema}>
+  <PageHero trail={trail} title="Frequently asked questions" lead="Quick answers about our courses. Can't see your question? Call us or send an enquiry." />
+  <section class="py-14 md:py-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="divide-y divide-line border-y border-line">
+        {site.faqs.map((f, i) => (
+          <details class="group py-2" open={i === 0}>
+            <summary class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none text-lg font-bold text-ink">
+              {f.q}
+              <span class="mt-1 shrink-0 w-6 h-6 grid place-items-center rounded-full bg-ground-image text-accent text-lg leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-5 text-ink-muted leading-relaxed max-w-2xl">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href="/contact/#book" class="inline-flex items-center h-12 px-7 rounded-full bg-cta text-cta-ink font-bold hover:bg-cta-hover transition-colors">Book or enquire</a>
+        <a href={site.phoneHref} class="inline-flex items-center h-12 px-7 rounded-full border-2 border-brand text-brand font-bold hover:bg-ground-image transition-colors">Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

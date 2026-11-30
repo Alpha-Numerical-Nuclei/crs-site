@@ -2,30 +2,30 @@
    Tokens were hard-coded hex arbitrary values in the original; they are
    named here so components can use bg-accent, text-ink, etc. */
 @import "tailwindcss";
-@import "@fontsource/archivo/latin-400.css";
-@import "@fontsource/archivo/latin-600.css";
-@import "@fontsource/archivo/latin-700.css";
-@import "@fontsource/archivo/latin-800.css";
-@import "@fontsource/archivo/latin-900.css";
-@import "@fontsource/ibm-plex-mono/latin-400.css";
-@import "@fontsource/ibm-plex-mono/latin-500.css";
-@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "@fontsource-variable/figtree/index.css";
 
 @theme {
-  --font-disp: "Archivo", "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
-  --font-mono-crs: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-disp: "Figtree Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono-crs: var(--font-disp); /* legacy alias, removed in the Stage 4 restyle */
 
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
-  --color-ink-subtle: #64748b;
-  --color-ground-alt: #f8fafc;
-  --color-ground-form: #f0f6ff;
-  --color-ground-image: #eff6ff;
-  --color-line: #e2e8f0;
-  --color-line-input: #cbd5e1;
-  --color-line-accent: #bfdbfe;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
+  /* Palette built from the CRS logo blue (#00468b) plus a high-visibility amber for
+     booking actions. All text pairs meet WCAG 2.2 AA (4.5:1); input borders meet 3:1. */
+  --color-ink: #0b1f33;
+  --color-ink-muted: #3b4d61;
+  --color-ink-subtle: #536477;
+  --color-brand: #00468b;
+  --color-brand-dark: #062c53;
+  --color-ground-alt: #f3f6fa;
+  --color-ground-form: #eef3f9;
+  --color-ground-image: #e6eef7;
+  --color-line: #dbe3ec;
+  --color-line-input: #7b8c9f;
+  --color-line-accent: #b9cde3;
+  --color-accent: #00468b;
+  --color-accent-hover: #003466;
+  --color-cta: #ffb81c;
+  --color-cta-hover: #f2a500;
+  --color-cta-ink: #0b1f33;
 
   --animate-crs-fade: crs-fade 0.8s 0.45s cubic-bezier(0.2, 0.7, 0, 1) both;
   --animate-crs-drift: crs-drift 18s ease-in-out infinite alternate;
@@ -79,12 +79,16 @@
   .mnav, .mnav > *, .mnav details::details-content { transition: none !important; }
 }
 
-/* Basic typography for imported WordPress HTML (only used when site.useOriginalCopy is on) */
+/* Long-form text (FAQs, legal pages, migrated copy) */
 @layer components {
-  .prose-crs { max-width: 48rem; color: var(--color-ink-muted); line-height: 1.7; }
-  .prose-crs h2 { font-family: var(--font-disp); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: var(--color-ink); font-size: 1.4rem; margin: 2rem 0 .75rem; }
-  .prose-crs h3 { font-weight: 700; color: var(--color-ink); margin: 1.5rem 0 .5rem; }
-  .prose-crs p { margin: 0 0 1rem; }
-  .prose-crs ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
-  .prose-crs a { color: var(--color-accent); text-decoration: underline; }
+  .prose-crs { max-width: 46rem; color: var(--color-ink-muted); line-height: 1.7; font-size: 1.0625rem; }
+  .prose-crs > * + * { margin-top: 1rem; }
+  .prose-crs h2 { font-weight: 800; letter-spacing: -0.01em; color: var(--color-ink); font-size: 1.5rem; margin-top: 2.25rem; }
+  .prose-crs h3 { font-weight: 700; color: var(--color-ink); font-size: 1.15rem; margin-top: 1.75rem; }
+  .prose-crs ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-crs ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-crs li + li { margin-top: .35rem; }
+  .prose-crs a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-crs strong { color: var(--color-ink); }
+  .prose-crs .draft-note { padding: .875rem 1rem; border-radius: .5rem; background: #fff7e0; border: 1px solid #f2cf73; color: #5c4400; font-size: .95rem; }
 }

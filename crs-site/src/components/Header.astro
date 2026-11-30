@@ -1,107 +1,116 @@
 ---
-import { Phone, ChevronDown, Menu, X } from 'lucide-react';
-import { site, categories, navFor, url } from '../lib/data.js';
+// Site header. Menu structure comes from site.json "nav" (the client's proposed site map),
+// so each course appears once. Desktop: mega-menus that open on hover and keyboard focus.
+// Mobile: a full-height panel with one accordion per section.
+import { Phone, ChevronDown, Menu, X, Search } from 'lucide-react';
+import { site, nav, titleFor, url } from '../lib/data.js';
+
 const current = Astro.url.pathname;
 const isHome = current === '/';
 const isIn = (p) => current.startsWith(url(p));
-const bookHref = isHome ? '#enquiry' : '/contact/request-a-call-back/';
-const linkCls = 'inline-flex items-center gap-1 h-20 px-2 whitespace-nowrap font-disp font-bold text-[11px] uppercase tracking-wider text-ink-subtle hover:text-accent focus-visible:text-accent transition-colors aria-[current=page]:text-accent';
+const sectionActive = (s) => isIn(s.path) || s.columns.some((c) => (c.path && isIn(c.path)) || c.items.some(isIn));
+const about = [['/contact/about/', 'About us'], ['/contact/about/#team', 'Meet the team'], ['/testimonials/', 'Testimonials'], ['/faqs/', 'FAQs']];
+const aboutActive = about.some(([h]) => current === h.split('#')[0]);
+const bookHref = '/contact/#book';
+
+const top = 'inline-flex items-center gap-1 h-[72px] px-2.5 whitespace-nowrap text-[14px] font-semibold text-ink hover:text-accent focus-visible:text-accent transition-colors aria-[current=page]:text-accent';
+const panel = 'absolute left-0 right-0 top-full bg-white border-t border-line shadow-xl invisible opacity-0 -translate-y-1 transition duration-150 group-hover/item:visible group-hover/item:opacity-100 group-hover/item:translate-y-0 group-focus-within/item:visible group-focus-within/item:opacity-100 group-focus-within/item:translate-y-0';
+const colHead = 'text-[13px] font-bold text-ink-subtle mb-2';
+const colLink = 'block py-1.5 text-[15px] text-ink hover:text-accent hover:underline underline-offset-4 transition-colors';
 ---
 <header class="bg-white border-b border-line sticky top-0 z-50 text-ink">
-  <div class="max-w-7xl min-[1600px]:max-w-[90rem] mx-auto px-6 h-20 flex items-center gap-4">
-    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="CRS Training Services – home">
-      <img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-11 w-auto" width="120" height="44" />
+  <div class="hidden md:block bg-brand-dark text-white text-[13px]">
+    <div class="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between gap-6">
+      <p>Training at our Forest of Dean centre or at your site across Gloucestershire, Bristol &amp; South Wales</p>
+      <a href={site.phoneHref} class="font-semibold hover:underline underline-offset-4 whitespace-nowrap">Call {site.phone}</a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center gap-4">
+    <a href="/" class="flex items-center shrink-0" aria-label="CRS Training Services – home">
+      <img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-11 w-auto" width="110" height="44" />
     </a>
 
     <nav class="hidden xl:flex items-center ml-auto" aria-label="Main">
-      <a class={linkCls} href="/" aria-current={isHome ? 'page' : undefined}>Home</a>
-      {categories.map((cat) => {
-        const cols = navFor(cat);
-        if (cat.isService || (!cols.length && !cat.groups.length)) {
-          return <a class={linkCls} href={url(cat.path)} aria-current={isIn(cat.path) ? 'page' : undefined}>{cat.navLabel}</a>;
-        }
-        return (
-          <div class="group/item static">
-            <a class={linkCls} href={url(cat.path)} aria-current={isIn(cat.path) ? 'page' : undefined} aria-haspopup="true">
-              {cat.navLabel}
-              <ChevronDown className="w-3 h-3 transition-transform group-hover/item:rotate-180 group-focus-within/item:rotate-180" />
-            </a>
-            <div class="absolute left-0 right-0 top-full bg-white border-b border-line shadow-xl invisible opacity-0 -translate-y-1.5 transition duration-200 group-hover/item:visible group-hover/item:opacity-100 group-hover/item:translate-y-0 group-focus-within/item:visible group-focus-within/item:opacity-100 group-focus-within/item:translate-y-0">
-              <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-[260px_1fr] gap-10">
-                <div>
-                  <p class="font-mono-crs text-xs uppercase tracking-widest text-accent font-semibold mb-2">{cat.title}</p>
-                  <p class="text-sm text-ink-subtle leading-relaxed mb-5">{cat.blurb}</p>
-                  <a href={url(cat.path)} class="inline-block bg-accent text-white font-disp font-extrabold text-[11px] uppercase tracking-widest px-5 py-3 rounded hover:bg-accent-hover transition-colors">View all {cat.title.toLowerCase()} →</a>
-                </div>
-                <div class="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-8">
-                  {cols.length
-                    ? cols.map((col) => (
-                        <div>
-                          <h4 class="font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle font-semibold mb-3">{col.path ? <a href={url(col.path)} class="hover:text-accent">{col.title}</a> : col.title}</h4>
-                          <ul>{col.items.map((c) => <li><a href={url(c.path)} class="block py-1.5 text-sm text-ink hover:text-accent transition-colors">{c.navTitle}</a></li>)}</ul>
-                        </div>
-                      ))
-                    : (
-                        <div>
-                          <h4 class="font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle font-semibold mb-3">Categories</h4>
-                          <ul>{cat.groups.map((g) => <li><a href={url(g.path)} class="block py-1.5 text-sm text-ink hover:text-accent transition-colors">{g.title}</a></li>)}</ul>
-                        </div>
-                      )}
-                </div>
+      <a class={top} href="/" aria-current={isHome ? 'page' : undefined}>Home</a>
+      {nav.map((s) => s.columns.length === 0 ? (
+        <a class={top} href={url(s.path)} aria-current={isIn(s.path) ? 'page' : undefined}>{s.label}</a>
+      ) : (
+        <div class="group/item">
+          <a class={top} href={url(s.path)} aria-current={sectionActive(s) ? 'page' : undefined} aria-haspopup="true">
+            {s.label}<ChevronDown className="w-3.5 h-3.5 transition-transform group-hover/item:rotate-180 group-focus-within/item:rotate-180" aria-hidden="true" />
+          </a>
+          <div class={panel}>
+            <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-[250px_1fr] gap-10">
+              <div class="pr-8 border-r border-line">
+                <p class="text-lg font-bold text-ink mb-2">{s.title}</p>
+                {s.blurb && <p class="text-sm text-ink-muted leading-relaxed mb-5">{s.blurb}</p>}
+                <a href={url(s.path)} class="text-sm font-bold text-accent hover:underline underline-offset-4">View all {s.title.toLowerCase()} →</a>
+              </div>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-8 gap-y-6">
+                {s.columns.map((col) => (
+                  <div>
+                    <p class={colHead}>{col.path ? <a href={url(col.path)} class="hover:text-accent hover:underline underline-offset-4">{col.title}</a> : col.title}</p>
+                    <ul>{col.items.map((p) => <li><a href={url(p)} class={colLink}>{titleFor(p)}</a></li>)}</ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
-        );
-      })}
-      <a class={linkCls} href="/courses/" aria-current={current === '/courses/' ? 'page' : undefined}>All Courses</a>
-      <a class={linkCls} href="/testimonials/" aria-current={current === '/testimonials/' ? 'page' : undefined}>Testimonials</a>
-      <a class={linkCls} href="/contact/about/" aria-current={current === '/contact/about/' ? 'page' : undefined}>About</a>
-      <a class={linkCls} href="/contact/" aria-current={current === '/contact/' ? 'page' : undefined}>Contact</a>
+        </div>
+      ))}
+      <div class="group/item relative">
+        <a class={top} href="/contact/about/" aria-current={aboutActive ? 'page' : undefined} aria-haspopup="true">
+          About<ChevronDown className="w-3.5 h-3.5 transition-transform group-hover/item:rotate-180 group-focus-within/item:rotate-180" aria-hidden="true" />
+        </a>
+        <ul class="absolute right-0 top-full w-56 bg-white border border-line rounded-b-lg shadow-xl py-2 invisible opacity-0 transition duration-150 group-hover/item:visible group-hover/item:opacity-100 group-focus-within/item:visible group-focus-within/item:opacity-100">
+          {about.map(([href, label]) => <li><a href={href} class="block px-5 py-2 text-[15px] text-ink hover:bg-ground-alt hover:text-accent">{label}</a></li>)}
+        </ul>
+      </div>
+      <a class={top} href="/contact/" aria-current={current === '/contact/' ? 'page' : undefined}>Contact</a>
     </nav>
 
-    <div class="flex items-center gap-4 ml-auto xl:ml-4">
-      <a href={site.phoneHref} class="hidden min-[1600px]:flex items-center gap-2 text-xs font-bold text-ink hover:text-accent transition-colors whitespace-nowrap">
-        <Phone className="w-4 h-4 text-accent" /> {site.phone}
+    <div class="flex items-center gap-2 ml-auto xl:ml-3">
+      <a href="/courses/" class="w-11 h-11 grid place-items-center rounded-full text-ink hover:bg-ground-alt hover:text-accent transition-colors" aria-label="Search all courses" title="Search all courses">
+        <Search className="w-5 h-5" aria-hidden="true" />
       </a>
-      <a href={bookHref} class="hidden sm:inline-block bg-accent text-white font-disp font-bold text-xs uppercase tracking-wider px-5 py-3 rounded hover:bg-accent-hover transition-colors shadow-sm whitespace-nowrap">Book Course</a>
-      <button class="js-burger group/b relative xl:hidden w-10 h-10 -mr-2 grid place-items-center" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
-        <Menu className="col-start-1 row-start-1 w-6 h-6 transition duration-300 ease-out group-aria-expanded/b:opacity-0 group-aria-expanded/b:rotate-90 group-aria-expanded/b:scale-75 motion-reduce:transition-none" />
-        <X className="col-start-1 row-start-1 w-6 h-6 text-accent opacity-0 -rotate-90 scale-75 transition duration-300 ease-out group-aria-expanded/b:opacity-100 group-aria-expanded/b:rotate-0 group-aria-expanded/b:scale-100 motion-reduce:transition-none" />
+      <a href={bookHref} class="hidden sm:inline-flex items-center h-11 px-5 rounded-full bg-cta text-cta-ink font-bold text-sm hover:bg-cta-hover transition-colors whitespace-nowrap">Book a course</a>
+      <button class="js-burger group/b relative xl:hidden w-11 h-11 -mr-2 grid place-items-center" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <Menu className="col-start-1 row-start-1 w-6 h-6 transition duration-300 ease-out group-aria-expanded/b:opacity-0 group-aria-expanded/b:rotate-90 group-aria-expanded/b:scale-75 motion-reduce:transition-none" aria-hidden="true" />
+        <X className="col-start-1 row-start-1 w-6 h-6 text-accent opacity-0 -rotate-90 scale-75 transition duration-300 ease-out group-aria-expanded/b:opacity-100 group-aria-expanded/b:rotate-0 group-aria-expanded/b:scale-100 motion-reduce:transition-none" aria-hidden="true" />
       </button>
     </div>
   </div>
 </header>
 
-<nav id="mnav" class="mnav xl:hidden fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto bg-white px-6 pt-3 pb-28" aria-label="Mobile">
-  <a href="/" style="--i:0" aria-current={isHome ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">Home</a>
-  {categories.map((cat, i) => {
-    const cols = navFor(cat);
-    return (
-      <details class="border-b border-line group/m" style={`--i:${i + 1}`}>
-        <summary class="flex items-center justify-between py-4 font-disp font-extrabold uppercase tracking-wider text-sm cursor-pointer list-none group-open/m:text-accent transition-colors">
-          {cat.title}<ChevronDown className="w-4 h-4 text-accent transition-transform duration-300 group-open/m:rotate-180 motion-reduce:transition-none" />
-        </summary>
-        <ul class="pb-3 pl-2">
-          <li><a href={url(cat.path)} class="block py-2 text-sm font-bold text-accent">Overview →</a></li>
-          {cols.map((col) => (
-            <>
-              <li class="mt-3 font-mono-crs text-[11px] uppercase tracking-widest text-ink-subtle">{col.title}</li>
-              {col.items.map((c) => <li><a href={url(c.path)} class="block py-2 text-sm text-ink">{c.navTitle}</a></li>)}
-            </>
-          ))}
-          {!cols.length && cat.groups.map((g) => <li><a href={url(g.path)} class="block py-2 text-sm text-ink">{g.title}</a></li>)}
-        </ul>
-      </details>
-    );
-  })}
-  {[['/courses/', 'All Courses'], ['/testimonials/', 'Testimonials'], ['/contact/about/', 'About'], ['/contact/', 'Contact']].map(([href, label], i) => (
-    <a href={href} style={`--i:${categories.length + 1 + i}`} aria-current={current === href ? 'page' : undefined} class="block py-4 border-b border-line font-disp font-extrabold uppercase tracking-wider text-sm aria-[current=page]:text-accent">{label}</a>
+<nav id="mnav" class="mnav xl:hidden fixed inset-x-0 top-[72px] md:top-[108px] bottom-0 z-40 overflow-y-auto bg-white px-6 pt-2 pb-28" aria-label="Mobile">
+  <a href="/" style="--i:0" aria-current={isHome ? 'page' : undefined} class="block py-4 border-b border-line font-bold aria-[current=page]:text-accent">Home</a>
+  {nav.map((s, i) => s.columns.length === 0 ? (
+    <a href={url(s.path)} style={`--i:${i + 1}`} class="block py-4 border-b border-line font-bold">{s.title}</a>
+  ) : (
+    <details class="border-b border-line group/m" style={`--i:${i + 1}`}>
+      <summary class="flex items-center justify-between py-4 font-bold cursor-pointer list-none group-open/m:text-accent">
+        {s.title}<ChevronDown className="w-5 h-5 text-accent transition-transform duration-300 group-open/m:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+      </summary>
+      <ul class="pb-4 pl-1">
+        <li><a href={url(s.path)} class="block py-2 font-semibold text-accent">All {s.title.toLowerCase()} →</a></li>
+        {s.columns.map((col) => (
+          <>
+            <li class="mt-3 mb-1 text-[13px] font-bold text-ink-subtle">{col.path ? <a href={url(col.path)}>{col.title} →</a> : col.title}</li>
+            {col.items.map((p) => <li><a href={url(p)} class="block py-2 text-ink">{titleFor(p)}</a></li>)}
+          </>
+        ))}
+      </ul>
+    </details>
   ))}
-  <a href={bookHref} style={`--i:${categories.length + 5}`} class="mt-6 block text-center bg-accent text-white font-disp font-bold text-xs uppercase tracking-wider px-5 py-4 rounded">Book Course</a>
+  {[...about, ['/contact/', 'Contact']].map(([href, label], i) => (
+    <a href={href} style={`--i:${nav.length + 1 + i}`} aria-current={current === href ? 'page' : undefined} class="block py-4 border-b border-line font-bold aria-[current=page]:text-accent">{label}</a>
+  ))}
+  <a href={bookHref} style={`--i:${nav.length + 6}`} class="mt-6 flex items-center justify-center h-12 rounded-full bg-cta text-cta-ink font-bold">Book a course</a>
+  <a href={site.phoneHref} style={`--i:${nav.length + 7}`} class="mt-3 flex items-center justify-center gap-2 h-12 rounded-full border border-line-input font-bold"><Phone className="w-4 h-4" aria-hidden="true" /> {site.phone}</a>
 </nav>
 
 <script>
-  // Mobile menu. The open/close animation is CSS (.mnav in emergent.css), driven by
+  // Mobile menu. The open/close animation is CSS (.mnav in site.css), driven by
   // [data-open] on the panel and aria-expanded on the button.
   const getEls = () => ({ b: document.querySelector('.js-burger'), m: document.getElementById('mnav') });
 
@@ -120,7 +129,6 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-2 whitespace-nowrap font
     const { b, m } = getEls();
     document.body.style.overflow = '';
     b?.addEventListener('click', () => setMenu(b.getAttribute('aria-expanded') !== 'true'));
-    // Close after choosing a link (matters for same-page anchors like #enquiry).
     m?.addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('a')) setMenu(false); });
   }
   initMenu();
@@ -130,8 +138,8 @@ const linkCls = 'inline-flex items-center gap-1 h-20 px-2 whitespace-nowrap font
     if (e.key !== 'Escape') return;
     const { b } = getEls();
     if (b?.getAttribute('aria-expanded') === 'true') { setMenu(false); b.focus(); }
-    else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    // Esc also closes an open desktop mega-menu (WCAG 1.4.13: dismissible on hover/focus).
+    else if (document.activeElement instanceof HTMLElement && document.activeElement.closest('header nav')) document.activeElement.blur();
   });
-  // Close if the window grows to the desktop layout.
   matchMedia('(min-width: 80rem)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 </script>

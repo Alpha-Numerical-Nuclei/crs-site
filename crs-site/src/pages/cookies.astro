@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+const trail = [{ title: 'Home', href: '/' }, { title: 'Cookies', href: '/cookies/' }];
+const rows = [
+  ['Essential', 'Remembers your cookie choices (stored in your browser as "crs-consent").', 'Always on', 'Until you clear it'],
+  ['Analytics', 'Google Analytics 4 (_ga, _ga_*) measures how visitors use the site so we can improve it.', 'Only if you accept', 'Up to 2 years'],
+  ['Live chat', 'The live chat widget sets cookies so a conversation continues as you move between pages.', 'Only if you accept', 'Up to 6 months'],
+  ['Maps', 'Embedded Google Maps can set Google cookies when the map loads.', 'Only if you accept', 'Set by Google'],
+];
+---
+<Layout title="Cookie Policy" description="The cookies used on the CRS Training Services website and how to change your choices.">
+  <PageHero trail={trail} title="Cookie policy" lead="We only use non-essential cookies if you say yes. Nothing that tracks you loads until you choose." />
+  <section class="py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="prose-crs mb-10">
+        <p>Under UK GDPR and the Privacy and Electronic Communications Regulations (PECR), we ask before setting any cookie that isn't strictly needed for the site to work. Analytics, live chat and embedded maps stay switched off and are not loaded until you accept them.</p>
+      </div>
+      <div class="overflow-x-auto border border-line rounded-xl max-w-4xl">
+        <table class="w-full text-left text-[15px]">
+          <caption class="sr-only">Cookies used on this website</caption>
+          <thead class="bg-ground-alt text-ink"><tr><th scope="col" class="px-4 py-3">Type</th><th scope="col" class="px-4 py-3">What it does</th><th scope="col" class="px-4 py-3">When</th><th scope="col" class="px-4 py-3">How long</th></tr></thead>
+          <tbody>{rows.map((r) => <tr class="border-t border-line align-top">{r.map((d, i) => i === 0 ? <th scope="row" class="px-4 py-3 font-bold text-ink">{d}</th> : <td class="px-4 py-3 text-ink-muted">{d}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <button type="button" data-cookie-settings class="mt-10 inline-flex items-center h-12 px-7 rounded-full bg-brand text-white font-bold hover:bg-accent-hover transition-colors cursor-pointer">Change cookie settings</button>
+    </div>
+  </section>
+</Layout>

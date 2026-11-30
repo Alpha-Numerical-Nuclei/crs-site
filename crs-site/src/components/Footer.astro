@@ -1,82 +1,79 @@
 ---
+// Footer: optional CTA band, course links from site.json "nav", areas served,
+// address and legal links. Also the fixed call/book bar on phones (paid-traffic landings).
 import { Phone, MapPin, Check } from 'lucide-react';
-import { site, categories, navFor, url } from '../lib/data.js';
-const cols = categories.filter((c) => ['forklift-training-courses', 'operator-training'].includes(c.path));
-const isHome = Astro.url.pathname === '/';
+import { site, nav, titleFor, url } from '../lib/data.js';
 const { ctaBand = true } = Astro.props;
-const company = [
-  ['/courses/', 'All courses'], ['/testimonials/', 'Testimonials'], ['/elearning/', 'eLearning'], ['/tachograph-analysis/', 'Tachograph analysis'],
-  ['/contact/about/', 'About'], ['/contact/', 'Contact'], ['/contact/request-a-call-back/', 'Request a call back'], ['/contact/site-map/', 'Site map'],
-];
-const h4 = 'text-white font-disp font-bold text-sm uppercase tracking-wider mb-4';
-const link = 'hover:text-white transition-colors';
+const isHome = Astro.url.pathname === '/';
+const courseCols = nav.filter((s) => s.columns.length).slice(0, 3);
+const more = [...nav.filter((s) => !courseCols.includes(s)).map((s) => [url(s.path), s.title]), ['/courses/', 'All courses']];
+const company = [['/contact/about/', 'About us'], ['/contact/about/#team', 'Meet the team'], ['/testimonials/', 'Testimonials'], ['/faqs/', 'FAQs'], ['/contact/', 'Contact'], ['/contact/request-a-call-back/', 'Request a call back']];
+const legal = [['/privacy/', 'Privacy'], ['/cookies/', 'Cookies'], ['/terms-of-use/', 'Terms of use'], ['/contact/site-map/', 'Site map']];
+const h = 'text-white font-bold mb-4';
+const link = 'hover:text-white hover:underline underline-offset-4';
 ---
 {!isHome && ctaBand && (
-  <section class="bg-accent text-white">
+  <section class="bg-brand text-white">
     <div class="max-w-6xl mx-auto px-6 py-12 flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="font-disp font-extrabold uppercase tracking-tight text-2xl md:text-3xl">Not sure which course you need?</h2>
-        <p class="mt-2 text-white/85 max-w-xl">Tell us your machines and experience. We'll recommend the right course and quote the same day.</p>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Not sure which course you need?</h2>
+        <p class="mt-2 text-white/90 max-w-xl">Tell us your machines and experience. We'll recommend the right course and send you a quote.</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href={site.phoneHref} class="bg-white text-accent font-disp font-extrabold text-xs uppercase tracking-widest px-7 py-4 rounded hover:bg-ground-image transition-colors">Call {site.phone}</a>
-        <a href="/contact/request-a-call-back/" class="border border-white/70 text-white font-disp font-bold text-xs uppercase tracking-widest px-7 py-4 rounded hover:bg-white/10 transition-colors">Request a call back</a>
+        <a href="/contact/#book" class="inline-flex items-center h-12 px-7 rounded-full bg-cta text-cta-ink font-bold hover:bg-cta-hover transition-colors">Book or enquire</a>
+        <a href={site.phoneHref} class="inline-flex items-center h-12 px-7 rounded-full border-2 border-white/80 text-white font-bold hover:bg-white/10 transition-colors">Call {site.phone}</a>
       </div>
     </div>
   </section>
 )}
 
-<footer class="bg-ink text-[#94a3b8] text-sm">
+<footer class="bg-brand-dark text-[#c6d3e1] text-[15px]">
   <div class="max-w-6xl mx-auto px-6 py-16">
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] mb-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)] mb-14">
       <div>
-        <a href="/" aria-label="CRS Training Services – home"><img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-14 w-auto bg-white rounded-lg p-1.5" width="150" height="56" loading="lazy" /></a>
-        <p class="leading-relaxed mt-5 mb-4">Forklift, operator and workplace safety training from our {site.base} centre or on your site, across Gloucestershire, Bristol, South Wales and beyond.</p>
-        <a href={site.phoneHref} class="inline-flex items-center gap-2 text-white font-bold text-lg hover:text-accent transition-colors"><Phone className="w-5 h-5 text-accent" /> {site.phone}</a>
-        <ul class="mt-5 space-y-1.5">{site.accreditations.map((a) => <li class="flex items-start gap-2"><Check className="w-4 h-4 text-accent shrink-0 mt-0.5" />{a}</li>)}</ul>
+        <a href="/" aria-label="CRS Training Services – home" class="inline-block bg-white rounded-lg p-2"><img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-12 w-auto" width="120" height="48" loading="lazy" /></a>
+        <p class="leading-relaxed mt-5">Practical training since 2004, at our Forest of Dean centre or at your premises across Gloucestershire, Bristol and South Wales.</p>
+        <a href={site.phoneHref} class="mt-4 inline-flex items-center gap-2 text-white font-bold text-lg hover:underline underline-offset-4"><Phone className="w-5 h-5" aria-hidden="true" /> {site.phone}</a>
+        <p class="mt-3 flex items-start gap-2 text-sm"><MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />{site.address.join(', ')}</p>
+        <ul class="mt-5 space-y-1.5 text-sm">{site.accreditations.map((a) => <li class="flex items-start gap-2"><Check className="w-4 h-4 shrink-0 mt-0.5 text-cta" aria-hidden="true" />{a}</li>)}</ul>
       </div>
-      {cols.map((cat) => (
+      {courseCols.map((s) => (
         <div>
-          <h4 class={h4}><a href={url(cat.path)} class="hover:text-accent transition-colors">{cat.title}</a></h4>
+          <h2 class={h}><a href={url(s.path)} class="hover:underline underline-offset-4">{s.title}</a></h2>
           <ul class="space-y-2">
-            {navFor(cat).flatMap((g) => g.items).slice(0, 9).map((c) => <li><a href={url(c.path)} class={link}>{c.navTitle}</a></li>)}
+            {s.columns.flatMap((c) => c.path ? [c.path] : c.items).slice(0, 8).map((p) => <li><a href={url(p)} class={link}>{titleFor(p)}</a></li>)}
           </ul>
         </div>
       ))}
       <div>
-        <h4 class={h4}>Company</h4>
-        <ul class="space-y-2">{company.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
+        <h2 class={h}>More from CRS</h2>
+        <ul class="space-y-2">{[...more, ...company].map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
       </div>
     </div>
 
     <div class="mb-12">
-      <h3 class={`${h4} flex items-center gap-2`}><MapPin className="w-4 h-4 text-accent" /> Areas We Serve</h3>
+      <h2 class={`${h} flex items-center gap-2`}><MapPin className="w-4 h-4" aria-hidden="true" /> Areas we serve</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {Object.entries(site.areas).map(([region, places]) => (
-          <div class="p-4 rounded-lg bg-[#1e293b]/60 border border-[#1e293b]">
-            <div class="text-white text-xs font-bold uppercase tracking-wider mb-1">{region}</div>
-            <div class="text-xs leading-relaxed">{places.join(', ')}</div>
+          <div class="p-4 rounded-lg bg-white/5 border border-white/10">
+            <div class="text-white text-sm font-bold mb-1">{region}</div>
+            <div class="text-sm leading-relaxed">{places.join(', ')}</div>
           </div>
         ))}
       </div>
     </div>
 
-    <div class="pt-8 border-t border-[#1e293b] flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono-crs">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="text-white font-bold uppercase">{site.name} Ltd</span>
-        <span>&bull;</span>
-        <span>&copy; {new Date().getFullYear()}</span>
-      </div>
-      <div class="flex gap-6">
-        <a href="/contact/site-map/" class={link}>Site map</a>
-        <a href="/courses/" class={link}>Courses</a>
-        <a href="/contact/" class={link}>Contact</a>
-      </div>
+    <div class="pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; {new Date().getFullYear()} {site.name} Ltd</p>
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {legal.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}
+        <li><button type="button" data-cookie-settings class={`${link} cursor-pointer`}>Cookie settings</button></li>
+      </ul>
     </div>
   </div>
 </footer>
 
-<div class="fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 shadow-[0_-6px_20px_rgba(0,0,0,.12)] sm:hidden">
-  <a href={site.phoneHref} class="bg-ink text-white py-4 text-center font-disp font-bold text-sm flex items-center justify-center gap-2"><Phone className="w-4 h-4" /> Call us</a>
-  <a href={isHome ? '#enquiry' : '/contact/request-a-call-back/'} class="bg-accent text-white py-4 text-center font-disp font-bold text-sm">{isHome ? 'Book course' : 'Call back'}</a>
+<div class="fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 shadow-[0_-6px_20px_rgba(0,0,0,.12)] sm:hidden">
+  <a href={site.phoneHref} class="bg-brand-dark text-white h-[52px] font-bold flex items-center justify-center gap-2"><Phone className="w-4 h-4" aria-hidden="true" /> Call us</a>
+  <a href="/contact/#book" class="bg-cta text-cta-ink h-[52px] font-bold flex items-center justify-center">Book a course</a>
 </div>

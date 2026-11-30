@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/data.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'Privacy', href: '/privacy/' }];
+---
+<Layout title="Privacy Notice" description="How CRS Training Services collects, uses and protects your personal information.">
+  <PageHero trail={trail} title="Privacy notice" />
+  <section class="py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 prose-crs">
+      <p class="draft-note"><strong>Draft for CRS to review before launch.</strong> The current policy on crstraining.co.uk names a previous managing director and another company, so it could not be migrated. This draft covers the new website's forms, cookies and third-party services. It is not legal advice.</p>
+
+      <h2>Who we are</h2>
+      <p>{site.name} Ltd ("CRS", "we") is the controller of the personal information described here. You can contact us at {site.address.join(', ')}, or by phone on <a href={site.phoneHref}>{site.phone}</a>.</p>
+
+      <h2>What we collect and why</h2>
+      <ul>
+        <li><strong>Enquiry, booking and call-back forms:</strong> your name, company, phone number, email address, the course you are interested in, number of delegates, preferred dates, venue or site postcode, and anything you write in the message. We use this to reply to you, quote and arrange training. Legal basis: steps taken at your request before entering a contract, and our legitimate interest in responding to enquiries.</li>
+        <li><strong>Training records:</strong> delegates' names, dates of training and results. Lift truck results are recorded with the accrediting body (ITSSAR) and on the Trained Operator Passport Scheme (TOPS). Legal basis: performance of a contract and legal obligations.</li>
+        <li><strong>Live chat:</strong> if you accept chat cookies and start a chat, the chat provider processes your messages and any details you give so we can reply.</li>
+        <li><strong>Website analytics:</strong> only if you accept analytics cookies, Google Analytics records how the site is used (pages viewed, approximate location, device). Legal basis: your consent, which you can withdraw at any time from <a href="/cookies/">cookie settings</a>.</li>
+      </ul>
+
+      <h2>Who else sees your information</h2>
+      <p>We never sell your personal data. We share it only with providers that help us run our services: our email delivery service (to send form submissions to our team), our eLearning platform (VideoTile, when you buy online courses), the live chat provider and Google (only with your consent), and accrediting bodies for certification. Some of these providers may process data outside the UK under appropriate safeguards.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep enquiry details for as long as needed to deal with your enquiry. We keep client and training records for as long as you are a client and for six years after that, and longer where needed to meet our legal obligations.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to see the personal data we hold about you, have it corrected or erased, object to or restrict how we use it, or have it transferred to you or another organisation. To make a request, contact us using the details above.</p>
+      <p>If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+
+      <h2>Cookies</h2>
+      <p>See our <a href="/cookies/">cookie policy</a> for the cookies this site uses and how to change your choices.</p>
+    </div>
+  </section>
+</Layout>
