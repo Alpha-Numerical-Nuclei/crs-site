@@ -443,6 +443,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Health & safety management",
       "title": "Introduction to Personal Safety for Lone Workers",
+      "metaTitle": "Personal Safety for Lone Workers Online Course",
       "summary": "This course acts as an introduction to personal safety for lone workers and applies to those that work alone within business premises, mobile workers and homeworkers.",
       "body": [
         "It covers the legal responsibilities of both employers and employees,",
@@ -475,6 +476,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Health & safety management",
       "title": "IOSH Approved Managing Safely e-learning with VideoTile Learning",
+      "metaTitle": "IOSH Managing Safely Online Course",
       "summary": "This IOSH-approved Managing Safely course is designed to raise awareness for managers and supervisors who want to manage health and safety effectively in the workplace.",
       "body": [
         "Offering interactive lessons, practical examples, and flexible, self-paced learning, it’s ideal for busy professionals.",
@@ -539,6 +541,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Construction & NVQ",
       "title": "Level 1 Health and Safety in a Construction Environment (Leading to CSCS Green Card)",
+      "metaTitle": "Level 1 Construction Health & Safety (CSCS Green Card)",
       "summary": "Health & Safety is a significant concern. Everyone has an essential role to play in reducing deaths and accidents at work.",
       "body": [
         "Failure to meet the requirements of Health and Safety regulations carries serious consequences so understanding these requirements is vital.",
@@ -588,6 +591,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Equipment & warehouse safety",
       "title": "Lifting Operations and Lifting Equipment Regulations (LOLER)",
+      "metaTitle": "LOLER Online Training Course",
       "summary": "This short course provides you with an introduction to the Lifting Operations and Lifting Equipment Regulations 1998, otherwise known as LOLER.",
       "body": [
         "The course explains the purpose of LOLER and equipment covered by the legislation.",
@@ -638,6 +642,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Construction & NVQ",
       "title": "NVQ Unit – Conforming to General Health, Safety and Welfare in the Workplace",
+      "metaTitle": "NVQ Unit: General Health, Safety and Welfare",
       "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Conforming to General Health, Safety and Welfare in the Workplace.",
       "body": [
         "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
@@ -654,6 +659,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Construction & NVQ",
       "title": "NVQ Unit – Conforming to Productive Working Practices in the Workplace",
+      "metaTitle": "NVQ Unit: Productive Working Practices",
       "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit, Conforming to Productive Working Practices in the Workplace.",
       "body": [
         "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
@@ -670,6 +676,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Construction & NVQ",
       "title": "NVQ Unit – Erecting and Dismantling Working Platforms",
+      "metaTitle": "NVQ Unit: Erecting and Dismantling Working Platforms",
       "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Erecting and Dismantling Working Platforms.",
       "body": [
         "It provides the knowledge components of this unit and the final module will allow you to type in your answers which, once marked as completed by your assessor can then be downloaded and used as part of your work portfolio."
@@ -685,6 +692,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Construction & NVQ",
       "title": "NVQ Unit – Moving, Handling and Storing Resources in the Workplace",
+      "metaTitle": "NVQ Unit: Moving, Handling and Storing Resources",
       "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Moving, Handling and Storing Resources in the Workplace.",
       "body": [
         "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
@@ -763,6 +771,7 @@
       "group": "elearning/elearning-health-and-safety",
       "topic": "Health & safety management",
       "title": "Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 2013 – RIDDOR",
+      "metaTitle": "RIDDOR Online Training Course",
       "summary": "This course provides you with an introduction to the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 2013, otherwise known as RIDDOR.",
       "body": [
         "It explains what it’s purpose is and discusses the different injuries, diseases and dangerous occurrences that are covered or exempt under the legislation.",

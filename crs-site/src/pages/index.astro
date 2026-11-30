@@ -18,17 +18,15 @@ const popular = [
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'CRS Training Services Ltd',
-  description: 'ITSSAR accredited forklift truck, plant and workplace safety training provider established 2004.',
-  telephone: '+44 1594 563820',
+  '@type': 'WebSite',
+  name: site.name,
   url: 'https://crstraining.co.uk/',
-  areaServed: ['Gloucestershire', 'Forest of Dean', 'Bristol', 'South Wales', 'Newport', 'Monmouthshire'],
+  potentialAction: { '@type': 'SearchAction', target: 'https://crstraining.co.uk/courses/?q={q}', 'query-input': 'required name=q' },
 };
 ---
 <Layout
   title="Forklift Truck Training Bristol & Gloucestershire"
-  description={`ITSSAR accredited forklift truck training in Bristol, Gloucester, Newport & South Wales since 2004. Counterbalance, reach, plant & workplace safety courses at our centre or your site. Call ${site.phone}.`}
+  description={`ITSSAR accredited forklift, plant and workplace safety training since 2004, at our Forest of Dean centre or your site across Gloucestershire, Bristol & South Wales.`}
   schema={schema}
 >
   <Hero />

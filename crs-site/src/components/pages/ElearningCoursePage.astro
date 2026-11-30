@@ -26,7 +26,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, item: `https://crstraining.co.uk${t.href}` })) },
 ];
 ---
-<Layout title={`${c.title} – Online Course`} description={c.summary} schema={schema}>
+<Layout title={c.metaTitle ?? (c.title.length <= 40 ? `${c.title} Online Course` : c.title)} description={`${c.title}: online course${c.duration ? `, about ${c.duration}` : ''}${c.price ? `, ${c.price} + VAT` : ''}. ${c.summary}`} schema={schema}>
   <PageHero trail={trail} title={c.title} lead={c.summary} eyebrow={`eLearning · ${c.topic}`}>
     <div class="mt-8 flex flex-wrap gap-3">
       {c.purchaseUrl && <a href={c.purchaseUrl} rel="noopener" data-el-buy class={btnBook}>Buy this course{c.price && ` – ${c.price} + VAT`}</a>}
