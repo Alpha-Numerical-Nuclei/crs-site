@@ -1,0 +1,43 @@
+---
+// "Where we train" (client: "Clear messaging on venues - i.e. we offer training at our site
+// and customer sites"). Full section for home/about/contact; compact version for course pages.
+import Icon from './Icon.astro';
+import { MapPin } from 'lucide-react';
+import { site } from '../lib/data.js';
+import { eyebrow, h2 } from '../lib/ui.js';
+const { compact = false, location = null, tone = 'white' } = Astro.props;
+---
+{compact ? (
+  <section class="max-w-6xl mx-auto px-6 pb-12 md:pb-16" aria-labelledby="venues-h">
+    <div class="rounded-2xl bg-ground-image border border-line-accent p-6 md:p-8">
+      <h2 id="venues-h" class="text-2xl font-extrabold tracking-tight text-ink mb-1">Where can we train you?</h2>
+      <p class="text-ink-muted mb-6">{location ? <>For this course: <strong class="text-ink">{location}</strong>. </> : ''}Ask us and we'll confirm what works best for your team.</p>
+      <div class="grid md:grid-cols-2 gap-4">
+        {site.venues.map((v) => (
+          <div class="flex items-start gap-4 bg-white rounded-xl p-5 border border-line">
+            <span class="shrink-0 w-12 h-12 rounded-lg grid place-items-center bg-brand text-white"><Icon name={v.icon} /></span>
+            <div><h3 class="font-bold text-ink">{v.title}</h3><p class="text-[15px] text-ink-muted mt-1 leading-relaxed">{v.body}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <section id="venues" class:list={['py-16 md:py-24', tone === 'alt' ? 'bg-ground-alt' : 'bg-white']}>
+    <div class="max-w-6xl mx-auto px-6">
+      <p class={`${eyebrow} mb-2`}>Where we train</p>
+      <h2 class={`${h2} mb-3`}>At our centre or at your site</h2>
+      <p class="text-lg text-ink-muted max-w-2xl mb-10">Choose whichever suits your team. Most courses can run either way.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {site.venues.map((v) => (
+          <div class="flex flex-col p-7 rounded-2xl border border-line bg-white shadow-sm">
+            <span class="w-14 h-14 rounded-xl grid place-items-center bg-brand text-white mb-5"><Icon name={v.icon} class="w-7 h-7" /></span>
+            <h3 class="text-xl font-bold text-ink">{v.title}</h3>
+            <p class="mt-2 text-ink-muted leading-relaxed">{v.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-6 flex items-start gap-2 text-ink-muted"><MapPin className="w-5 h-5 text-brand shrink-0" aria-hidden="true" /><span><strong class="text-ink">Training centre:</strong> {site.address.join(', ')}</span></p>
+    </div>
+  </section>
+)}

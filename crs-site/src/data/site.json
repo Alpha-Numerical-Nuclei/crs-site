@@ -456,5 +456,34 @@
       "a": "Yes. Our eLearning courses are video-based and completed online at each learner's own pace. Businesses can buy courses and assign them to staff from one account. See our eLearning pages for the full list."
     }
   ],
-  "faqsNote": "Migrated from crstraining.co.uk/faqs (Driver CPC questions removed as obsolete). The location and certificate answers are new, from the client brief and email signature. The food answer was reworded because the old one mentioned an on-site restaurant at the previous venue. Client to confirm."
+  "faqsNote": "Migrated from crstraining.co.uk/faqs (Driver CPC questions removed as obsolete). The location and certificate answers are new, from the client brief and email signature. The food answer was reworded because the old one mentioned an on-site restaurant at the previous venue. Client to confirm.",
+  "venues": [
+    {
+      "icon": "Building2",
+      "title": "At our training centre",
+      "body": "Come to us at Princess Royal Industrial Estate in Bream, in the Forest of Dean. We provide the trucks and equipment, the practical area and the classroom."
+    },
+    {
+      "icon": "Truck",
+      "title": "At your premises",
+      "body": "Our instructors come to you anywhere across Gloucestershire, Bristol and South Wales, and train your team on your own trucks and equipment, in the place they actually work."
+    }
+  ],
+  "about": {
+    "intro": "CRS Training Services is a practical training provider established in 2004 and based in the Forest of Dean, Gloucestershire. We deliver courses at our own site and at clients' premises across Gloucestershire, Bristol and South Wales. The company is now under new ownership.",
+    "accreditations": [
+      "ITSSAR (Independent Training Standards Scheme and Register) approved forklift training",
+      "Lift truck results recorded on the Trained Operator Passport Scheme (TOPS)",
+      "Approved Training Provider for the Royal Forest of Dean College"
+    ]
+  },
+  "team": [
+    {
+      "name": "Vicki Richardson",
+      "role": "Managing Director",
+      "photo": null,
+      "bio": null
+    }
+  ],
+  "teamNote": "Only the Managing Director is confirmed (from the client's email signature). Add each team member's name, role, short bio and a photo file in src/assets/photos (e.g. \"photo\": \"team-vicki\")."
 }

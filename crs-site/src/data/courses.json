@@ -10,7 +10,7 @@
       "duration": "3–5 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR novice certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "None"
     },
     "sections": [
@@ -35,7 +35,7 @@
       "duration": "2–3 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR experienced operator certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "Regular use of the truck type; short informal assessment"
     },
     "sections": [
@@ -58,7 +58,7 @@
       "duration": "1 day (5–7.5 hrs)",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR Safety Refresher & Test certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "Existing basic skills certificate on this truck type"
     },
     "sections": [
@@ -80,7 +80,7 @@
       "duration": "1–2 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR novice certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "Existing basic skills certificate on another truck type"
     },
     "sections": [
@@ -101,7 +101,7 @@
       "duration": "3–5 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR novice certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "None"
     },
     "sections": [
@@ -122,7 +122,7 @@
       "duration": "2–3 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR experienced operator certificate, recorded on TOPS",
-      "location": "Your site, or Lydney centre",
+      "location": "Your site, or our training centre",
       "prerequisites": "Regular use of the truck type; short informal assessment"
     },
     "sections": [
@@ -142,7 +142,7 @@
       "duration": "1 day (5–7.5 hrs)",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR Safety Refresher & Test certificate, recorded on TOPS",
-      "location": "Your site, or Lydney centre",
+      "location": "Your site, or our training centre",
       "prerequisites": "Existing basic skills certificate on this truck type"
     },
     "sections": [
@@ -162,7 +162,7 @@
       "duration": "1–2 days",
       "delegates": "Max 3 per instructor",
       "certification": "ITSSAR novice certificate, recorded on TOPS",
-      "location": "Lydney training centre",
+      "location": "Our Forest of Dean training centre",
       "prerequisites": "Existing basic skills certificate on another truck type"
     },
     "sections": [
@@ -601,12 +601,12 @@
     "group": "operator-training/health-safety-training",
     "navTitle": "First Aid",
     "title": "First Aid Training",
-    "summary": "HSE-approved First Aid at Work, refresher and one-day Emergency First Aid courses, run regularly at our Lydney base.",
+    "summary": "HSE-approved First Aid at Work, refresher and one-day Emergency First Aid courses, run regularly at our Forest of Dean centre.",
     "facts": {
       "duration": "Emergency First Aid: 1 day (9:00–3:30)",
       "delegates": null,
       "certification": "HSE-approved certificate, valid 3 years",
-      "location": "Lydney centre",
+      "location": "Our training centre",
       "prerequisites": "Refresher: valid First Aid certificate",
       "online": true
     },
@@ -614,7 +614,7 @@
       { "heading": "Legal requirement", "body": "All UK employers must provide adequate first aid provision for their employees." },
       { "heading": "First Aid at Work – content", "body": ["Aims and principles of first aid", "Preventing cross infection", "Resuscitation and CPR", "Managing the unconscious casualty", "Assessing and treating shock", "Epilepsy"] },
       { "heading": "Refresher courses", "body": "For holders of a valid First Aid at Work certificate. If your certificate has expired, you'll need the full course." },
-      { "heading": "Emergency First Aid", "body": ["Covers general first aid plus forklift-related incidents", "1 day, 9:00–3:30, at our Lydney base", "Tea and coffee included", "We recommend at least two trained people per company"] },
+      { "heading": "Emergency First Aid", "body": ["Covers general first aid plus forklift-related incidents", "1 day, 9:00–3:30, at our Forest of Dean centre", "Tea and coffee included", "We recommend at least two trained people per company"] },
       { "heading": "Online option", "body": "An online Emergency First Aid at Work annual refresher is also available." }
     ]
   },

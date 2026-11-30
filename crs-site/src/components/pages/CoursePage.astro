@@ -9,6 +9,7 @@ import LevelTabs from '../LevelTabs.astro';
 import Reviews from '../Reviews.astro';
 import ClassList from '../course/ClassList.astro';
 import DraftNote from '../course/DraftNote.astro';
+import Venues from '../Venues.astro';
 import { Check, Phone, Clock, Users, Award, MapPin, ClipboardCheck, Monitor } from 'lucide-react';
 import { reviewsForCourse } from '../../lib/reviews.js';
 import { site, group, category, coursesIn, coursesInGroup, crumbs, levelsFor, related, url, sectionOf } from '../../lib/data.js';
@@ -124,6 +125,7 @@ const schema = [
     </aside>
   </div>
 
+  {!path.startsWith('tachograph') && <Venues compact location={data.facts?.location} />}
   <slot />
   <Reviews reviews={reviewsForCourse(path)} tone="alt" />
   {rel.length > 0 && (

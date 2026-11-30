@@ -1,47 +1,50 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
+import Venues from '../../components/Venues.astro';
+import Team from '../../components/Team.astro';
 import { Check, MapPin } from 'lucide-react';
 import { site } from '../../lib/data.js';
-import { btnPrimary, btnSecondary, eyebrow } from '../../lib/ui.js';
+import { photo } from '../../lib/images.js';
+import { btnBook, btnSecondary, eyebrow, h2 } from '../../lib/ui.js';
 const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }, { title: 'About', href: '/contact/about/' }];
-const accreditations = [
-  'ITSSAR (Independent Training Standards Scheme and Register) approved forklift training',
-  'Approved Training Provider for the Royal Forest of Dean College',
-];
 ---
-<Layout title="About Us" description="CRS Training Services: ITSSAR-approved forklift, plant and workplace safety training in the Forest of Dean, Gloucestershire.">
-  <PageHero trail={trail} title="About CRS Training Services" lead="A one-stop shop for workplace skills: forklift, operator, driving, health & safety and fire training." />
+<Layout title="About Us" description="CRS Training Services: practical, ITSSAR-approved forklift, plant and workplace safety training since 2004, based in the Forest of Dean, Gloucestershire.">
+  <PageHero trail={trail} title="About CRS Training Services" lead="Practical training since 2004, at our Forest of Dean centre or at your premises." image={photo('counterbalance-forklift')} />
 
   <section class="bg-white py-16 md:py-24 border-b border-line">
-    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.2fr_1fr] gap-12 items-start">
       <div>
-        <p class={`${eyebrow} mb-2`}>Why CRS</p>
-        <h2 class="font-extrabold tracking-tight leading-tight mb-6" style="font-size:clamp(28px,3.4vw,44px)">One provider, one invoice</h2>
-        <p class="text-ink-muted text-lg leading-relaxed">Courses are competitively priced, tailored to your business and scheduled around your operation. Book all your training with us and receive a single invoice, cutting admin time and cost.</p>
+        <p class={`${eyebrow} mb-2`}>Who we are</p>
+        <h2 class={`${h2} mb-6`}>A fresh start, with 20 years of experience</h2>
+        <p class="text-ink-muted text-lg leading-relaxed">{site.about.intro}</p>
+        <p class="mt-4 text-ink-muted text-lg leading-relaxed">Our training covers forklift trucks from novice to refresher and conversion, other warehouse and plant vehicles, workplace safety, eLearning and tachograph analysis. Book all your training with us and receive a single invoice, cutting admin time and cost.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/courses/" class={btnPrimary}>Browse courses</a>
+          <a href="/courses/" class={btnBook}>Browse courses</a>
           <a href="/contact/" class={btnSecondary}>Contact us</a>
         </div>
       </div>
-      <div class="p-8 bg-ground-alt border border-line rounded-xl shadow-sm">
+      <div class="p-7 bg-ground-alt border border-line rounded-2xl">
         <p class={`${eyebrow} mb-4`}>Accreditations</p>
         <ul class="space-y-3">
-          {accreditations.map((a) => <li class="flex items-start gap-3 text-ink-muted"><Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />{a}</li>)}
+          {site.about.accreditations.map((a) => <li class="flex items-start gap-3 text-ink-muted"><Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />{a}</li>)}
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="bg-ground-alt py-16 md:py-24">
+  <Team />
+  <Venues tone="alt" />
+
+  <section class="bg-white py-16 md:py-24 border-t border-line">
     <div class="max-w-6xl mx-auto px-6">
       <p class={`${eyebrow} mb-2`}>Coverage</p>
-      <h2 class="font-extrabold tracking-tight text-3xl md:text-4xl mb-10 flex items-center gap-3">Areas we cover</h2>
+      <h2 class={`${h2} mb-10`}>Areas we cover</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {Object.entries(site.areas).map(([region, towns]) => (
-          <div class="p-6 bg-white border border-line rounded-xl shadow-sm">
-            <div class="flex items-center gap-2 text-sm text-accent font-semibold mb-3"><MapPin className="w-4 h-4" />{region}</div>
-            <p class="text-sm text-ink-muted leading-relaxed">{towns.join(', ')}</p>
+          <div class="p-6 bg-ground-alt border border-line rounded-xl">
+            <h3 class="flex items-center gap-2 font-bold text-ink mb-2"><MapPin className="w-4 h-4 text-brand" aria-hidden="true" />{region}</h3>
+            <p class="text-[15px] text-ink-muted leading-relaxed">{towns.join(', ')}</p>
           </div>
         ))}
       </div>

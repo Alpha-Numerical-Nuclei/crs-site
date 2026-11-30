@@ -4,6 +4,7 @@ import Hero from '../components/home/Hero.astro';
 import SectionGrid from '../components/home/SectionGrid.astro';
 import CourseCard from '../components/CourseCard.astro';
 import Reviews from '../components/Reviews.astro';
+import Venues from '../components/Venues.astro';
 import EnquiryForm from '../components/emergent/EnquiryForm.jsx';
 import { site, course } from '../lib/data.js';
 import { homeReviews } from '../lib/reviews.js';
@@ -44,6 +45,7 @@ const schema = {
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{popular.map((c, i) => <CourseCard c={c} eager={i < 3} />)}</div>
     </div>
   </section>
-  <Reviews reviews={homeReviews} title="Trusted by local employers" />
+  <Venues />
+  <Reviews reviews={homeReviews} title="Trusted by local employers" tone="alt" />
   <EnquiryForm client:visible phone={site.phone} phoneHref={site.phoneHref} />
 </Layout>

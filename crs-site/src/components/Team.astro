@@ -1,0 +1,32 @@
+---
+// "Meet the team" (client: "'Meet the team' with photos"). Data: site.json "team".
+import { Image } from 'astro:assets';
+import { photo } from '../lib/images.js';
+import { site } from '../lib/data.js';
+import { eyebrow, h2 } from '../lib/ui.js';
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+---
+<section id="team" class="py-16 md:py-24 bg-white scroll-mt-32">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class={`${eyebrow} mb-2`}>Our people</p>
+    <h2 class={`${h2} mb-3`}>Meet the team</h2>
+    <p class="text-lg text-ink-muted max-w-2xl mb-10">Experienced, friendly instructors and office staff who look after your training from first call to certificate.</p>
+    {site.showDraftNotes && <p class="mb-8 rounded-lg bg-[#fff7e0] border border-[#f2cf73] text-[#5c4400] px-4 py-3 text-sm max-w-3xl"><strong>Waiting on CRS:</strong> team names, roles, short bios and photos. Only the Managing Director is confirmed so far.</p>}
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {site.team.map((m) => (
+        <li class="rounded-2xl border border-line overflow-hidden bg-white">
+          <div class="aspect-square bg-linear-to-br from-ground-image to-[#d3e1f0] relative">
+            {m.photo
+              ? <Image src={photo(m.photo)} alt={`${m.name}, ${m.role}`} width={400} height={400} class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              : <span class="absolute inset-0 grid place-items-center text-5xl font-extrabold text-brand/70" aria-hidden="true">{initials(m.name)}</span>}
+          </div>
+          <div class="p-5">
+            <p class="text-lg font-bold text-ink">{m.name}</p>
+            <p class="text-[15px] font-semibold text-[#9a4a00]">{m.role}</p>
+            {m.bio && <p class="mt-2 text-[15px] text-ink-muted leading-relaxed">{m.bio}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

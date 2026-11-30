@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import FormStatus from '../../components/FormStatus.astro';
 import ContactAside from '../../components/ContactAside.astro';
+import Venues from '../../components/Venues.astro';
 import { site, courses } from '../../lib/data.js';
 import { inputCls, labelCls, btnPrimary, eyebrow } from '../../lib/ui.js';
 const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }];
@@ -43,4 +44,5 @@ const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact
       <ContactAside />
     </div>
   </section>
+  <Venues />
 </Layout>
