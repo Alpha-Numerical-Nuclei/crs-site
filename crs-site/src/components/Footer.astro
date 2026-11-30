@@ -1,7 +1,7 @@
 ---
 import { Phone, MapPin, Check } from 'lucide-react';
 import { site, categories, navFor, url } from '../lib/data.js';
-const cols = categories.filter((c) => ['forklift-training-courses', 'operator-training', 'instructor'].includes(c.path));
+const cols = categories.filter((c) => ['forklift-training-courses', 'operator-training'].includes(c.path));
 const isHome = Astro.url.pathname === '/';
 const { ctaBand = true } = Astro.props;
 const company = [
@@ -31,7 +31,7 @@ const link = 'hover:text-white transition-colors';
     <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)] mb-14">
       <div>
         <a href="/" aria-label="CRS Training Services – home"><img src="/crs-logo.png" alt="CRS Training Services Ltd" class="h-14 w-auto bg-white rounded-lg p-1.5" width="150" height="56" loading="lazy" /></a>
-        <p class="leading-relaxed mt-5 mb-4">Forklift, operator and instructor training from our {site.base} centre or on your site, across Gloucestershire, Bristol, South Wales and beyond.</p>
+        <p class="leading-relaxed mt-5 mb-4">Forklift, operator and workplace safety training from our {site.base} centre or on your site, across Gloucestershire, Bristol, South Wales and beyond.</p>
         <a href={site.phoneHref} class="inline-flex items-center gap-2 text-white font-bold text-lg hover:text-accent transition-colors"><Phone className="w-5 h-5 text-accent" /> {site.phone}</a>
         <ul class="mt-5 space-y-1.5">{site.accreditations.map((a) => <li class="flex items-start gap-2"><Check className="w-4 h-4 text-accent shrink-0 mt-0.5" />{a}</li>)}</ul>
       </div>

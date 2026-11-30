@@ -4,10 +4,10 @@ import { Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const COURSE_OPTIONS = [
-  'Counterbalance Forklift', 'Reach Truck', 'Instructor / Examiner Training', 'Telehandler',
+  'Counterbalance Forklift', 'Reach Truck', 'Telehandler',
   'MEWP Scissor & Cherry Picker', 'Quad Bike / ATV', 'Banksman / Tail Lift / Tow Tractor',
   'Overhead Crane / HIAB', 'Manual Handling', 'Health & Safety', 'First Aid',
-  'Fire Warden / Fire Risk', 'Driver CPC', 'Driver Assessment', 'Trailer & Caravan Towing',
+  'Fire Warden / Fire Risk', 'Driver Assessment', 'Trailer & Caravan Towing',
   'Tachograph Analysis', 'eLearning Online Course', 'Other / Not Sure',
 ];
 

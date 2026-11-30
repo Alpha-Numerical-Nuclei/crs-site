@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { category, group, course, url } from '@/lib/data.js';
 import counterbalance from '@/assets/emergent/counterbalance.jpg';
 import reach from '@/assets/emergent/reach.jpg';
-import instructor from '@/assets/emergent/instructor.jpg';
+import delivery from '@/assets/emergent/delivery.jpg';
 
 // Resolve a site path to a real hub/course; throws at build time if a path is dead.
 const resolve = (path) => {
@@ -15,7 +15,7 @@ const resolve = (path) => {
 const featured = [
   { image: counterbalance, alt: 'Counterbalance forklift operator training in a warehouse', caption: 'Counterbalance B1/B2 Rig', code: 'Code: CB-01 • 1 to 5 Days', title: 'Counterbalance Forklift', desc: '20 years of counterbalance courses — novice, experienced, refresher and conversion at our centre or your site.', meta: 'Novice / Conversion / Refresher', href: resolve('forklift-training-courses/counterbalance') },
   { image: reach, alt: 'Reach truck training in a narrow aisle warehouse', caption: 'Reach Truck Narrow Aisle', code: 'Code: RT-02 • 1 to 5 Days', title: 'Reach Truck', desc: 'Reach truck courses from novice to refresher — high-bay stacking and narrow aisle precision control.', meta: 'Novice to Refresher', href: resolve('forklift-training-courses/reach') },
-  { image: instructor, alt: 'Forklift instructor training course', caption: 'Instructor & Examiner', code: 'Code: IN-03 • In-House Trainer', title: 'Instructor Training', desc: 'Forklift examiner, instructional techniques and direct entry courses for your own in-house trainer.', meta: 'ITSSAR Registered Path', href: resolve('instructor') },
+  { image: delivery, alt: 'Operator training on site', caption: 'Lifting, Driving & Safety', code: 'Code: OP-03 • At Your Site', title: 'Operator Training', desc: 'MEWP, crane, HIAB, towing, manual handling, first aid and fire safety courses.', meta: 'Our Centre or Your Site', href: resolve('operator-training') },
 ];
 
 const more = [

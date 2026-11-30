@@ -304,15 +304,14 @@
     "facts": {
       "duration": "One normal working shift",
       "delegates": "1 driver per assessment",
-      "certification": "DSA-registered assessors; JAUPT-approved Driver CPC provider",
+      "certification": "DSA-registered assessors",
       "location": "Anywhere in the UK",
       "prerequisites": "Driver's current licence; relevant driver history"
     },
     "sections": [
       { "heading": "Our approach", "body": "The assessor accompanies the driver in their usual working environment. No vehicle is taken out of service for a test route, and your operation keeps running." },
       { "heading": "Assessment reports", "body": "Written in plain, easy-to-read language with no complex scoring. Each concludes with a written summary of the driver's ability and attitude." },
-      { "heading": "Before the assessment", "body": ["Provide useful records, e.g. accident history and vehicle misuse incidents", "The driver must produce their current driving licence"] },
-      { "heading": "Driver CPC", "body": "We're approved to deliver Driver CPC and can incorporate many types of training towards it." }
+      { "heading": "Before the assessment", "body": ["Provide useful records, e.g. accident history and vehicle misuse incidents", "The driver must produce their current driving licence"] }
     ]
   },
   {
@@ -341,7 +340,13 @@
     "navTitle": "Tail Lift",
     "title": "Tail Lift Training",
     "summary": "For new and experienced users: tail lift controls, routine maintenance, fault diagnosis and basic repairs.",
-    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": "Your site",
+      "prerequisites": null
+    },
     "sections": [
       { "heading": "Course overview", "body": ["Tail lift controls", "Routine maintenance requirements", "Fault diagnosis", "Basic repair procedures", "Correct working practices"] },
       { "heading": "Equipment covered", "body": ["Tail lifts", "Roller shutters", "Decks"] }
@@ -354,7 +359,14 @@
     "navTitle": "Banksman",
     "title": "Banksman Training",
     "summary": "Guiding reversing vehicles safely in confined areas: hazards, hand signals and the differences between articulated and rigid vehicles.",
-    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site, or our centre", "prerequisites": null, "online": true },
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": "Your site, or our centre",
+      "prerequisites": null,
+      "online": true
+    },
     "sections": [
       { "heading": "Learning outcomes", "body": ["The risks posed by reversing vehicles", "Communicating with standard hand signals", "The banksman's responsibilities", "Relevant Highway Code guidance", "Suitable clothing for the role"] },
       { "heading": "Online option", "body": "An online version of this course is also available." }
@@ -431,7 +443,14 @@
     "navTitle": "Abrasive Wheels",
     "title": "Abrasive Wheel Safety Training",
     "summary": "Nearly half of abrasive wheel accidents come from operator error or unsafe systems of work. This course covers legislation, mounting, inspection and safe use.",
-    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site, or our centre", "prerequisites": null, "online": true },
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": "Your site, or our centre",
+      "prerequisites": null,
+      "online": true
+    },
     "sections": [
       { "heading": "Course content", "body": ["Legal duties under PUWER 1998 and HSWA 1974", "Employer and employee responsibilities", "Hazards and precautions, including hand-arm vibration", "Wheel markings and their meaning", "Correct mounting and balancing", "Inspection and testing: who, how and how often", "Safe operation, maintenance and storage", "Selecting and inspecting PPE", "Risk assessments and method statements", "Test paper and review"] },
       { "heading": "Who needs it", "body": "All operators who use any type of abrasive wheel, and their employers." }
@@ -444,7 +463,13 @@
     "navTitle": "Fire Warden / Marshal",
     "title": "Fire Warden (Fire Marshal) Training",
     "summary": "Prepares staff to lead evacuations, sweep the building, take the roll call and promote fire safety day to day.",
-    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": "Your site",
+      "prerequisites": null
+    },
     "sections": [
       { "heading": "The role", "body": "A fire warden checks the building is clear, takes a roll call at the assembly point and makes sure no one re-enters until it's declared safe." },
       { "heading": "Duties covered", "body": ["Developing and applying emergency procedures", "Monitoring fire risk controls", "Raising fire safety awareness", "Instructing colleagues on emergency response", "Leading fire drills and evacuations", "Accounting for everyone", "Assisting people during an emergency"] }
@@ -457,88 +482,16 @@
     "navTitle": "Staff Fire Awareness",
     "title": "Staff Basic Fire Training",
     "summary": "Foundational fire safety for all employees, helping employers meet their duty to train staff for fire emergencies.",
-    "facts": { "duration": null, "delegates": null, "certification": null, "location": "Your site", "prerequisites": null },
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": "Your site",
+      "prerequisites": null
+    },
     "sections": [
       { "heading": "Course content", "body": ["Employer duties for fire training", "Building and using a fire action plan", "How fires start and spread", "Choosing the right extinguisher for each fire type"] },
       { "heading": "Tailored to your industry", "body": "We cover the fundamentals and, where possible, focus on fire risks specific to your sector." }
-    ]
-  },
-  {
-    "path": "instructor/instructional-techniques",
-    "category": "instructor",
-    "group": null,
-    "navTitle": "Instructional Techniques",
-    "title": "Instructional Techniques & Methods",
-    "summary": "For prospective instructors who want to plan and deliver structured theory and practical training in the workplace.",
-    "facts": {
-      "duration": "5 days",
-      "delegates": null,
-      "certification": "ITSSAR accredited, externally monitored",
-      "location": "Lydney centre, or your site",
-      "prerequisites": "Qualified operator / qualified in the discipline taught"
-    },
-    "sections": [
-      { "heading": "Course objectives", "body": ["Explain health and safety requirements for the discipline", "Explain training recommendations", "Describe instructional techniques, including basic task analysis", "Demonstrate the required operating standard", "Write structured lesson plans", "Deliver a structured classroom lesson", "Deliver a structured practical session", "Produce clear, concise reports"] },
-      { "heading": "Course content", "body": ["Instructor role and responsibilities", "Learning incentives and methods", "Principles of instruction", "Lesson planning", "Classroom delivery and Q&A technique", "Training aids", "Teaching by demonstration", "Running practical sessions", "Assessment methods", "Report writing", "Preparing syllabuses and programmes"] },
-      { "heading": "Assessment & materials", "body": "Continuous assessment throughout. Delegates receive the current ITSSAR compendium and additional training aids." }
-    ]
-  },
-  {
-    "path": "instructor/forklift-examiner-course",
-    "category": "instructor",
-    "group": null,
-    "navTitle": "Forklift Instructor / Examiner",
-    "title": "Forklift Instructor & Examiner Course",
-    "summary": "For experienced, qualified lift truck operators who want to train and test operators to the L117 standard and join the ITSSAR register.",
-    "facts": {
-      "duration": "10 days",
-      "delegates": null,
-      "certification": "Entry on the ITSSAR instructor/examiner register, certificate and ID card",
-      "location": "Lydney centre, or your site",
-      "prerequisites": "Workplace forklift experience; refresher & test within 6 months (we can arrange)"
-    },
-    "sections": [
-      { "heading": "Course aim", "body": "Qualify prospective instructors to teach and test operators, in theory and practice, to the standard in HSC Approved Code of Practice L117 'Rider Operated Lift Trucks – Operator Training'." },
-      { "heading": "Learning objectives", "body": ["Health and safety legislation for lift trucks and work equipment", "Training recommendations", "Instructional techniques and methods", "Operating ability to the required standard", "Deliver a structured classroom lesson", "Deliver a practical demonstration and practical session", "Apply the Basic Skills Test", "Write a concise report with recommendations"] },
-      { "heading": "Assessment & materials", "body": "Continuous assessment throughout. Delegates receive the ITSSAR compendium and additional resources." }
-    ]
-  },
-  {
-    "path": "instructor/examiner-refresher-course",
-    "category": "instructor",
-    "group": null,
-    "navTitle": "Examiner Refresher",
-    "title": "Instructor / Examiner Refresher Course",
-    "summary": "Re-qualifies ITSSAR-registered instructors to keep teaching and testing lift truck operators to the L117 standard.",
-    "facts": {
-      "duration": "3–5 days",
-      "delegates": null,
-      "certification": "Re-entry on the ITSSAR register, new certificate and ID card",
-      "location": "Lydney centre, or your site",
-      "prerequisites": "Current ITSSAR registration (6-month grace period)"
-    },
-    "sections": [
-      { "heading": "Course objectives", "body": ["Health and safety law for lift trucks and work equipment", "Training recommendations", "Instructional techniques", "Required operating standard", "Classroom lesson, practical demonstration and practical session", "Basic skills testing principles", "Clear, concise reporting"] },
-      { "heading": "Entry requirements", "body": "You must still be registered. ITSSAR allows a 6-month grace period after the expiry date on your certificate and ID card." }
-    ]
-  },
-  {
-    "path": "instructor/forklift-direct-entry",
-    "category": "instructor",
-    "group": null,
-    "navTitle": "Direct Entry (RTITB/NPORS/AITT)",
-    "title": "Direct Entry for RTITB, NPORS & AITT Instructors",
-    "summary": "Already a registered forklift instructor with another body? Transfer to the ITSSAR register.",
-    "facts": {
-      "duration": "5 days",
-      "delegates": null,
-      "certification": "Entry on the ITSSAR register, certificate and ID card",
-      "location": "Lydney centre, or your site",
-      "prerequisites": "Current RTITB, NPORS or AITT instructor registration"
-    },
-    "sections": [
-      { "heading": "Course aim", "body": "Train existing registered instructors in the methods ITSSAR recognises for teaching and testing lift truck operators, following L117." },
-      { "heading": "Course objectives", "body": ["Health and safety at work for lift trucks", "Training recommendations", "Instructional techniques", "Required operating standard", "Classroom lesson, demonstration and practical session", "Basic skills test principles", "Clear, concise reporting"] }
     ]
   },
   {

@@ -7,7 +7,7 @@ import { courses, categories } from '../lib/data.js';
 const cats = categories.filter((c) => courses.some((x) => x.category === c.path));
 const trail = [{ title: 'Home', href: '/' }, { title: 'All Courses', href: '/courses/' }];
 ---
-<Layout title="All Training Courses" description="Search every CRS training course: forklift, MEWP, HIAB, towing, first aid, manual handling, fire safety and instructor courses.">
+<Layout title="All Training Courses" description="Search every CRS training course: forklift, MEWP, HIAB, towing, first aid, manual handling, fire safety and more.">
   <PageHero trail={trail} title="All courses" lead={`${courses.length} courses. Search or filter to find the right one.`} />
   <section class="py-14 md:py-20">
     <div class="max-w-6xl mx-auto px-6">

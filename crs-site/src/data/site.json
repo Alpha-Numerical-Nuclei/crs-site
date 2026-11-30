@@ -6,7 +6,6 @@
   "base": "Lydney, Gloucestershire",
   "accreditations": [
     "ITSSAR approved forklift training",
-    "JAUPT approved Driver CPC provider",
     "TOPS registered"
   ],
   "areas": {
@@ -89,13 +88,6 @@
         }
       ],
       "navLabel": "Operator"
-    },
-    {
-      "path": "instructor",
-      "title": "Instructor Training",
-      "blurb": "Become an ITSSAR-registered forklift instructor or examiner, or renew your registration.",
-      "groups": [],
-      "navLabel": "Instructor"
     },
     {
       "path": "elearning",

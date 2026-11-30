@@ -5,7 +5,6 @@ import delivery from '@/assets/emergent/delivery.jpg';
 
 const badges = [
   { title: 'ITSSAR Accredited', desc: 'Training delivered to the ITSSAR standard by registered instructors.' },
-  { title: 'Driver CPC', desc: 'Qualified periodic training modules for professional drivers.' },
   { title: 'DSA Registered Assessors', desc: 'Driver assessments available across the United Kingdom.' },
 ];
 ---
@@ -42,7 +41,7 @@ const badges = [
       </figure>
     </div>
 
-    <div id="accreditation" class="mt-16 grid sm:grid-cols-3 gap-4">
+    <div id="accreditation" class="mt-16 grid sm:grid-cols-2 gap-4">
       {badges.map((b) => (
         <div class="p-6 bg-white border border-line rounded-xl shadow-sm">
           <div class="font-mono-crs text-xs uppercase tracking-widest text-accent font-semibold mb-2">{b.title}</div>
