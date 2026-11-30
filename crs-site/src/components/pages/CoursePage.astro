@@ -14,6 +14,7 @@ import { Check, Phone, Clock, Users, Award, MapPin, ClipboardCheck, Monitor } fr
 import { reviewsForCourse } from '../../lib/reviews.js';
 import { site, group, category, coursesIn, coursesInGroup, crumbs, levelsFor, related, url, sectionOf } from '../../lib/data.js';
 import { imageFor } from '../../lib/images.js';
+import wp from '../../data/wp-pages.json';
 import { btnBook, btnOnDark, btnSecondary } from '../../lib/ui.js';
 
 const { data } = Astro.props;
@@ -29,6 +30,8 @@ const sideList = data.group ? coursesInGroup(data.group) : coursesIn(data.catego
 const sideTitle = grp?.title ?? 'Other lift trucks';
 const bookHref = `/contact/?course=${encodeURIComponent(data.navTitle)}#book`;
 const rel = related(data);
+// Optional: the client's exact WordPress copy (npm run import:wp, then site.json useOriginalCopy: true).
+const original = site.useOriginalCopy ? wp[path] : null;
 
 const schema = [
   {
@@ -71,7 +74,7 @@ const schema = [
 
   <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-12 lg:gap-16 py-12 md:py-16 items-start">
     <article class="min-w-0">
-      {data.sections.map((s) => (
+      {original ? <div class="prose-crs" set:html={original.html} /> : data.sections.map((s) => (
         <section class="py-7 border-b border-line first:pt-0">
           <h2 class="text-2xl font-extrabold tracking-tight text-ink mb-4">{s.heading}</h2>
           {s.table ? (

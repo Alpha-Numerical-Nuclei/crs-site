@@ -1,44 +1,71 @@
 # CRS Training — Astro site
 
-Static multi-page site. Every course page is generated from **one template + data**, with URLs matching the old WordPress site 1:1.
+Static multi-page site for CRS Training Services, rebuilt to the client brief (Nov 2026).
+Every page is generated from **templates + data files**; URLs match the old WordPress site
+(old URLs that no longer exist have 301s in `public/_redirects`).
 
 ## Commands
     npm install
     npm run dev        # localhost:4321
     npm run build      # → dist/
-    npm run import:wp  # pull original copy from WordPress REST API
+    npm run check      # every old URL (scripts/urls.txt, scripts/live-urls.txt) resolves; no broken internal links
+    npm run audit      # titles, descriptions, one h1, image alt, valid JSON-LD on every page
+    npm run import:wp  # optional: pull original course copy from the WordPress REST API
 
-## Where things live
+## Editing content (no code needed)
 | File | What |
 |---|---|
-| `src/data/courses.json` | Every course: title, summary, facts strip, sections, nav label. Add a course = add an object. |
-| `src/data/site.json` | Categories/groups (drives mega menu, hubs, breadcrumbs), phone, areas, `useOriginalCopy` toggle |
-| `src/pages/[...slug].astro` | Generates all category hubs, sub-category hubs and course pages |
-| `src/pages/index.astro` | Homepage, composed from `src/components/emergent/*` |
-| `src/pages/courses.astro` | Searchable/filterable course finder |
-| `src/styles/emergent.css` | Design tokens, fonts, keyframes (Tailwind 4 `@theme`) |
-| `src/data/reviews.json` | Google reviews, copied verbatim (never edit the text). `tags` = page paths a review appears on |
-| `functions/api/` | Cloudflare Pages Functions: `enquiry.js`, `callback.js` (email via Resend) |
-| `public/_redirects` | 301s for old footer URLs (Cloudflare Pages) |
+| `src/data/courses.json` | Every practical course: title, summary, key facts, sections, category codes (`classes`), photo (`image`), optional `metaTitle`/`metaDescription`. `"draft": true` marks copy written for review. Add a course = add an object (and list it in `site.json` `nav`). |
+| `src/data/site.json` | Phone, address, venues, team, FAQs, accreditations, areas, **menu (`nav`)**, URL categories/groups (incl. counterbalance/reach category codes, duration tables, conversions note), analytics and chat IDs, `showDraftNotes`. |
+| `src/data/elearning.json` | 64 eLearning courses (migrated from the live site): copy, duration, price, approvals, VideoTile buy/trial links, topic; bundles. |
+| `src/data/reviews.json` | Google reviews, copied verbatim (never edit the text). `tags` = page paths a review belongs to. |
+| `src/assets/photos/` | Photos referenced by name from the data files (`"image": "reach-truck"`). |
 
-## Design system (ported from Emergent)
-- Tailwind 4 tokens live in `src/styles/emergent.css` (`bg-accent`, `text-ink`, `border-line`, `font-disp`, `font-mono-crs`, `animate-crs-*`). Fonts (Archivo, IBM Plex Mono) are self-hosted via Fontsource.
-- Homepage sections are `.astro` files in `src/components/emergent/`. Only `EnquiryForm.jsx` is React (`client:visible`), so no other page ships JS.
-- Shared form/button class strings live in `src/lib/ui.js`; inner pages use `PageHero.astro`.
-- In `.astro` files pass `className=` (not `class=`) to lucide-react icons.
+The build fails with a clear message if the menu lists a page that doesn't exist, lists a course
+twice, or leaves a course out; or if an eLearning course has an unknown group/topic.
 
-## Content: before launch
-- Course copy in `courses.json` is **structured and lightly reworded** from the live site. For the client's exact wording run `npm run import:wp`, then set `"useOriginalCopy": true` in `site.json`.
-- **Trailer/B+E page:** old site says a B+E test is required. That test was abolished Dec 2021. Rewritten accordingly; confirm certification wording with client (`[CLIENT TO CONFIRM]`).
+## How it fits together
+| File | What |
+|---|---|
+| `src/pages/[...slug].astro` | Dispatches every category, group, course and eLearning URL to a template in `src/components/pages/` |
+| `src/components/pages/` | `CoursePage`, `HubPage`, `ElearningPage`, `ElearningCoursePage` |
+| `src/components/` | Header/Footer (driven by `site.json` `nav`), PageHero, CourseCard, BookingForm, Venues, Team, Reviews, Consent, MapEmbed |
+| `src/lib/` | `data.js` (lookups, nav guard), `elearning.js`, `reviews.js` (relevance per page), `images.js`, `ui.js` (shared button/field classes) |
+| `src/styles/site.css` | Tailwind 4 tokens: logo blue `brand` #00468b, amber `cta` for booking actions, Figtree font |
+| `functions/api/` | Cloudflare Pages Functions: `enquiry.js` (booking form), `callback.js`; email via Resend |
+| `public/_redirects` | 301s: old footer URLs, removed Instructor pages, old eLearning Social Care area |
+
+Accessibility target is WCAG 2.2 AA: keep text contrast ≥ 4.5:1 (use the tokens), give icons
+`aria-hidden`, and in `.astro` files pass `className=` (not `class=`) to lucide-react icons.
+
+## Cookies, analytics and chat
+Nothing non-essential loads until the visitor consents (banner + settings dialog, `src/components/Consent.astro`).
+- **GA4:** put CRS's measurement ID in `site.json` → `analytics.ga4Id`. Conversions sent: `generate_lead` (booking and call-back forms), `chat_started`, `phone_click`, `begin_checkout` / `elearning_trial` (eLearning clicks).
+- **Live chat:** create a Tawk.to account (free) owned by CRS and put its property/widget IDs in `site.json` → `chat`. Until then the chat button shows a "ready to connect" note while `showDraftNotes` is on, and is hidden when it's off.
+- **Google Maps** (contact page) loads only on consent or when the visitor clicks "Show map".
+
+## Forms
+`BookingForm.astro` posts to `/api/enquiry`; the call-back page posts to `/api/callback`. Both work without
+JavaScript. Set `RESEND_API_KEY` (secret), `MAIL_FROM` (Resend-verified sender) and `MAIL_TO` in
+Cloudflare Pages > Settings > Variables (see `.dev.vars.example`). No rate limiting yet: add a Cloudflare
+WAF rate-limit rule or Turnstile if spam appears.
+
+## Before launch (waiting on CRS)
+- Set `"showDraftNotes": false` in `site.json` (hides the yellow review notes).
+- Review draft copy: the 12 new course pages (`"draft": true`), FAQs (`faqsNote`), privacy notice (`/privacy/`, marked draft), Small Warehouse bundle contents and price.
+- Confirm the training centre address (`addressNote`) and accreditations.
+- Team names, roles, bios and photos (`site.json` `team`). Machinery photos for each course (`src/assets/photos`, then `"image"` on the course). The current photos are generic stock placeholders.
+- GA4 measurement ID and Tawk.to IDs from accounts CRS owns; Resend variables.
+- **Trailer/B+E page:** old site says a B+E test is required. That test was abolished Dec 2021. Rewritten accordingly; confirm certification wording (`[CLIENT TO CONFIRM]`).
 - Fill blank facts (duration/certification) for: MEWPs, overhead crane, tail lift, banksman, fire courses, abrasive wheels.
-- eLearning sub-pages are placeholders: add course lists/pricing.
-- Forms post to `/api/enquiry` and `/api/callback` (Pages Functions). Set `RESEND_API_KEY` (secret), `MAIL_FROM` (a Resend-verified sender) and `MAIL_TO` in Cloudflare Pages > Settings > Variables. See `.dev.vars.example`. No rate limiting yet: add a Cloudflare WAF rate-limit rule or Turnstile if spam appears.
-- Add address, email, opening hours (not on current site).
+- eLearning course PDFs ("Course Detail") were hosted on the old WordPress site and are not migrated.
+- For the client's exact original course wording: `npm run import:wp`, then `"useOriginalCopy": true`.
+- CMS: the brief prefers WordPress "though we are open to alternative recommendations". Content is in JSON files so a git-based editor (e.g. Pages CMS or Decap) can be added for staff; not set up yet.
 
 ## Google reviews
-- `src/data/reviews.json` holds a hand-picked selection of Google reviews, copied verbatim. Never reword, shorten or fix typos in them. No API, no build-time fetching.
-- `tags` lists page paths: a course page (or the tachograph page) shows reviews tagged with its path, otherwise Laura Thomas, TKM Engineering and The Grand Pier (max 3). The eLearning hub shows reviews tagged `elearning`. Homepage shows Julia, Garry Leigh and Wyedean Scaffolding. Logic: `src/lib/reviews.js`.
-- `/testimonials/` shows all of them. No average rating or review total is shown (it's a selection), and no Review/AggregateRating schema is output.
+- `reviews.json` is a hand-picked selection of Google reviews, copied verbatim. Never reword, shorten or fix typos.
+- Every course and hub page shows up to three: reviews tagged with that page, then its group/category, then the general set (Laura Thomas, TKM Engineering, The Grand Pier). Logic: `src/lib/reviews.js`.
+- No average rating or review total is shown (it's a selection), and no Review/AggregateRating schema is output.
 
 ## Deploy (Cloudflare Pages)
 Build command `npm run build`, output `dist`.
