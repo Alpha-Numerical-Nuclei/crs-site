@@ -2,10 +2,8 @@
 import { Image } from 'astro:assets';
 import { Search, Star, Award, CalendarDays, MapPin } from 'lucide-react';
 import { site } from '../../lib/data.js';
-import { reviews } from '../../lib/reviews.js';
 import { photo } from '../../lib/images.js';
 import { btnBook, btnOnDark } from '../../lib/ui.js';
-const avg = (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1);
 ---
 <section class="relative bg-brand-dark text-white overflow-hidden">
   <Image src={photo('counterbalance-forklift')} alt="" width={1600} height={900} widths={[800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high"
@@ -27,7 +25,7 @@ const avg = (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed
       </div>
     </form>
     <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-white/90">
-      <li class="flex items-center gap-2"><Star className="w-5 h-5 text-cta fill-current" aria-hidden="true" />{avg} from {reviews.length} Google reviews</li>
+      <li><a href="/testimonials/" class="flex items-center gap-2 hover:underline underline-offset-4"><Star className="w-5 h-5 text-cta fill-current" aria-hidden="true" />Five-star Google reviews from local employers</a></li>
       <li class="flex items-center gap-2"><CalendarDays className="w-5 h-5 text-cta" aria-hidden="true" />Certificates out in 7–10 working days</li>
       <li class="flex items-center gap-2"><MapPin className="w-5 h-5 text-cta" aria-hidden="true" />Our centre or your site</li>
     </ul>

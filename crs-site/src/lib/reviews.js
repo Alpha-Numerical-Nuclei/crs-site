@@ -39,7 +39,6 @@ export const reviewsForCourse = (path) => reviewsForPage(path);
 
 /** A short review for sidebars (shortest five-star text). */
 export const shortReview = [...reviews].filter((r) => r.rating === 5).sort((a, b) => a.text.length - b.text.length)[0];
-export const averageRating = reviews.reduce((n, r) => n + r.rating, 0) / reviews.length;
 
 /** Course pages a review is tagged with (non-course tags such as "elearning" are skipped). */
 export const courseLinksFor = (r) =>
