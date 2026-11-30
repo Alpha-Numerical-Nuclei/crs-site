@@ -44,6 +44,10 @@ const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact
   </section>
 </Layout>
 <script>
+  // Conversion event for analytics (Stage 9). The form itself is a plain POST.
+  document.querySelector('form[action="/api/callback"]')?.addEventListener('submit', () => {
+    document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'callback' } }));
+  });
   // Pre-select the course when arriving from a course page (?course=…)
   const c = new URLSearchParams(location.search).get('course');
   const sel = document.getElementById('course');

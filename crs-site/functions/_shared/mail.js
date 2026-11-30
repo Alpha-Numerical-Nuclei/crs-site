@@ -1,7 +1,7 @@
 // Shared helpers for the form endpoints (Cloudflare Pages Functions).
 // Files under functions/ that export no onRequest* handler are not routed.
 
-const MAX = { name: 120, company: 160, email: 200, phone: 40, course: 160, experience: 120, time: 40, delegates: 10, message: 4000, page: 200 };
+const MAX = { name: 120, company: 160, email: 200, phone: 40, course: 160, experience: 120, level: 80, time: 40, delegates: 10, venue: 60, postcode: 12, date: 10, message: 4000, page: 200, form: 20 };
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');

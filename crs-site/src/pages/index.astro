@@ -5,7 +5,7 @@ import SectionGrid from '../components/home/SectionGrid.astro';
 import CourseCard from '../components/CourseCard.astro';
 import Reviews from '../components/Reviews.astro';
 import Venues from '../components/Venues.astro';
-import EnquiryForm from '../components/emergent/EnquiryForm.jsx';
+import BookingForm from '../components/BookingForm.astro';
 import { site, course } from '../lib/data.js';
 import { homeReviews } from '../lib/reviews.js';
 import { eyebrow, h2 } from '../lib/ui.js';
@@ -47,5 +47,7 @@ const schema = {
   </section>
   <Venues />
   <Reviews reviews={homeReviews} title="Trusted by local employers" tone="alt" />
-  <EnquiryForm client:visible phone={site.phone} phoneHref={site.phoneHref} />
+  <section class="py-16 md:py-24 bg-ground-form">
+    <div class="max-w-4xl mx-auto px-6"><BookingForm id="enquiry" heading="Book your training" /></div>
+  </section>
 </Layout>

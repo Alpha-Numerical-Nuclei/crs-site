@@ -1,0 +1,151 @@
+---
+// Booking / course enquiry form (client: "Booking/course enquiry form", modelled on the
+// ATraining register page: contact details, then course details).
+// Works without JavaScript (plain POST to /api/enquiry, which redirects back with #sent /
+// #error). With JavaScript it sends JSON, shows the result inline, pre-selects the course
+// from ?course=…, and fires a "crs:conversion" event that analytics picks up (Stage 9).
+import FormStatus from './FormStatus.astro';
+import { Phone } from 'lucide-react';
+import { site, nav, courses, sectionOf } from '../lib/data.js';
+import { inputCls, labelCls, btnBook } from '../lib/ui.js';
+
+const { id = 'book', heading = 'Book or enquire about a course', intro = "Tell us what you need and we'll confirm dates and send a quote, usually the same working day." } = Astro.props;
+const groups = nav
+  .map((s) => ({ title: s.title, items: courses.filter((c) => sectionOf(c.path) === s).map((c) => c.navTitle) }))
+  .filter((g) => g.items.length);
+const fid = (k) => `${id}-${k}`;
+const legend = 'text-xl font-extrabold text-ink pb-3 mb-6 border-b border-line w-full';
+---
+<div id={id} class="bg-white border border-line rounded-2xl p-6 md:p-10 shadow-lg scroll-mt-32">
+  <div class="flex flex-wrap items-start justify-between gap-4 mb-8">
+    <div class="max-w-xl">
+      <h2 class="text-[clamp(1.6rem,2.6vw,2.1rem)] font-extrabold tracking-tight text-ink">{heading}</h2>
+      <p class="mt-2 text-ink-muted">{intro}</p>
+    </div>
+    <a href={site.phoneHref} class="inline-flex items-center gap-2 font-bold text-brand hover:underline underline-offset-4"><Phone className="w-4 h-4" aria-hidden="true" />{site.phone}</a>
+  </div>
+  <FormStatus />
+  <p class="js-status hidden mb-6 rounded-lg border px-4 py-3" role="status" aria-live="polite" tabindex="-1"></p>
+
+  <form class="js-booking space-y-10" method="post" action="/api/enquiry" novalidate>
+    <input type="hidden" name="form" value="booking" />
+    <fieldset>
+      <legend class={legend}>Your details</legend>
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+        <div><label for={fid('name')} class={labelCls}>Full name <span class="text-[#a32020]" aria-hidden="true">*</span></label><input id={fid('name')} name="name" required autocomplete="name" class={inputCls} /></div>
+        <div><label for={fid('company')} class={labelCls}>Company <span class="font-normal text-ink-subtle">(optional)</span></label><input id={fid('company')} name="company" autocomplete="organization" class={inputCls} /></div>
+        <div><label for={fid('email')} class={labelCls}>Email <span class="text-[#a32020]" aria-hidden="true">*</span></label><input id={fid('email')} name="email" type="email" required autocomplete="email" class={inputCls} /></div>
+        <div><label for={fid('phone')} class={labelCls}>Phone <span class="text-[#a32020]" aria-hidden="true">*</span></label><input id={fid('phone')} name="phone" type="tel" required autocomplete="tel" class={inputCls} /></div>
+        <div>
+          <label for={fid('time')} class={labelCls}>Best time to call</label>
+          <select id={fid('time')} name="time" class={inputCls}><option>Any time</option><option>Morning</option><option>Afternoon</option></select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class={legend}>Course details</legend>
+      <div class="grid md:grid-cols-2 gap-x-6 gap-y-5">
+        <div class="md:col-span-2">
+          <label for={fid('course')} class={labelCls}>Course <span class="text-[#a32020]" aria-hidden="true">*</span></label>
+          <select id={fid('course')} name="course" required class={`${inputCls} js-course`}>
+            <option value="">Choose a course…</option>
+            {groups.map((g) => <optgroup label={g.title}>{g.items.map((t) => <option>{t}</option>)}</optgroup>)}
+            <optgroup label="Other"><option>eLearning (online courses)</option><option>Not sure / something else</option></optgroup>
+          </select>
+        </div>
+        <div>
+          <label for={fid('level')} class={labelCls}>Experience</label>
+          <select id={fid('level')} name="level" class={inputCls}>
+            <option>Not sure</option><option>Novice (no experience)</option><option>Experienced (no certificate)</option><option>Refresher (certificate due)</option><option>Conversion (certified on another truck)</option>
+          </select>
+        </div>
+        <div><label for={fid('delegates')} class={labelCls}>Number of people</label><input id={fid('delegates')} name="delegates" type="number" min="1" max="999" inputmode="numeric" class={inputCls} /></div>
+        <fieldset class="md:col-span-2">
+          <legend class={labelCls}>Where would you like the training?</legend>
+          <div class="grid sm:grid-cols-3 gap-3">
+            {['At the CRS training centre', 'At our premises', 'Not sure yet'].map((v, i) => (
+              <label class="flex items-center gap-3 min-h-12 px-4 rounded-lg border border-line-input cursor-pointer has-checked:border-brand has-checked:bg-ground-image has-checked:font-semibold">
+                <input type="radio" name="venue" value={v} checked={i === 2} class="w-5 h-5 accent-brand js-venue" />{v}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="js-postcode" hidden>
+          <label for={fid('postcode')} class={labelCls}>Site postcode</label>
+          <input id={fid('postcode')} name="postcode" autocomplete="postal-code" class={inputCls} />
+        </div>
+        <div>
+          <label for={fid('date')} class={labelCls}>Preferred start date <span class="font-normal text-ink-subtle">(optional)</span></label>
+          <input id={fid('date')} name="date" type="date" class={`${inputCls} js-date`} />
+        </div>
+        <div class="md:col-span-2">
+          <label for={fid('message')} class={labelCls}>Anything else we should know? <span class="font-normal text-ink-subtle">(optional)</span></label>
+          <textarea id={fid('message')} name="message" rows="4" class={inputCls} placeholder="e.g. machine types, flexible dates, special requirements"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <div aria-hidden="true" class="absolute -left-[9999px]"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <button type="submit" class={`${btnBook} min-w-56 cursor-pointer disabled:opacity-60`}>Send enquiry</button>
+      <p class="text-sm text-ink-subtle max-w-md">We'll only use your details to respond to this enquiry. See our <a href="/privacy/" class="underline underline-offset-4">privacy notice</a>.</p>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.js-booking').forEach((form) => {
+    const root = form.parentElement!;
+    const status = root.querySelector<HTMLElement>('.js-status')!;
+    const postcode = form.querySelector<HTMLElement>('.js-postcode')!;
+    const date = form.querySelector<HTMLInputElement>('.js-date');
+    if (date) date.min = new Date().toISOString().slice(0, 10);
+
+    // Pre-select the course when arriving from a course page (?course=…)
+    const wanted = new URLSearchParams(location.search).get('course');
+    const sel = form.querySelector<HTMLSelectElement>('.js-course')!;
+    if (wanted) {
+      const opt = [...sel.options].find((o) => o.text === wanted);
+      if (opt) opt.selected = true;
+      else { sel.add(new Option(wanted, wanted, true, true), 1); }
+    }
+
+    const syncVenue = () => {
+      const v = (form.querySelector<HTMLInputElement>('.js-venue:checked'))?.value;
+      postcode.hidden = v !== 'At our premises';
+    };
+    form.querySelectorAll('.js-venue').forEach((r) => r.addEventListener('change', syncVenue));
+    syncVenue();
+
+    const show = (ok: boolean, msg: string) => {
+      status.className = `js-status mb-6 rounded-lg border px-4 py-3 ${ok ? 'border-green-300 bg-green-50 text-green-900' : 'border-red-300 bg-red-50 text-red-900'}`;
+      status.textContent = msg;
+      status.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // Accessible validation: let the browser show its messages on the first invalid field.
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const body = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...body, page: location.pathname }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'enquiry', course: body.course } }));
+        form.reset(); syncVenue();
+        show(true, "Thanks, we've got your enquiry and will be in touch shortly, usually the same working day.");
+      } catch {
+        show(false, 'Sorry, that did not send. Please try again or call 01594 563 820.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send enquiry';
+      }
+    });
+  });
+</script>
