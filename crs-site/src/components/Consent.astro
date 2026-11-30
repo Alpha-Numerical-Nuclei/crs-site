@@ -1,0 +1,210 @@
+---
+// Cookie consent (UK GDPR / PECR), Google Analytics 4, live chat and consent-gated embeds.
+// Brief: "cookie consent mechanism that blocks non-essential tracking scripts and third-party
+// embeds (such as Google Analytics and embedded Google Maps) until user consent is granted";
+// "GA4 ... track key conversions including enquiry forms, call-back requests, and live chat".
+//
+// Nothing non-essential is loaded until the visitor opts in. Choices are stored in
+// localStorage ("crs-consent") and can be changed from any [data-cookie-settings] button.
+// Conversions: other scripts dispatch `crs:conversion` events; they are sent to GA4 only
+// after analytics consent.
+import { MessageCircle, X } from 'lucide-react';
+import { site } from '../lib/data.js';
+const { ga4Id } = site.analytics;
+const { provider, propertyId, widgetId } = site.chat;
+const chatOn = Boolean(propertyId);
+const showChatButton = chatOn || site.showDraftNotes;
+const btn = 'inline-flex items-center justify-center min-h-11 px-5 rounded-full font-bold cursor-pointer';
+const cats = [
+  ['analytics', 'Analytics', 'Google Analytics helps us see which pages are useful so we can improve the site.'],
+  ['chat', 'Live chat', 'Lets you chat with our team. The chat provider sets cookies to keep your conversation going between pages.'],
+  ['maps', 'Maps', 'Shows embedded Google Maps, which may set Google cookies.'],
+];
+---
+<div id="crs-consent" data-ga={ga4Id} data-chat-provider={provider} data-chat-property={propertyId} data-chat-widget={widgetId}>
+  <section id="cc-banner" hidden aria-labelledby="cc-title" class="on-dark fixed inset-x-0 bottom-0 z-[60] bg-brand-dark text-white shadow-[0_-8px_30px_rgba(0,0,0,.25)]">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
+      <div class="flex-1">
+        <h2 id="cc-title" class="font-bold text-lg">Cookies on this site</h2>
+        <p class="text-[15px] text-white/90 mt-1">We use essential cookies to make the site work. With your permission we'd also like to use analytics, live chat and maps cookies. <a href="/cookies/" class="underline underline-offset-4">Cookie policy</a></p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-cc="accept" class={`${btn} bg-cta text-cta-ink hover:bg-cta-hover`}>Accept all</button>
+        <button type="button" data-cc="reject" class={`${btn} bg-white text-ink hover:bg-ground-image`}>Reject non-essential</button>
+        <button type="button" data-cookie-settings class={`${btn} border-2 border-white/70 text-white hover:bg-white/10`}>Choose cookies</button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="cc-dialog" aria-labelledby="cc-dialog-title" class="m-auto w-[min(36rem,calc(100vw-2rem))] rounded-2xl p-0 shadow-2xl backdrop:bg-ink/60">
+    <form method="dialog" class="p-6 md:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="cc-dialog-title" class="text-2xl font-extrabold text-ink">Cookie settings</h2>
+        <button type="submit" value="close" class="w-11 h-11 -mt-2 -mr-2 grid place-items-center rounded-full hover:bg-ground-alt cursor-pointer" aria-label="Close"><X className="w-5 h-5" aria-hidden="true" /></button>
+      </div>
+      <p id="cc-reason" class="hidden mt-3 rounded-lg bg-ground-image border border-line-accent px-4 py-3 text-[15px] text-ink"></p>
+      <div class="mt-5 space-y-3">
+        <div class="rounded-xl border border-line p-4">
+          <p class="font-bold text-ink">Essential <span class="ml-2 text-sm font-semibold text-ink-subtle">Always on</span></p>
+          <p class="text-[15px] text-ink-muted mt-1">Needed for the site to work, including remembering these choices.</p>
+        </div>
+        {cats.map(([key, label, desc]) => (
+          <label class="flex items-start gap-4 rounded-xl border border-line p-4 cursor-pointer has-checked:border-brand has-checked:bg-ground-image">
+            <input type="checkbox" name={key} class="mt-1 w-5 h-5 accent-brand shrink-0" />
+            <span><span class="block font-bold text-ink">{label}</span><span class="block text-[15px] text-ink-muted mt-1">{desc}</span></span>
+          </label>
+        ))}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="submit" value="save" class={`${btn} bg-brand text-white hover:bg-accent-hover`}>Save choices</button>
+        <button type="submit" value="accept" class={`${btn} bg-cta text-cta-ink hover:bg-cta-hover`}>Accept all</button>
+        <button type="submit" value="reject" class={`${btn} border-2 border-line-input text-ink hover:bg-ground-alt`}>Reject all</button>
+      </div>
+      <p class="mt-4 text-sm text-ink-subtle">More detail in our <a href="/cookies/" class="underline underline-offset-4">cookie policy</a> and <a href="/privacy/" class="underline underline-offset-4">privacy notice</a>.</p>
+    </form>
+  </dialog>
+
+  {showChatButton && (
+    <button type="button" id="cc-chat" class="fixed right-4 bottom-[68px] sm:bottom-5 z-50 inline-flex items-center gap-2 min-h-13 pl-4 pr-5 rounded-full bg-brand text-white font-bold shadow-xl hover:bg-accent-hover cursor-pointer" aria-haspopup="dialog">
+      <MessageCircle className="w-5 h-5" aria-hidden="true" />Chat with us
+    </button>
+  )}
+  {showChatButton && !chatOn && (
+    <div id="cc-chat-todo" hidden role="dialog" aria-labelledby="cc-chat-todo-h" class="fixed right-4 bottom-[132px] sm:bottom-20 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl bg-white border border-line shadow-2xl p-5">
+      <h2 id="cc-chat-todo-h" class="font-bold text-ink">Live chat: ready to connect</h2>
+      <p class="mt-2 text-[15px] text-ink-muted">Preview only. The chat window appears here once CRS creates a chat account (e.g. Tawk.to, free) and adds its IDs to site.json. Until then, visitors can <a href="/contact/request-a-call-back/" class="text-accent underline underline-offset-4">request a call back</a>.</p>
+      <button type="button" data-chat-todo-close class="mt-3 font-bold text-accent cursor-pointer">Close</button>
+    </div>
+  )}
+</div>
+
+<script>
+  type Choice = { analytics: boolean; chat: boolean; maps: boolean };
+  const KEY = 'crs-consent';
+  const root = document.getElementById('crs-consent')!;
+  const banner = document.getElementById('cc-banner') as HTMLElement;
+  const dialog = document.getElementById('cc-dialog') as HTMLDialogElement;
+  const reason = document.getElementById('cc-reason') as HTMLElement;
+  const { ga, chatProvider, chatProperty, chatWidget } = root.dataset;
+
+  const read = (): Choice | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+  let choice = read();
+  let pendingChat = false;
+
+  // ---------- loaders (run only once consent is given) ----------
+  const w = window as any;
+  let gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded || !ga) return;
+    gaLoaded = true;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    w.gtag('config', ga, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga)}`;
+    document.head.appendChild(s);
+  }
+  const track = (name: string, params: Record<string, unknown> = {}) => { if (gaLoaded && w.gtag) w.gtag('event', name, params); };
+
+  let chatLoaded = false;
+  function loadChat(open = false) {
+    if (!chatProperty || chatProvider !== 'tawk') return;
+    if (chatLoaded) { if (open) w.Tawk_API?.maximize?.(); return; }
+    chatLoaded = true;
+    w.Tawk_API = w.Tawk_API || {};
+    w.Tawk_LoadStart = new Date();
+    w.Tawk_API.onLoad = () => { document.getElementById('cc-chat')?.setAttribute('hidden', ''); if (open) w.Tawk_API.maximize(); };
+    w.Tawk_API.onChatStarted = () => document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'chat' } }));
+    const s = document.createElement('script');
+    s.async = true; s.src = `https://embed.tawk.to/${encodeURIComponent(chatProperty)}/${encodeURIComponent(chatWidget || 'default')}`;
+    s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
+    document.head.appendChild(s);
+  }
+
+  function loadEmbeds() {
+    document.querySelectorAll<HTMLElement>('[data-consent-embed="maps"]').forEach((el) => {
+      if (el.dataset.loaded) return;
+      el.dataset.loaded = '1';
+      const f = document.createElement('iframe');
+      f.src = el.dataset.src!; f.title = el.dataset.title || 'Map'; f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'absolute inset-0 w-full h-full border-0';
+      el.replaceChildren(f);
+    });
+  }
+
+  function apply() {
+    if (!choice) return;
+    if (choice.analytics) loadGA();
+    if (choice.chat) loadChat(pendingChat);
+    if (choice.maps) loadEmbeds();
+    pendingChat = false;
+  }
+
+  // ---------- banner + settings ----------
+  function setBanner(show: boolean) {
+    banner.hidden = !show;
+    // Keep page content (and focused elements) clear of the banner (WCAG 2.4.11).
+    const h = show ? `${banner.offsetHeight}px` : '';
+    document.body.style.paddingBottom = h;
+    document.documentElement.style.scrollPaddingBottom = h;
+  }
+  function save(c: Choice) {
+    choice = c;
+    try { localStorage.setItem(KEY, JSON.stringify({ ...c, v: 1, ts: new Date().toISOString() })); } catch {}
+    setBanner(false);
+    apply();
+  }
+  const all = (v: boolean): Choice => ({ analytics: v, chat: v, maps: v });
+
+  function openSettings(why = '', focus = '') {
+    const f = dialog.querySelector('form')!;
+    (['analytics', 'chat', 'maps'] as const).forEach((k) => { (f.elements.namedItem(k) as HTMLInputElement).checked = choice ? choice[k] : false; });
+    reason.textContent = why; reason.classList.toggle('hidden', !why);
+    dialog.showModal();
+    if (focus) (f.elements.namedItem(focus) as HTMLInputElement)?.focus();
+  }
+  dialog.addEventListener('close', () => {
+    const f = dialog.querySelector('form')!;
+    const v = dialog.returnValue;
+    if (v === 'accept') save(all(true));
+    else if (v === 'reject') save(all(false));
+    else if (v === 'save') save({ analytics: (f.elements.namedItem('analytics') as HTMLInputElement).checked, chat: (f.elements.namedItem('chat') as HTMLInputElement).checked, maps: (f.elements.namedItem('maps') as HTMLInputElement).checked });
+    pendingChat = false;
+    dialog.returnValue = '';
+  });
+
+  banner.querySelector('[data-cc="accept"]')!.addEventListener('click', () => save(all(true)));
+  banner.querySelector('[data-cc="reject"]')!.addEventListener('click', () => save(all(false)));
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t?.closest('[data-cookie-settings]')) { e.preventDefault(); openSettings(); }
+    // Maps placeholder: loading the map is itself the opt-in for map cookies.
+    const m = t?.closest('[data-load-embed]');
+    if (m) save({ ...(choice ?? all(false)), maps: true });
+    // Phone clicks count as conversions (useful for Google Ads later).
+    if (t?.closest('a[href^="tel:"]')) document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'phone' } }));
+  });
+
+  // ---------- chat button ----------
+  const chatBtn = document.getElementById('cc-chat');
+  const todo = document.getElementById('cc-chat-todo');
+  chatBtn?.addEventListener('click', () => {
+    if (!chatProperty) { if (todo) { todo.hidden = !todo.hidden; } return; }
+    if (choice?.chat) { loadChat(true); return; }
+    pendingChat = true;
+    openSettings('Live chat sets cookies, so we need your permission first. Tick "Live chat" and save.', 'chat');
+  });
+  todo?.querySelector('[data-chat-todo-close]')?.addEventListener('click', () => { todo.hidden = true; chatBtn?.focus(); });
+
+  // ---------- conversions → GA4 ----------
+  const names: Record<string, string> = { enquiry: 'generate_lead', callback: 'generate_lead', chat: 'chat_started', phone: 'phone_click', elearning_buy: 'begin_checkout', elearning_trial: 'elearning_trial' };
+  document.addEventListener('crs:conversion', (e) => {
+    const d = (e as CustomEvent).detail || {};
+    track(names[d.type] || d.type, { form_type: d.type, course: d.course, transport_type: 'beacon' });
+  });
+
+  // ---------- start ----------
+  if (choice) apply(); else setBanner(true);
+</script>

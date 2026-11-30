@@ -485,5 +485,19 @@
       "bio": null
     }
   ],
-  "teamNote": "Only the Managing Director is confirmed (from the client's email signature). Add each team member's name, role, short bio and a photo file in src/assets/photos (e.g. \"photo\": \"team-vicki\")."
+  "teamNote": "Only the Managing Director is confirmed (from the client's email signature). Add each team member's name, role, short bio and a photo file in src/assets/photos (e.g. \"photo\": \"team-vicki\").",
+  "analytics": {
+    "ga4Id": "",
+    "_note": "GA4 measurement ID (G-XXXXXXX) from CRS's own Google Analytics account. Loaded only after analytics consent. Empty = off."
+  },
+  "chat": {
+    "provider": "tawk",
+    "propertyId": "",
+    "widgetId": "default",
+    "_note": "Tawk.to (free) property and widget IDs from CRS's own account. Loaded only after chat consent. Empty = chat button shows a 'not connected yet' message while showDraftNotes is on, and is hidden otherwise."
+  },
+  "map": {
+    "embedUrl": "https://www.google.com/maps?q=Princess+Royal+Industrial+Estate,+Whitecroft+Road,+Bream,+GL15+4SU&output=embed",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Princess+Royal+Industrial+Estate,+Whitecroft+Road,+Bream,+GL15+4SU"
+  }
 }

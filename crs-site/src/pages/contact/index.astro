@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import BookingForm from '../../components/BookingForm.astro';
 import ContactAside from '../../components/ContactAside.astro';
 import Venues from '../../components/Venues.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
 import { site } from '../../lib/data.js';
 const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }];
 ---
@@ -15,5 +16,6 @@ const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact
       <ContactAside />
     </div>
   </section>
+  <MapEmbed />
   <Venues />
 </Layout>
