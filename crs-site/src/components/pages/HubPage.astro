@@ -9,7 +9,7 @@ import Reviews from '../Reviews.astro';
 import ClassList from '../course/ClassList.astro';
 import DurationTable from '../course/DurationTable.astro';
 import { Check } from 'lucide-react';
-import { reviewsTagged } from '../../lib/reviews.js';
+import { reviewsForPage } from '../../lib/reviews.js';
 import { category, group, coursesInGroup, navFor, crumbs, url, sectionOf } from '../../lib/data.js';
 import { imageFor } from '../../lib/images.js';
 import { btnBook, eyebrow } from '../../lib/ui.js';
@@ -91,5 +91,5 @@ const crumbSchema = {
   )}
 
   <slot />
-  <Reviews reviews={reviewsTagged(path)} title="What learners say" />
+  <Reviews reviews={reviewsForPage(path)} title="What learners say" />
 </Layout>

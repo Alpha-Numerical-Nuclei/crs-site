@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Venues from '../../components/Venues.astro';
 import Team from '../../components/Team.astro';
+import Reviews from '../../components/Reviews.astro';
+import { fallbackReviews } from '../../lib/reviews.js';
 import { Check, MapPin } from 'lucide-react';
 import { site } from '../../lib/data.js';
 import { photo } from '../../lib/images.js';
@@ -50,4 +52,5 @@ const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact
       </div>
     </div>
   </section>
+  <Reviews reviews={fallbackReviews} title="What our customers say" tone="alt" />
 </Layout>

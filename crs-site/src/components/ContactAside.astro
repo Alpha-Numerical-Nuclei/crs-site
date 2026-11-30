@@ -1,6 +1,7 @@
 ---
 import { Phone, MapPin, Check, Clock } from 'lucide-react';
 import { site } from '../lib/data.js';
+import ReviewQuote from './ReviewQuote.astro';
 const { showCallback = true } = Astro.props;
 ---
 <aside class="space-y-6 lg:sticky lg:top-36">
@@ -15,4 +16,5 @@ const { showCallback = true } = Astro.props;
     <p class="text-sm font-bold text-accent mb-3">Accredited</p>
     <ul class="space-y-2 text-[15px] text-ink-muted">{site.accreditations.map((a) => <li class="flex items-start gap-2"><Check className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />{a}</li>)}</ul>
   </div>
+  <ReviewQuote />
 </aside>
