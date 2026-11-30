@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { Search, Star, Award, CalendarDays, MapPin } from 'lucide-react';
+import { site } from '../../lib/data.js';
+import { reviews } from '../../lib/reviews.js';
+import { photo } from '../../lib/images.js';
+import { btnBook, btnOnDark } from '../../lib/ui.js';
+const avg = (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1);
+---
+<section class="relative bg-brand-dark text-white overflow-hidden">
+  <Image src={photo('counterbalance-forklift')} alt="" width={1600} height={900} widths={[800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover opacity-40" />
+  <div class="absolute inset-0 bg-linear-to-r from-brand-dark via-brand-dark/85 to-brand-dark/30" aria-hidden="true"></div>
+  <div class="relative max-w-6xl mx-auto px-6 py-20 md:py-28">
+    <p class="inline-flex items-center gap-2 text-sm font-bold text-cta mb-5"><Award className="w-4 h-4" aria-hidden="true" /> ITSSAR accredited forklift training since 2004</p>
+    <h1 class="text-[clamp(2.4rem,5.5vw,4.2rem)] font-extrabold tracking-tight leading-[1.02] max-w-3xl">Forklift, plant and workplace safety training</h1>
+    <p class="mt-6 text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">Practical courses at our training centre in the Forest of Dean, or at your premises across Gloucestershire, Bristol and South Wales.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/contact/#book" class={btnBook}>Book a course</a>
+      <a href={site.phoneHref} class={btnOnDark}>Call {site.phone}</a>
+    </div>
+    <form action="/courses/" method="get" role="search" class="mt-10 max-w-xl">
+      <label for="hero-q" class="block text-sm font-semibold text-white/85 mb-2">Find a course</label>
+      <div class="flex bg-white rounded-full p-1.5 shadow-xl">
+        <input id="hero-q" name="q" type="search" placeholder="e.g. counterbalance, MEWP, first aid" class="flex-1 min-w-0 bg-transparent px-4 text-ink placeholder:text-ink-subtle text-base focus:outline-none" />
+        <button type="submit" class="inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-brand text-white font-bold hover:bg-accent-hover cursor-pointer"><Search className="w-4 h-4" aria-hidden="true" />Search</button>
+      </div>
+    </form>
+    <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-white/90">
+      <li class="flex items-center gap-2"><Star className="w-5 h-5 text-cta fill-current" aria-hidden="true" />{avg} from {reviews.length} Google reviews</li>
+      <li class="flex items-center gap-2"><CalendarDays className="w-5 h-5 text-cta" aria-hidden="true" />Certificates out in 7–10 working days</li>
+      <li class="flex items-center gap-2"><MapPin className="w-5 h-5 text-cta" aria-hidden="true" />Our centre or your site</li>
+    </ul>
+  </div>
+</section>

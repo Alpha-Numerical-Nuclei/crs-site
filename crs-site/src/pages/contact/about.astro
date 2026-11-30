@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/emergent/PageHero.astro';
+import PageHero from '../../components/PageHero.astro';
 import { Check, MapPin } from 'lucide-react';
 import { site } from '../../lib/data.js';
 import { btnPrimary, btnSecondary, eyebrow } from '../../lib/ui.js';
@@ -17,7 +17,7 @@ const accreditations = [
     <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
       <div>
         <p class={`${eyebrow} mb-2`}>Why CRS</p>
-        <h2 class="font-disp font-extrabold uppercase tracking-tight leading-tight mb-6" style="font-size:clamp(28px,3.4vw,44px)">One provider, one invoice</h2>
+        <h2 class="font-extrabold tracking-tight leading-tight mb-6" style="font-size:clamp(28px,3.4vw,44px)">One provider, one invoice</h2>
         <p class="text-ink-muted text-lg leading-relaxed">Courses are competitively priced, tailored to your business and scheduled around your operation. Book all your training with us and receive a single invoice, cutting admin time and cost.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/courses/" class={btnPrimary}>Browse courses</a>
@@ -36,11 +36,11 @@ const accreditations = [
   <section class="bg-ground-alt py-16 md:py-24">
     <div class="max-w-6xl mx-auto px-6">
       <p class={`${eyebrow} mb-2`}>Coverage</p>
-      <h2 class="font-disp font-extrabold uppercase tracking-tight text-3xl md:text-4xl mb-10 flex items-center gap-3">Areas we cover</h2>
+      <h2 class="font-extrabold tracking-tight text-3xl md:text-4xl mb-10 flex items-center gap-3">Areas we cover</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {Object.entries(site.areas).map(([region, towns]) => (
           <div class="p-6 bg-white border border-line rounded-xl shadow-sm">
-            <div class="flex items-center gap-2 font-mono-crs text-xs uppercase tracking-widest text-accent font-semibold mb-3"><MapPin className="w-4 h-4" />{region}</div>
+            <div class="flex items-center gap-2 text-sm text-accent font-semibold mb-3"><MapPin className="w-4 h-4" />{region}</div>
             <p class="text-sm text-ink-muted leading-relaxed">{towns.join(', ')}</p>
           </div>
         ))}

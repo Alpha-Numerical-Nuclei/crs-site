@@ -1,8 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/emergent/PageHero.astro';
-import FormStatus from '../../components/emergent/FormStatus.astro';
-import ContactAside from '../../components/emergent/ContactAside.astro';
+import PageHero from '../../components/PageHero.astro';
+import FormStatus from '../../components/FormStatus.astro';
+import ContactAside from '../../components/ContactAside.astro';
 import { site, courses } from '../../lib/data.js';
 import { inputCls, labelCls, btnPrimary, eyebrow } from '../../lib/ui.js';
 const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact/' }];
@@ -11,9 +11,9 @@ const trail = [{ title: 'Home', href: '/' }, { title: 'Contact', href: '/contact
   <PageHero trail={trail} title="Contact us" lead={`Call ${site.phone}. Out of hours, send the form below and we'll call you back.`} />
   <section class="bg-ground-form py-14 md:py-20">
     <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-10 items-start">
-      <div id="book" class="bg-white border border-line-accent rounded-2xl p-8 md:p-10 shadow-xl scroll-mt-32">
+      <div id="book" class="bg-white border border-line rounded-2xl p-6 md:p-10 shadow-lg scroll-mt-32">
         <p class={`${eyebrow} mb-2`}>Send an enquiry</p>
-        <h2 class="font-disp font-extrabold uppercase text-2xl md:text-3xl tracking-tight mb-8">Tell us what you need</h2>
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-8">Tell us what you need</h2>
         <FormStatus />
         <!-- Handled by functions/api/enquiry.js (Cloudflare Pages Function → Resend) -->
         <form class="space-y-6" method="post" action="/api/enquiry">

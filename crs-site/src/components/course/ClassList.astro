@@ -22,7 +22,7 @@ const badge = 'shrink-0 inline-grid place-items-center min-w-12 h-9 px-2 rounded
       </div>
     )}
     {brief.length > 0 && (
-      <ul class="grid sm:grid-cols-2 gap-3">
+      <ul class:list={['grid gap-3', brief.length > 1 && 'sm:grid-cols-2']}>
         {brief.map((c) => (
           <li class="flex items-center gap-3 bg-white border border-line rounded-xl px-4 py-3">
             <span class={badge}>{c.code}</span><span class="font-semibold text-ink leading-snug">{c.title}</span>

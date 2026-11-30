@@ -1,0 +1,95 @@
+---
+// Category and group hub pages (e.g. /forklift-training-courses/, /…/counterbalance/):
+// photo hero, then category codes and durations where the group has them, then a
+// card grid per group, like the A&M "Industrial Plant Courses" page.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import CourseCard from '../CourseCard.astro';
+import Reviews from '../Reviews.astro';
+import ClassList from '../course/ClassList.astro';
+import DurationTable from '../course/DurationTable.astro';
+import { Check } from 'lucide-react';
+import { reviewsTagged } from '../../lib/reviews.js';
+import { category, group, coursesInGroup, navFor, crumbs, url, sectionOf } from '../../lib/data.js';
+import { imageFor } from '../../lib/images.js';
+import { btnBook, eyebrow } from '../../lib/ui.js';
+
+const { data, kind } = Astro.props; // kind: 'category' | 'group'
+const path = data.path;
+const trail = crumbs(path);
+const isElearning = path === 'elearning' || path.startsWith('elearning/');
+const title = kind === 'group'
+  ? `${data.title} ${isElearning ? 'Online Courses' : 'Training Courses'}`
+  : `${data.title} Courses`;
+const items = kind === 'group' ? coursesInGroup(path) : [];
+const hubGroups = kind === 'category' ? navFor(data).filter((g) => g.items.length > 0) : [];
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, item: `https://crstraining.co.uk${t.href}` })),
+};
+---
+<Layout title={data.metaTitle ?? title} description={data.metaDescription ?? data.blurb} schema={crumbSchema}>
+  <PageHero trail={trail} title={title} lead={data.blurb} image={imageFor(path)} eyebrow={kind === 'group' ? sectionOf(path)?.title : ''} />
+
+  {(data.classes || data.durations) && (
+    <section class="py-14 md:py-16 bg-ground-alt border-b border-line">
+      <div class="max-w-6xl mx-auto px-6 space-y-12">
+        <ClassList classes={data.classes} heading={`${data.title} truck categories`} />
+        <DurationTable durations={data.durations} conversions={data.conversions} />
+      </div>
+    </section>
+  )}
+
+  {kind === 'group' && (
+    <section class="py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        {items.length > 0 ? (
+          <>
+            <h2 class="text-[clamp(1.75rem,3vw,2.25rem)] font-extrabold tracking-tight mb-2">{data.classes ? 'Choose your course level' : `${data.title} courses`}</h2>
+            <p class="text-ink-muted mb-8">Click through to view each course.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{items.map((c, i) => <CourseCard c={c} eager={i < 3} />)}</div>
+          </>
+        ) : (
+          <div class="max-w-2xl p-8 rounded-xl bg-ground-alt border border-line">
+            <p class="text-ink-muted leading-relaxed mb-6">{data.blurb} Courses are video-based and completed online at each learner's own pace. Contact us for the current course list and pricing, or to set up a business account.</p>
+            <a class={btnBook} href="/contact/#book">Ask about {data.title} courses</a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {kind === 'category' && (
+    <section class="py-14 md:py-20 bg-ground-alt">
+      <div class="max-w-6xl mx-auto px-6">
+        {hubGroups.length > 0 ? hubGroups.map((g) => (
+          <div class="[&+&]:mt-16">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <p class={`${eyebrow} mb-1`}>{data.title}</p>
+                <h2 class="text-[clamp(1.6rem,2.6vw,2.1rem)] font-extrabold tracking-tight">{g.title}</h2>
+                {g.path && group(g.path)?.blurb && <p class="text-ink-muted mt-1 max-w-2xl">{group(g.path).blurb}</p>}
+              </div>
+              {g.path && <a href={url(g.path)} class="font-bold text-accent hover:underline underline-offset-4">{g.title} overview →</a>}
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{g.items.map((c) => <CourseCard c={c} />)}</div>
+          </div>
+        )) : (
+          <>
+            {data.howItWorks && (
+              <div class="mb-12 p-8 rounded-xl bg-white border border-line max-w-3xl">
+                <h2 class="text-xl font-extrabold mb-4">How our online courses work</h2>
+                <ul class="space-y-2.5">{data.howItWorks.map((h) => <li class="flex items-start gap-2.5 text-ink-muted"><Check className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />{h}</li>)}</ul>
+              </div>
+            )}
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{data.groups.map((g) => <CourseCard c={{ ...g, category: data.path }} />)}</div>
+          </>
+        )}
+      </div>
+    </section>
+  )}
+
+  <slot />
+  <Reviews reviews={reviewsTagged(path)} title="What learners say" />
+</Layout>

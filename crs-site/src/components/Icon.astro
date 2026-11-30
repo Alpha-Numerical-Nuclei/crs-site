@@ -1,0 +1,7 @@
+---
+// Renders a lucide icon by name (names stored in site.json). Build-time only, no client JS.
+import * as icons from 'lucide-react';
+const { name, class: cls = 'w-6 h-6' } = Astro.props;
+const C = icons[name] ?? icons.GraduationCap;
+---
+<C className={cls} aria-hidden="true" />

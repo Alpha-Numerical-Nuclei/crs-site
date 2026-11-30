@@ -1,22 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site } from '../lib/data.js';
-import Hero from '../components/emergent/Hero.astro';
-import Marquee from '../components/emergent/Marquee.astro';
-import Courses from '../components/emergent/Courses.astro';
-import Delivery from '../components/emergent/Delivery.astro';
+import Hero from '../components/home/Hero.astro';
+import SectionGrid from '../components/home/SectionGrid.astro';
+import CourseCard from '../components/CourseCard.astro';
 import Reviews from '../components/Reviews.astro';
-import { homeReviews } from '../lib/reviews.js';
 import EnquiryForm from '../components/emergent/EnquiryForm.jsx';
+import { site, course } from '../lib/data.js';
+import { homeReviews } from '../lib/reviews.js';
+import { eyebrow, h2 } from '../lib/ui.js';
+
+const popular = [
+  'forklift-training-courses/counterbalance/novice', 'forklift-training-courses/reach/refresher',
+  'forklift-training-courses/telehandler-courses', 'operator-training/mechanical-lifting/mewps',
+  'operator-training/health-safety-training/manual-handling-course', 'operator-training/health-safety-training/first-aid',
+].map((p) => course(p) ?? (() => { throw new Error(`index.astro: no course ${p}`); })());
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'CRS Training Services Ltd',
-  description: 'ITSSAR accredited forklift truck and workplace safety training provider established 2004.',
+  description: 'ITSSAR accredited forklift truck, plant and workplace safety training provider established 2004.',
   telephone: '+44 1594 563820',
   url: 'https://crstraining.co.uk/',
-  areaServed: ['Bristol', 'Gloucestershire', 'Forest of Dean', 'South Wales', 'Newport', 'Monmouthshire'],
+  areaServed: ['Gloucestershire', 'Forest of Dean', 'Bristol', 'South Wales', 'Newport', 'Monmouthshire'],
 };
 ---
 <Layout
@@ -25,9 +31,19 @@ const schema = {
   schema={schema}
 >
   <Hero />
-  <Marquee />
-  <Courses />
+  <SectionGrid />
+  <section class="py-16 md:py-24 bg-ground-alt">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <p class={`${eyebrow} mb-2`}>Most booked</p>
+          <h2 class={h2}>Popular courses</h2>
+        </div>
+        <a href="/courses/" class="font-bold text-accent hover:underline underline-offset-4">See all courses →</a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{popular.map((c, i) => <CourseCard c={c} eager={i < 3} />)}</div>
+    </div>
+  </section>
   <Reviews reviews={homeReviews} title="Trusted by local employers" />
-  <Delivery />
   <EnquiryForm client:visible phone={site.phone} phoneHref={site.phoneHref} />
 </Layout>

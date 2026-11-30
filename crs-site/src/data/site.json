@@ -56,7 +56,7 @@
           "path": "forklift-training-courses/counterbalance",
           "title": "Counterbalance",
           "blurb": "The most common lift truck in industry. Pedestrian and rider trucks from 5000kg to over 15000kg, for novice, experienced, refresher and conversion candidates.",
-          "image": "counterbalance",
+          "image": "counterbalance-forklift",
           "classes": [
             {
               "code": "A3",
@@ -116,7 +116,7 @@
           "path": "forklift-training-courses/reach",
           "title": "Reach & Straddle",
           "blurb": "Reach and straddle trucks for high-bay racking and narrow aisles, for novice, experienced, refresher and conversion candidates.",
-          "image": "reach",
+          "image": "reach-truck",
           "classes": [
             {
               "code": "D1",
@@ -166,7 +166,8 @@
           "blurb": ""
         }
       ],
-      "navLabel": "Forklift"
+      "navLabel": "Forklift",
+      "image": "counterbalance-forklift"
     },
     {
       "path": "operator-training",
@@ -199,7 +200,8 @@
           "blurb": "Fire warden and staff fire awareness training."
         }
       ],
-      "navLabel": "Operator"
+      "navLabel": "Operator",
+      "image": "site-safety"
     },
     {
       "path": "elearning",
@@ -297,7 +299,8 @@
             "forklift-training-courses/truck-mounted-forklift"
           ]
         }
-      ]
+      ],
+      "icon": "Forklift"
     },
     {
       "title": "Lifting & Crane",
@@ -313,7 +316,8 @@
             "operator-training/mechanical-lifting/hiab"
           ]
         }
-      ]
+      ],
+      "icon": "Construction"
     },
     {
       "title": "Plant",
@@ -328,7 +332,8 @@
             "operator-training/plant/excavator"
           ]
         }
-      ]
+      ],
+      "icon": "Tractor"
     },
     {
       "title": "Other Courses",
@@ -365,7 +370,8 @@
             "operator-training/fire-risk/staff-basic-fire-training"
           ]
         }
-      ]
+      ],
+      "icon": "HardHat"
     },
     {
       "title": "eLearning",
@@ -383,13 +389,15 @@
             "elearning/mental-health-and-wellbeing"
           ]
         }
-      ]
+      ],
+      "icon": "MonitorPlay"
     },
     {
       "title": "Tachograph Analysis",
       "label": "Tachograph",
       "path": "tachograph-analysis",
-      "columns": []
+      "columns": [],
+      "icon": "Gauge"
     }
   ],
   "companyNav": [

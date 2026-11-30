@@ -7,13 +7,16 @@ import { url } from '../lib/data.js';
 const { levels, current } = Astro.props;
 const levelName = (c) => c.path.split('/').pop().replace(/^\w/, (m) => m.toUpperCase());
 ---
-<nav class="flex flex-wrap gap-2 mt-8" aria-label="Course level">
-  {levels.map((l) => (
-    <a href={url(l.path)} data-level-tab data-astro-prefetch="hover" aria-current={l.path === current ? 'page' : undefined}
-       class="px-5 py-2.5 rounded border border-line-input bg-white font-disp font-bold text-[11px] uppercase tracking-widest text-ink-muted hover:border-accent hover:text-accent transition-colors aria-[current=page]:bg-accent aria-[current=page]:border-accent aria-[current=page]:text-white aria-[current=page]:shadow-md aria-[current=page]:shadow-accent/25">
-      {levelName(l)}
-    </a>
-  ))}
+<nav class="mt-8" aria-label="Course level">
+  <p class="text-sm font-semibold text-white/80 mb-2">Choose your level</p>
+  <ul class="flex flex-wrap gap-2">
+    {levels.map((l) => (
+      <li><a href={url(l.path)} data-level-tab data-astro-prefetch="hover" aria-current={l.path === current ? 'page' : undefined}
+         class="inline-flex items-center min-h-11 px-5 rounded-full border border-white/50 text-white font-semibold hover:bg-white/10 transition-colors aria-[current=page]:bg-cta aria-[current=page]:border-cta aria-[current=page]:text-cta-ink">
+        {levelName(l)}
+      </a></li>
+    ))}
+  </ul>
 </nav>
 
 <script>

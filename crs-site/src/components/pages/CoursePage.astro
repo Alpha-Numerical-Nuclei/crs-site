@@ -1,0 +1,137 @@
+---
+// Course page template (layout modelled on the A&M reference the client liked):
+// photo hero with booking actions, key facts, course content and categories,
+// sticky booking card, testimonials and related courses.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import CourseCard from '../CourseCard.astro';
+import LevelTabs from '../LevelTabs.astro';
+import Reviews from '../Reviews.astro';
+import ClassList from '../course/ClassList.astro';
+import DraftNote from '../course/DraftNote.astro';
+import { Check, Phone, Clock, Users, Award, MapPin, ClipboardCheck, Monitor } from 'lucide-react';
+import { reviewsForCourse } from '../../lib/reviews.js';
+import { site, group, category, coursesIn, coursesInGroup, crumbs, levelsFor, related, url, sectionOf } from '../../lib/data.js';
+import { imageFor } from '../../lib/images.js';
+import { btnBook, btnOnDark, btnSecondary } from '../../lib/ui.js';
+
+const { data } = Astro.props;
+const path = data.path;
+const trail = crumbs(path);
+const levels = levelsFor(data);
+const grp = data.group ? group(data.group) : null;
+const facts = [
+  ['duration', 'Duration', Clock], ['delegates', 'Group size', Users], ['certification', 'Certification', Award],
+  ['location', 'Where', MapPin], ['prerequisites', 'Entry requirements', ClipboardCheck],
+].filter(([k]) => data.facts?.[k]);
+const sideList = data.group ? coursesInGroup(data.group) : coursesIn(data.category).filter((c) => !c.group);
+const sideTitle = grp?.title ?? 'Other lift trucks';
+const bookHref = `/contact/?course=${encodeURIComponent(data.navTitle)}#book`;
+const rel = related(data);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: data.title,
+    description: data.summary,
+    url: `https://crstraining.co.uk${url(path)}`,
+    provider: { '@type': 'Organization', name: `${site.name} Ltd`, sameAs: 'https://crstraining.co.uk' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, item: `https://crstraining.co.uk${t.href}` })),
+  },
+];
+---
+<Layout title={data.metaTitle ?? data.title} description={data.metaDescription ?? data.summary} schema={schema} router={levels.length > 0}>
+  <PageHero trail={trail} title={data.title} lead={data.summary} image={imageFor(path)} eyebrow={sectionOf(path)?.title}>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={bookHref} class={btnBook}>Book this course</a>
+      <a href={site.phoneHref} class={btnOnDark}><Phone className="w-4 h-4" aria-hidden="true" /> {site.phone}</a>
+    </div>
+    {levels.length > 0 && <LevelTabs levels={levels} current={path} />}
+  </PageHero>
+  <DraftNote show={data.draft} />
+
+  {facts.length > 0 && (
+    <div class="max-w-6xl mx-auto px-6 mt-8">
+      <dl class="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-px bg-line border border-line rounded-xl overflow-hidden">
+        {facts.map(([k, label, I]) => (
+          <div class="bg-white px-5 py-4">
+            <dt class="flex items-center gap-2 text-sm font-semibold text-ink-subtle mb-1"><I className="w-4 h-4 text-brand" aria-hidden="true" />{label}</dt>
+            <dd class="font-bold text-ink leading-snug">{data.facts[k]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
+
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[1fr_340px] gap-12 lg:gap-16 py-12 md:py-16 items-start">
+    <article class="min-w-0">
+      {data.sections.map((s) => (
+        <section class="py-7 border-b border-line first:pt-0">
+          <h2 class="text-2xl font-extrabold tracking-tight text-ink mb-4">{s.heading}</h2>
+          {s.table ? (
+            <div class="overflow-x-auto border border-line rounded-xl">
+              <table class="w-full text-left">
+                <thead class="bg-ground-alt"><tr>{s.table[0].map((h) => <th scope="col" class="px-4 py-3 font-bold text-ink">{h}</th>)}</tr></thead>
+                <tbody>{s.table.slice(1).map((r) => <tr class="border-t border-line">{r.map((d) => <td class="px-4 py-3 text-ink-muted">{d}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          ) : Array.isArray(s.body) ? (
+            <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5">
+              {s.body.map((b) => <li class="flex items-start gap-2.5 text-ink-muted leading-snug"><Check className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />{b}</li>)}
+            </ul>
+          ) : (
+            <p class="text-ink-muted leading-relaxed text-[17px]">{s.body}</p>
+          )}
+        </section>
+      ))}
+      {data.classes && <div class="pt-8"><ClassList classes={data.classes} /></div>}
+      {levels.length > 0 && grp?.classes && (
+        <section class="pt-8">
+          <h2 class="text-2xl font-extrabold tracking-tight text-ink mb-3">Truck categories</h2>
+          <p class="text-ink-muted mb-4">This course is available for these categories. <a class="text-accent font-semibold underline underline-offset-4" href={`${url(data.group)}#categories`}>See category details and course durations</a></p>
+          <ul class="flex flex-wrap gap-2">{grp.classes.map((c) => <li class="px-3 py-1.5 rounded-full bg-ground-image border border-line-accent text-sm text-ink"><strong>{c.code}</strong> {c.title}</li>)}</ul>
+        </section>
+      )}
+      <slot name="after-content" />
+    </article>
+
+    <aside class="lg:sticky lg:top-36 space-y-6">
+      <div class="bg-white border border-line rounded-xl p-6 shadow-lg">
+        <p class="text-sm font-bold text-[#9a4a00] mb-1">Book this course</p>
+        <h2 class="text-xl font-extrabold text-ink leading-snug">{data.navTitle}</h2>
+        <p class="mt-2 text-[15px] text-ink-muted">At our Forest of Dean centre or at your site. Tell us your dates and group size and we'll send a quote.</p>
+        <a href={bookHref} class={`${btnBook} w-full mt-5`}>Book or enquire</a>
+        <a href={`/contact/request-a-call-back/?course=${encodeURIComponent(data.navTitle)}`} class={`${btnSecondary} w-full mt-3`}>Request a call back</a>
+        <a href={site.phoneHref} class="mt-4 flex items-center justify-center gap-2 font-bold text-ink hover:text-accent"><Phone className="w-4 h-4" aria-hidden="true" /> {site.phone}</a>
+        {data.facts?.online && <p class="mt-4 pt-4 border-t border-line flex items-start gap-2 text-sm text-ink-muted"><Monitor className="w-4 h-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />Also available as an online course. <a href="/elearning/" class="text-accent underline underline-offset-4">eLearning</a></p>}
+      </div>
+      {sideList.length > 1 && (
+        <nav aria-label={`More ${sideTitle} courses`} class="bg-ground-alt rounded-xl p-5">
+          <h2 class="text-sm font-bold text-ink-subtle mb-2">{sideTitle}</h2>
+          <ul>
+            {sideList.map((c) => (
+              <li><a href={url(c.path)} aria-current={c.path === path ? 'page' : undefined}
+                class="block py-1.5 text-[15px] text-ink hover:text-accent hover:underline underline-offset-4 aria-[current=page]:font-bold aria-[current=page]:text-brand">{c.navTitle}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  </div>
+
+  <slot />
+  <Reviews reviews={reviewsForCourse(path)} tone="alt" />
+  {rel.length > 0 && (
+    <section class="bg-white border-t border-line py-16 md:py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-[clamp(1.75rem,3vw,2.25rem)] font-extrabold tracking-tight mb-8">Related courses</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{rel.map((c) => <CourseCard c={c} />)}</div>
+      </div>
+    </section>
+  )}
+</Layout>

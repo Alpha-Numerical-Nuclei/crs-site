@@ -294,6 +294,7 @@
       { "code": "E1", "title": "Medium Level Order Picker (up to 3000mm)" },
       { "code": "E2", "title": "High Level Order Picker (over 3000mm)" }
     ],
+    "image": "order-picker",
     "draft": true
   },
   {

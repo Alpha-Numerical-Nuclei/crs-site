@@ -1,15 +1,13 @@
-/* Emergent "Kinetic Technical" design language, ported to Tailwind 4.
-   Tokens were hard-coded hex arbitrary values in the original; they are
-   named here so components can use bg-accent, text-ink, etc. */
+/* CRS Training Services: site styles (Tailwind 4).
+   Visual refresh per the client brief: logo blue (#00468b) as the brand colour,
+   high-visibility amber for booking actions, Figtree for type. Built to WCAG 2.2 AA:
+   text pairs ≥ 4.5:1, input borders and focus rings ≥ 3:1. */
 @import "tailwindcss";
 @import "@fontsource-variable/figtree/index.css";
 
 @theme {
-  --font-disp: "Figtree Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono-crs: var(--font-disp); /* legacy alias, removed in the Stage 4 restyle */
+  --font-sans: "Figtree Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  /* Palette built from the CRS logo blue (#00468b) plus a high-visibility amber for
-     booking actions. All text pairs meet WCAG 2.2 AA (4.5:1); input borders meet 3:1. */
   --color-ink: #0b1f33;
   --color-ink-muted: #3b4d61;
   --color-ink-subtle: #536477;
@@ -27,32 +25,18 @@
   --color-cta-hover: #f2a500;
   --color-cta-ink: #0b1f33;
 
-  --animate-crs-fade: crs-fade 0.8s 0.45s cubic-bezier(0.2, 0.7, 0, 1) both;
-  --animate-crs-drift: crs-drift 18s ease-in-out infinite alternate;
-  --animate-crs-mq: crs-mq 32s linear infinite;
+  --spacing-13: 3.25rem;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-disp); color: var(--color-ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  /* Keeps focused/anchored elements clear of the sticky header (WCAG 2.4.11). */
+  html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
+  body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+  .bg-brand :focus-visible, .bg-brand-dark :focus-visible, .on-dark :focus-visible { outline-color: var(--color-cta); }
   /* Room for the fixed mobile call bar (Footer.astro, hidden from sm up) */
   @media (width < 40rem) { body { padding-bottom: 52px; } }
-}
-
-@keyframes crs-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
-@keyframes crs-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes crs-drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-3%,-4%) scale(1.04); } }
-@keyframes crs-mq { to { transform: translateX(-50%); } }
-
-@layer components {
-  .crs-ln { display: block; overflow: hidden; }
-  .crs-ln > span { display: block; animation: crs-up 0.9s cubic-bezier(0.2, 0.7, 0, 1) both; }
-  .crs-ln:nth-child(2) > span { animation-delay: 0.12s; }
-  .crs-ln:nth-child(3) > span { animation-delay: 0.24s; }
-  .crs-stagger-1 { animation: crs-up 0.8s 0.6s cubic-bezier(0.2, 0.7, 0, 1) both; }
-  .crs-stagger-2 { animation: crs-up 0.8s 0.72s cubic-bezier(0.2, 0.7, 0, 1) both; }
-  .crs-stagger-3 { animation: crs-up 0.8s 0.84s cubic-bezier(0.2, 0.7, 0, 1) both; }
-  .crs-mq { display: flex; width: max-content; }
 }
 
 /* Mobile menu (Header.astro): panel fades/slides down, items rise in sequence,
@@ -73,12 +57,6 @@
   .mnav details[open]::details-content { block-size: auto; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .crs-ln > span, .animate-crs-fade, .crs-stagger-1, .crs-stagger-2,
-  .crs-stagger-3, .animate-crs-drift, .animate-crs-mq { animation: none !important; }
-  .mnav, .mnav > *, .mnav details::details-content { transition: none !important; }
-}
-
 /* Long-form text (FAQs, legal pages, migrated copy) */
 @layer components {
   .prose-crs { max-width: 46rem; color: var(--color-ink-muted); line-height: 1.7; font-size: 1.0625rem; }
@@ -91,4 +69,9 @@
   .prose-crs a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
   .prose-crs strong { color: var(--color-ink); }
   .prose-crs .draft-note { padding: .875rem 1rem; border-radius: .5rem; background: #fff7e0; border: 1px solid #f2cf73; color: #5c4400; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

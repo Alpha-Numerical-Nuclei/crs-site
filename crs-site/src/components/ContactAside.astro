@@ -1,0 +1,18 @@
+---
+import { Phone, MapPin, Check, Clock } from 'lucide-react';
+import { site } from '../lib/data.js';
+const { showCallback = true } = Astro.props;
+---
+<aside class="space-y-6 lg:sticky lg:top-36">
+  <div class="bg-brand-dark text-[#c6d3e1] rounded-xl p-6 shadow-xl">
+    <p class="text-sm font-bold text-cta mb-3">Talk to us</p>
+    <a href={site.phoneHref} class="flex items-center gap-3 text-white font-extrabold text-2xl hover:underline underline-offset-4"><Phone className="w-6 h-6" aria-hidden="true" />{site.phone}</a>
+    <p class="mt-4 text-[15px] flex items-start gap-2"><MapPin className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" /><span>{site.address.join(', ')}</span></p>
+    <p class="mt-2 text-[15px] flex items-start gap-2"><Clock className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />We usually reply the same working day</p>
+    {showCallback && <a href="/contact/request-a-call-back/" class="mt-6 flex items-center justify-center min-h-12 rounded-full border-2 border-white/60 text-white font-bold hover:bg-white/10">Request a call back</a>}
+  </div>
+  <div class="bg-white border border-line rounded-xl p-6">
+    <p class="text-sm font-bold text-accent mb-3">Accredited</p>
+    <ul class="space-y-2 text-[15px] text-ink-muted">{site.accreditations.map((a) => <li class="flex items-start gap-2"><Check className="w-4 h-4 text-brand shrink-0 mt-1" aria-hidden="true" />{a}</li>)}</ul>
+  </div>
+</aside>
