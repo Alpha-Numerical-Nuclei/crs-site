@@ -19,3 +19,7 @@
 /instructor/examiner-refresher-course       /forklift-training-courses/  301
 /instructor/forklift-direct-entry/          /forklift-training-courses/  301
 /instructor/forklift-direct-entry           /forklift-training-courses/  301
+
+# eLearning: the live site's Social Care area is now Health & Social Care (checklist #8)
+/elearning/social-care/                     /elearning/health-and-social-care/  301
+/elearning/social-care                      /elearning/health-and-social-care/  301

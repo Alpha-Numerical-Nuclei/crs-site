@@ -1,0 +1,1071 @@
+{
+  "_note": "Migrated from the live crstraining.co.uk eLearning pages on 2026-11-30. Prices exclude VAT. Purchase and trial links go to the VideoTile platform.",
+  "platformLogin": "https://videotilehost.com/crstraining/",
+  "topics": [
+    "Fire safety",
+    "Food safety & hospitality",
+    "Construction & NVQ",
+    "Equipment & warehouse safety",
+    "Health & safety management",
+    "Health, care & wellbeing",
+    "Business skills"
+  ],
+  "bundles": [
+    {
+      "slug": "small-warehouse",
+      "title": "Small Warehouse bundle",
+      "draft": true,
+      "blurb": "Core online awareness courses for small warehouse and stores teams, bought together. Contents and price to be confirmed.",
+      "courses": [
+        "elearning/elearning-health-and-safety/manual-handling-online-training",
+        "elearning/elearning-health-and-safety/slips-trips-and-falls",
+        "elearning/elearning-health-and-safety/basic-fire-safety-awareness",
+        "elearning/elearning-health-and-safety/personal-protective-equipment",
+        "elearning/elearning-health-and-safety/workplace-health-and-safety"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "path": "elearning/business-skills/customer-service",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Customer Service",
+      "summary": "Customer service is the act of taking care of the customer’s needs by providing and delivering professional, helpful, high quality service and assistance before, during, and after the customer’s requirements are met.",
+      "body": [
+        "This course will start by making it very clear exactly what we mean by customer service, and why it’s so vital and then go into detail about some of the ways you can improve the customer service provided by your organisation.",
+        "How do you ensure it’s consistent across your business?",
+        "What are the benefits of delivering great customer service?"
+      ],
+      "duration": "75 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=42",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=42"
+    },
+    {
+      "path": "elearning/business-skills/developing-teamwork",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Developing Teamwork",
+      "summary": "This course will start by explaining in detail what team working is and cover some of the basic principles for putting together a group of people who will work well together.",
+      "body": [
+        "It then goes on to cover conflict within teams, explaining some of the reasons conflict occurs and some strategies for managing conflict.",
+        "It finishes off by exploring some of the different styles of management behaviour and how to develop a resilient team."
+      ],
+      "duration": "30 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD, IIRSM & ILM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=68",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=68"
+    },
+    {
+      "path": "elearning/business-skills/leadership-skills",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Leadership Skills Training",
+      "summary": "A leader doesn’t necessarily have to be a ‘manager’, but it’s difficult to see how a manager could be truly effective without having at least some leadership skills.",
+      "body": [
+        "This course will introduce you to some of the important techniques and theories that can help you to improve your leadership skills and be more effective in your role."
+      ],
+      "duration": "90 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD & ILM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=39",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=39"
+    },
+    {
+      "path": "elearning/business-skills/microsoft-excel-advanced",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Microsoft Excel – Advanced Training",
+      "summary": "Join our 1-day virtual class to take your Excel skills to the next level with expert-led, hands-on training.",
+      "body": [
+        "Go beyond the basics to automate tasks, visualise data like a pro, and build interactive dashboards.",
+        "Taught by experienced Excel professionals, this course is packed with tools you can apply immediately – whether you’re managing budgets, tracking KPIs, or delivering high-impact reports."
+      ],
+      "duration": "360 mins",
+      "price": "£249.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=352",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=352"
+    },
+    {
+      "path": "elearning/business-skills/microsoft-excel-beginner",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Microsoft Excel – Beginner Training",
+      "summary": "Whether you’re starting from scratch or brushing up on the basics, this course is your first step into the world of data.",
+      "body": [
+        "Microsoft Excel is still the #1 tool used by professionals across industries – and knowing how to use it well can give you a major edge.",
+        "By the end of this course, you’ll confidently navigate spreadsheets, organise and analyse data, and apply foundational tools used in data-driven decision making.",
+        "No fluff, just practical Excel skills you can use right away."
+      ],
+      "duration": "360 mins",
+      "price": "£149.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=350",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=350"
+    },
+    {
+      "path": "elearning/business-skills/microsoft-excel-intermediate-training",
+      "group": "elearning/business-skills",
+      "topic": "Business skills",
+      "title": "Microsoft Excel – Intermediate Training",
+      "summary": "Excel is more than rows and columns – it’s a powerhouse for data analysis and smarter decisions.",
+      "body": [
+        "If you know the basics and want to level up, this Intermediate Excel course is your next step. In this hands-on virtual training, you’ll learn tools to clean data, build visualisations, and boost efficiency.",
+        "Perfect for professionals, students, and entrepreneurs, this course gives you practical skills to turn spreadsheets into insights and make Excel work for you."
+      ],
+      "duration": "360 mins",
+      "price": "£199.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=351",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=351"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/abrasive-wheels-safety-training",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Abrasive Wheels Safety Training",
+      "summary": "This course is aimed at anyone who uses abrasive wheels, or employs people who use abrasive wheels as part of their work.",
+      "body": [
+        "This course covers the anatomy of an abrasive wheel, the dangers associated with their use, Storage and handling and much more.",
+        "They can be used at all stages of a work process, for making preliminary cuts and scores in materials, or for fine polishing and finishing.",
+        "Different wheels will have different properties and characteristics suitable for particular tasks. They also have different weaknesses and can pose different risks and hazards in handling and use. For this reason, it’s important that you always select the right abrasive wheel for the job and use it with the right machinery."
+      ],
+      "duration": "100 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=26",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=26"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/achieving-food-hygiene-rating-level-5",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Achieving Food Hygiene Rating Level 5",
+      "summary": "This course is intended to give you an overview of how the National Food Hygiene Rating Scheme works.",
+      "body": [
+        "What the scoring criteria are",
+        "How these are assessed by the inspectors,",
+        "The appeals process,",
+        "The Safer Food Better Business management system,",
+        "E-Coli and concludes with some practical advice for ensuring your premises gets the best score possible."
+      ],
+      "duration": "50 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, CPD, IIRSM & Institute of Hospitality",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=64",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=64"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/allergen-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Allergen Awareness Training",
+      "summary": "This course covers general allergies, food allergies and food intolerances and explains the differences between them.",
+      "body": [
+        "It covers the 14 allergens controlled by legislation along with food additives and how they can trigger allergic reactions.",
+        "It takes a detailed look at the symptoms of food allergies and takes in the wider picture discussing the current theories of why rates are increasing.",
+        "It then finishes off by covering practical steps that can be taken to reduce the risk from allergens and also what steps can be taken both internally and externally to monitor the control measures."
+      ],
+      "duration": "100 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM, Gatehouse Awards, Institute of Hospitality & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=70",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=70"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/asbestos-awareness-for-architects",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "Asbestos Awareness For Architects And Designers",
+      "summary": "As well as informing you about the risks of working with asbestos, the course will deliver a lot more information about:",
+      "body": [
+        "Recognising asbestos, where it’s used, minimising the risks and the legislation about working with asbestos.",
+        "This course is a variation on the Asbestos Awareness course that contains specific information for designers and architects."
+      ],
+      "duration": "65 mins",
+      "price": "£35.00",
+      "approvedBy": "IATP",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=3",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=26"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/asbestos-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "Asbestos Awareness Training Course",
+      "summary": "As well as informing you about the risks of working with asbestos, the course will deliver a lot more information about:",
+      "body": [
+        "Recognising asbestos, where it’s used,",
+        "Minimising the risks and",
+        "The legislation about working with asbestos."
+      ],
+      "duration": "65 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=2",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=2"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/banksman-training-course",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Banksman Training Course",
+      "summary": "The course will start by identifying the three main categories of reversing accidents and the crucial role of the banksman.",
+      "body": [
+        "You’ll learn about the role of management in preventing these types of accidents particularly using safe systems of work and PPE.",
+        "You’ll get an overview of legislation that applies to banksman activities and also the rules that apply to drivers so they can work safely together.",
+        "Finally the course covers vehicle safety checks and the hand signals used by banksmen."
+      ],
+      "duration": "40 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=152",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=152"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/basic-fire-safety-awareness-for-care-homes",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Fire safety",
+      "title": "Basic Fire Safety Awareness For Care Homes",
+      "summary": "This course explains, in brief, why fires occur and what actions you must take to help prevent them starting and the actions you must take when they do.",
+      "body": [
+        "By completing this course you will be making your workplace a safer environment.",
+        "This course is a variation on the Basic Fire Awareness course that contains information that is specific to employees of care and residential homes."
+      ],
+      "duration": "60 mins",
+      "price": "£25.00",
+      "approvedBy": "IOSH, IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=14",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=14"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/basic-fire-safety-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Fire safety",
+      "title": "Basic Fire Safety Awareness",
+      "summary": "This online fire safety training course is aimed at all employees to assist them in identifying and reducing the risk that fire presents in the workplace.",
+      "body": [
+        "The course provides candidates with a general understanding of basic fire awareness including what should be done in the event of a fire ,",
+        "How to prevent one occurring and the protocol of extinguishing a fire.",
+        "This course can help to make a safer working environment for everyone in your workplace."
+      ],
+      "duration": "60 mins",
+      "price": "£25.00",
+      "approvedBy": "IOSH, Institute of Hospitality, IIRSM, Gatehouse Awards, CPD & IFE",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=13",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=13"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/basic-legionella-management",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Basic Legionella Management",
+      "summary": "Explaining the background to Legionella and Legionnaires’ Disease, the potential risks associated with water systems and how these can be prevented or controlled.",
+      "body": [
+        "Current legislation set out by the Health and Safety at Work Act along with the HSE’s updated code of practice known as L8, state that companies and building owners have a legal duty to manage Legionella.",
+        "Our interactive training course is aimed at all employers and staff to assist them in identifying the danger that Legionella poses, as well as covering ways to identify and assess sources of risk from Legionella on the premises."
+      ],
+      "duration": "75 mins",
+      "price": "£65.00",
+      "approvedBy": "IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=1",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=1"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/control-of-substances-hazardous-to-health-coshh",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Control of Substances Hazardous to Health (COSHH)",
+      "summary": "This course covers what you need to know about the Control of Substances Hazardous to Health. It’s aimed at anyone who is exposed to Substances Hazardous to Health at work, as well as line managers with responsibility for such people",
+      "body": [
+        "In legal terms, these are substances that are classified as “very toxic, toxic, harmful, corrosive or Irritant” under the Classification, Labelling and Packaging Regulation (CLP).",
+        "This was a new regulation that came into force in January 2009 dovetailing with a set of regulations called REACH. REACH is a European Union regulation concerning the Registration, Evaluation, Authorisation and Restriction of Chemicals, which came into force on 1st June 2007.",
+        "One of the main aims of REACH is to provide a high level of protection for human health and the environment from the use of chemicals."
+      ],
+      "duration": "125 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & Institute of Hospitality",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=25",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=25"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/diabetes-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health, care & wellbeing",
+      "title": "Diabetes Awareness Training",
+      "summary": "Diabetes is a serious lifelong health condition that occurs when the amount of glucose, or sugar, in the blood is too high.",
+      "body": [
+        "If left untreated, high blood glucose levels can cause serious health complications.",
+        "This course is aimed at people working in the health and social care sector and will provide an overview of the condition, the common symptoms that might indicate someone has diabetes, methods of diagnosis, some possible treatments and common complications that can affect those with the condition."
+      ],
+      "duration": "45 mins",
+      "price": "£25.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=105",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=105"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/drug-and-alcohol-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health, care & wellbeing",
+      "title": "Drug and Alcohol Awareness",
+      "summary": "This course is intended to provide you with the information you needed to understand and spot the signs of drug and alcohol misuse.",
+      "body": [
+        "It covers the legal and social implications for the individual and for your company if you find out an employee is misusing drugs.",
+        "This course discusses the law, different types of drugs, and policies that can be put in place to protect yourself, your business and your employees."
+      ],
+      "duration": "80 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD, IIRSM & Institute of Hospitality",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=118",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=118"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/duty-of-care",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health, care & wellbeing",
+      "title": "Duty of Care",
+      "summary": "A duty of care is the requirement that all health and social care professionals, and organisations providing health and care services, must put the interests of service users first.",
+      "body": [
+        "This course will give you an introduction to the concept of duty of care,",
+        "Cover how duty of care affects your work,",
+        "What to do if you come across a duty of care dilemma and where to go for support or advice along with some practical examples of duty of care situations."
+      ],
+      "duration": "100 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=54",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=54"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/electrical-safety",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Electrical Safety",
+      "summary": "Electricity has many benefits it can also be a hidden killer as it can’t be seen, felt, smelled or heard until someone comes into contact with it.",
+      "body": [
+        "This course will start by covering the many benefits electricity brings to society, as well as its key components voltage, current and resistance. It will explain the two main types of electricity, cover",
+        "UK accident and death statistics, and describe a simple way of remembering the electrical hazards. It then goes on to provide basic instructions about how you could safely help someone you suspect has received an electric shock.",
+        "Towards the end of the course it includes an overview of the main standards, guidance and legislation that control the use of electricity in the workplace, and finish off by looking at simple maintenance plans and portable appliance testing including who within an organisation would be best to carry out the various checks."
+      ],
+      "duration": "45 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=79",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=79"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/emergency-first-aid-at-work-online-annual-refresher",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Emergency First Aid at Work – Online Annual Refresher",
+      "summary": "This Emergency aid course will highlight some of the most common situations that you might come across and the actions that you can take to help.",
+      "body": [
+        "In the most serious situations a first aider’s role will be to assess the scene so that accurate information can be passed to Emergency services.",
+        "Then to act appropriately to try and increase the patients odds of survival."
+      ],
+      "duration": "150 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM, Institute of Hospitality & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=28",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=28"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/environmental-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Environmental Awareness",
+      "summary": "This online course aims to increase your awareness of major environmental issues and provide an introduction to environmental management systems.",
+      "body": [
+        "It starts by defining important terms and identifying key issues the world is facing.",
+        "You’ll learn about environmental impacts, and the course will look at the issue of global climate change.",
+        "There’s also information on environmental laws and corporate and personal responsibilities. The course covers waste management, water resource management and oil storage."
+      ],
+      "duration": "60 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=208",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=208"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/fire-doors",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Fire safety",
+      "title": "Fire Doors",
+      "summary": "This short course provides you with an introduction to fire doors in the workplace and why they play an important part in fire safety planning.",
+      "body": [
+        "The course establishes exactly what a fire door is, exactly why fire doors are important and how they should be used correctly to ensure the safety of people and property.",
+        "Finally the course explores the practical steps that can be taken to ensure your workplace fire doors are up to standard."
+      ],
+      "duration": "40 mins",
+      "price": "£35.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=223",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=223"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/fire-extinguisher",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Fire safety",
+      "title": "Fire Extinguisher Training",
+      "summary": "This course will identify the different types of fire extinguishers that might be installed within your workplace.",
+      "body": [
+        "It will discuss which ones should be used for different types of fires and how you can assess the risk factor involved upon finding a fire in your workplace.",
+        "At the end of the final module you will be presented with a simulation that will test what you’ve learnt."
+      ],
+      "duration": "25 mins",
+      "price": "£25.00",
+      "approvedBy": "IOSH, Institute of Hospitality, IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=17",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=17"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/fire-marshal",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Fire safety",
+      "title": "Fire Marshal Training",
+      "summary": "The main outcome of this training course is to provide you with the knowledge to carry out the functions of a fire marshal.",
+      "body": [
+        "Please note, this course also contains all of the content in the Basic Fire Awareness and Fire Extinguisher courses."
+      ],
+      "duration": "220 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=15",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=15"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/introduction-to-personal-safety-for-lone-workers",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Introduction to Personal Safety for Lone Workers",
+      "summary": "This course acts as an introduction to personal safety for lone workers and applies to those that work alone within business premises, mobile workers and homeworkers.",
+      "body": [
+        "It covers the legal responsibilities of both employers and employees,",
+        "Some of the common security precautions that can be implemented, practical steps you can take to avoid conflict in lone worker situations and other elements that can contribute to lone worker safety"
+      ],
+      "duration": "45 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & IOSH",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=90",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=90"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/introduction-to-risk-assessment",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Introduction To Risk Assessment",
+      "summary": "At the end of this course, candidates will have an understanding of what a risk assessment is and how to complete one.",
+      "body": [
+        "To achieve this the course will define important terms, provide some basic background information to explain how important risk assessments are and discuss some of the legislation that applies.",
+        "It will then go on to provide practical advice on how to identify hazards and analyse risk before finishing off by explaining the responsibilities of both employers and employees with regards to risk assessment."
+      ],
+      "duration": "90 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=74",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=74"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/iosh-approved-managing-safely-e-learning-with-videotile-learning",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "IOSH Approved Managing Safely e-learning with VideoTile Learning",
+      "summary": "This IOSH-approved Managing Safely course is designed to raise awareness for managers and supervisors who want to manage health and safety effectively in the workplace.",
+      "body": [
+        "Offering interactive lessons, practical examples, and flexible, self-paced learning, it’s ideal for busy professionals.",
+        "Key areas covered include hazard identification, risk assessments, incident investigations, and adherence to safety regulations. Upon completion, participants will receive the internationally recognised IOSH Managing Safely certificate, showcasing their commitment to maintaining a safe working environment."
+      ],
+      "duration": "480 mins",
+      "price": "£250.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=212",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=212"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/ladder-safety-training-course",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Ladder Safety Training Course",
+      "summary": "This short course provides a detailed exploration into ladder safety.",
+      "body": [
+        "You will learn about the different types of ladders, how to check and secure a ladder.",
+        "What a competent person looks at during a ladder inspection.",
+        "Along with the laws that govern ladder safety."
+      ],
+      "duration": "40 mins",
+      "price": "£35.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=225",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=225"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/level-1-food-safety-manufacturing",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Level 1 Food Safety – Manufacturing",
+      "summary": "Food safety combines a number of practices to reduce health hazards. These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+      "body": [
+        "This level 1 course is about minimising the level of potential hazards in a food manufacturing setting."
+      ],
+      "duration": "50 mins",
+      "price": "£15.00",
+      "approvedBy": "IOSH, Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=10",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=10"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/level-1-food-safety-retail",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Level 1 Food Safety – Retail",
+      "summary": "Food safety combines a number of practices to reduce health hazards.",
+      "body": [
+        "These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+        "This level 1 course is about minimising the level of potential hazards in a food retail setting."
+      ],
+      "duration": "50 mins",
+      "price": "£15.00",
+      "approvedBy": "IOSH, Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=12",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=12"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/level-1-health-and-safety-in-a-construction-environment-leading-to-cscs-green-card",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "Level 1 Health and Safety in a Construction Environment (Leading to CSCS Green Card)",
+      "summary": "Health & Safety is a significant concern. Everyone has an essential role to play in reducing deaths and accidents at work.",
+      "body": [
+        "Failure to meet the requirements of Health and Safety regulations carries serious consequences so understanding these requirements is vital.",
+        "This course is aimed at those starting out in the construction industry and provides an introduction to some of the key aspects of health and safety on and around construction sites.",
+        "It can be taken along with the accredited exam to provide you with a recognised qualification that can form part of your CSCS card application."
+      ],
+      "duration": null,
+      "price": "£75.00",
+      "approvedBy": "ETA Awards & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=120",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=120"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/level-2-food-safety-manufacturing",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Level 2 Food Safety – Manufacturing",
+      "summary": "Food safety combines a number of practices to reduce health hazards.",
+      "body": [
+        "These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+        "This level 2 course is about minimising the level of potential hazards in a food manufacturing setting."
+      ],
+      "duration": "75 mins",
+      "price": "£25.00",
+      "approvedBy": "Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=4",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=4"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/level-2-food-safety-retail",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Level 2 Food Safety – Retail",
+      "summary": "Food safety combines a number of practices to reduce health hazards.",
+      "body": [
+        "These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+        "This level 2 course is about minimising the level of potential hazards in a food retail setting."
+      ],
+      "duration": "75 mins",
+      "price": "£25.00",
+      "approvedBy": "Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=6",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=6"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/lifting-operations-and-lifting-equipment-regulations-loler",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Lifting Operations and Lifting Equipment Regulations (LOLER)",
+      "summary": "This short course provides you with an introduction to the Lifting Operations and Lifting Equipment Regulations 1998, otherwise known as LOLER.",
+      "body": [
+        "The course explains the purpose of LOLER and equipment covered by the legislation.",
+        "It explores why it is so important and what the law is regarding it.",
+        "Lastly the course finishes by covering what the regulations require of your organisation to enable the protection of workers."
+      ],
+      "duration": "28 mins",
+      "price": "£35.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=227",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=227"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/manual-handling-online-training",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Manual Handling Online Training",
+      "summary": "This course outlines exactly what constitutes manual handling and covers the regulations and legislation that apply to manual handling tasks.",
+      "body": [
+        "It then goes on to cover safe handling techniques and how to develop good habits in relation to manual handling.",
+        "The course finishes off by introducing some practical solutions and the use of mechanical aids.",
+        "Important note: Please note that this is an awareness course only, if your duties include manual handling you will also need further practical training, CRS Training have on-site training which can take place at ours or your premises please get in touch with us to arrange this."
+      ],
+      "duration": "75 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=9",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=9"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/noise-awareness",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Noise Awareness Training",
+      "summary": "This course will show you how dangerous noise can be in the workplace, and the main safety issues you should be aware of.",
+      "body": [
+        "It will take you through some of the simple science, the main laws that apply and introduce you to noise level limits.",
+        "It also covers some of the specific health risks and how to avoid them by producing risk assessments, action plans and through the provision of appropriate Personal Protective Equipment."
+      ],
+      "duration": "55 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=107",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=107"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/nvq-unit-conforming-to-general-health-safety-and-welfare-in-the-workplace",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "NVQ Unit – Conforming to General Health, Safety and Welfare in the Workplace",
+      "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Conforming to General Health, Safety and Welfare in the Workplace.",
+      "body": [
+        "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
+        "These answers, once marked as completed by your assessor can then be downloaded and added to your work portfolio."
+      ],
+      "duration": "55 mins",
+      "price": "£99.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=121",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=121"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/nvq-unit-conforming-to-productive-working-practices-in-the-workplace",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "NVQ Unit – Conforming to Productive Working Practices in the Workplace",
+      "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit, Conforming to Productive Working Practices in the Workplace.",
+      "body": [
+        "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
+        "These answers, once marked as completed by your assessor can then be downloaded and added to your work portfolio."
+      ],
+      "duration": "35 mins",
+      "price": "£99.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=123",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=123"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/nvq-unit-erecting-and-dismantling-working-platforms",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "NVQ Unit – Erecting and Dismantling Working Platforms",
+      "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Erecting and Dismantling Working Platforms.",
+      "body": [
+        "It provides the knowledge components of this unit and the final module will allow you to type in your answers which, once marked as completed by your assessor can then be downloaded and used as part of your work portfolio."
+      ],
+      "duration": "70 mins",
+      "price": "£99.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=129",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=129"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/nvq-unit-moving-handling-and-storing-resources-in-the-workplace",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "NVQ Unit – Moving, Handling and Storing Resources in the Workplace",
+      "summary": "This course can be used as part of the Level 2 NVQ Mandatory Unit Moving, Handling and Storing Resources in the Workplace.",
+      "body": [
+        "It provides the knowledge components of this unit and the final module will allow you to type in your answers to some of the key questions the unit discusses.",
+        "These answers, once marked as completed by your assessor can then be downloaded and added to your work portfolio."
+      ],
+      "duration": "45 mins",
+      "price": "£99.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=122",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=122"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/personal-protective-equipment",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Personal Protective Equipment",
+      "summary": "This course will show how wearing PPE plays a crucial role in preventing and reducing fatalities, injuries and diseases at work.",
+      "body": [
+        "It includes details of a wide range of PPE options, examines the legislation and regulations and also covers the role risk assessment plays in the selection and use of PPE. The course concludes with advice on how to use, fit and wear PPE and its physical and theoretical limitations."
+      ],
+      "duration": "60 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, CPD & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=117",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=117"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/portable-appliance-testing-pat",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Portable Appliance Testing (PAT) Training",
+      "summary": "This short course provides you with an introduction to PAT testing and its purpose.",
+      "body": [
+        "It starts by explaining what PAT testing is and lists some examples of items that can be PAT tested.",
+        "It describes why PAT testing is so important and provides a brief look at the duties placed on employers and employees.",
+        "The course touches on what is required by law and finally covers maintenance record keeping and labelling requirements."
+      ],
+      "duration": "100 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=266",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=266"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/preparation-for-the-citb-health-safety-and-environment-test",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Construction & NVQ",
+      "title": "Preparation for the CITB Health, Safety and Environment Test",
+      "summary": "This course is for candidates who have completed their Level 1 Health and Safety in a Construction Environment course and want to prepare for the touch screen test.",
+      "body": [
+        "The course reviews the key learning objectives of the Level 1 course and concludes with a 50 question test that has been produced in the style of the touch screen test."
+      ],
+      "duration": "120 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=130",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=130"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/provision-and-use-of-work-equipment-regulations-puwer",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Provision and Use of Work Equipment Regulations (PUWER)",
+      "summary": "This short course provides you with an introduction to the Provision and Use of Work Equipment Regulations, otherwise known as PUWER.",
+      "body": [
+        "You will learn about the types of equipment that fall under this legislation along with the common hazards, equipment inspections and maintenance."
+      ],
+      "duration": "34 mins",
+      "price": "£35.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=226",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=226"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/reporting-of-injuries-diseases-and-dangerous-occurrences-regulations-2013-riddor",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 2013 – RIDDOR",
+      "summary": "This course provides you with an introduction to the Reporting of Injuries, Diseases and Dangerous Occurrences Regulations 2013, otherwise known as RIDDOR.",
+      "body": [
+        "It explains what it’s purpose is and discusses the different injuries, diseases and dangerous occurrences that are covered or exempt under the legislation.",
+        "Finally it shows you how to complete and submit a RIDDOR report and the law pertaining it."
+      ],
+      "duration": "25 mins",
+      "price": "£35.00",
+      "approvedBy": null,
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=228",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=228"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/slips-trips-and-falls",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Slips, Trips and Falls",
+      "summary": "This course will introduce you to some of the statistics relating to slips, trips and falls and dispel some of the myths surrounding them.",
+      "body": [
+        "It also touches on the law as it relates to slips, trips and falls.",
+        "It contains real examples of where things have gone wrong and some practical steps that could have been taken to prevent these incidents.",
+        "The course also covers some of the straightforward changes that can be made in most businesses to significantly reduce the risk of a slip, trip or fall incident occurring."
+      ],
+      "duration": "60 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=78",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=78"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/supervising-food-safety-level-3",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Food safety & hospitality",
+      "title": "Supervising Food Safety – Level 3",
+      "summary": "This is a detailed course that starts with basic definitions, then follows a logical path through other topics including, types of food hazards, personal hygiene, pest control, legislation, enforcement, and the design and cleaning of premises and equipment.",
+      "body": [
+        "It also discusses how to implement a successful food safety management system. There’s a wide range of topics because an effective Food Safety Management System, professionally run, protects your customers, your staff, and the reputation of your company."
+      ],
+      "duration": "260 mins",
+      "price": "£125.00",
+      "approvedBy": "Institute of Hospitality, IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=72",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=72"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/working-at-height",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Working At Height",
+      "summary": "Working safely is in the interest and concern of all staff, both employers and employees. Health and safety is one of the few areas where the law places specific duties specifically on employees so a knowledge of where this applies and how to ensure that it is adhered to is vital to protect individuals and businesses.",
+      "body": [
+        "The course covers a wide range of topics including:-",
+        "Fire safety,",
+        "Asbestos awareness,",
+        "Working at height,",
+        "COSHH,",
+        "PPE and electricity.",
+        "It also covers schemes for improving safety performance and methods of protecting the environment."
+      ],
+      "duration": "105 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=27",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=27"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/working-in-confined-spaces",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Equipment & warehouse safety",
+      "title": "Working in Confined Spaces",
+      "summary": "This course will cover the legislation associated with working in confined spaces. What constitutes a confined space, the potential hazards, safe operating procedures, and emergency procedures and rescue.",
+      "body": [
+        "Important note: This is an awareness course only, designed for people who need to be aware of the hazards and risks of confined space working but are not required to enter a confined space.",
+        "If you are required to perform any work activity in, or in the proximity of, a confined space then you will also need to have an ‘approved’ standard of practical training at the ‘appropriate’ level. For more information please contact CRS Training."
+      ],
+      "duration": "25 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=73",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=73"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/working-safely",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Working Safely",
+      "summary": "This course goes through what as an employee your responsibilities are and those of your employer with regard to working safely.",
+      "body": [
+        "This course how to work safely to protect you and your colleagues.",
+        "Many of the examples relate to the construction industry but the principles apply elsewhere.",
+        "The course covers a wide range of topics including fire safety, asbestos awareness, working at height, COSHH, PPE and electricity. It also covers methods for improving safety performance and methods of protecting the environment."
+      ],
+      "duration": "150 mins",
+      "price": "£65.00",
+      "approvedBy": "IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=152",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=31"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/working-within-the-private-security-industry",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Working Within the Private Security Industry",
+      "summary": "This course is an introduction to the private security industry, and the main services it covers.",
+      "body": [
+        "It discusses the body which regulates the industry, highlights the standards of behaviour expected from security operatives, and the law as it relates to the industry.",
+        "It includes an in-depth look at health and safety issues, the concept of duty of care and examines a range of emergency situations which security operatives might be involved with.",
+        "The course also covers communication skills, including tips for effective radio communication and instructions on how to use the phonetic alphabet."
+      ],
+      "duration": "90 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=95",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=95"
+    },
+    {
+      "path": "elearning/elearning-health-and-safety/workplace-health-and-safety",
+      "group": "elearning/elearning-health-and-safety",
+      "topic": "Health & safety management",
+      "title": "Workplace Health and Safety Training",
+      "summary": "At the end of this course you will have an understanding of health and safety legislation and you’ll be able to list common causes of accidents.",
+      "body": [
+        "You’ll also be able to understand good practice in relation to electricity and describe the use of safe manual handling techniques as well as be able to describe good practice associated with COSHH regulations, be able to describe your action in the event of a fire and also you will know how to deal with an accident."
+      ],
+      "duration": "45 mins",
+      "price": "£35.00",
+      "approvedBy": "IOSH, IIRSM & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=63",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=63"
+    },
+    {
+      "path": "elearning/hospitality/alcohol-personal-licence-holder-what-you-need-to-know",
+      "group": "elearning/hospitality",
+      "topic": "Food safety & hospitality",
+      "title": "Alcohol Personal Licence Holder",
+      "summary": "This course is intended to provide you with the knowledge you need to complete the test to become a personal licence holder.",
+      "body": [
+        "It covers all the major topics relating to UK licencing law,",
+        "Responsibilities and penalties for breaching these.",
+        "It also looks in detail at the issue of age verification including an interactive element to support learning in this area."
+      ],
+      "duration": "90 mins",
+      "price": "£125.00",
+      "approvedBy": "CPD, Institute of Hospitality & Laser awards",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=119",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=119"
+    },
+    {
+      "path": "elearning/hospitality/level-1-food-safety-catering",
+      "group": "elearning/hospitality",
+      "topic": "Food safety & hospitality",
+      "title": "Level 1 Food Safety – Catering",
+      "summary": "Food safety combines a number of practices to reduce health hazards. These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+      "body": [
+        "This level 1 course is about minimising the level of potential hazards in a food catering setting."
+      ],
+      "duration": "50 mins",
+      "price": "£15.00",
+      "approvedBy": "IOSH, Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=11",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=11"
+    },
+    {
+      "path": "elearning/hospitality/level-2-food-safety-catering",
+      "group": "elearning/hospitality",
+      "topic": "Food safety & hospitality",
+      "title": "Level 2 Food Safety – Catering",
+      "summary": "Food safety combines a number of practices to reduce health hazards.",
+      "body": [
+        "These include premises hygiene, personal hygiene, risk control, pest control and waste management.",
+        "This level 2 course is about minimising the level of potential hazards in a food catering setting."
+      ],
+      "duration": "75 mins",
+      "price": "£25.00",
+      "approvedBy": "Institute of Hospitality, IIRSM, Gatehouse Awards & CPD [Also Meets Irish Legislation]",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=5",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=5"
+    },
+    {
+      "path": "elearning/mental-health-and-wellbeing/mental-health-awareness",
+      "group": "elearning/mental-health-and-wellbeing",
+      "topic": "Health, care & wellbeing",
+      "title": "Mental Health Awareness Training Course",
+      "summary": "This course explains the difference between mental health and mental illness.",
+      "body": [
+        "It covers the symptoms of a number of the most common mental illnesses so you will know what to look out for or what to expect if you are working with someone with one of these conditions.",
+        "As well as providing some practical advice on how you can work effectively with those affected by these conditions."
+      ],
+      "duration": "25 mins",
+      "price": "£25.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=52",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=52"
+    },
+    {
+      "path": "elearning/mental-health-and-wellbeing/mental-health-first-aid",
+      "group": "elearning/mental-health-and-wellbeing",
+      "topic": "Health, care & wellbeing",
+      "title": "Mental Health First Aid",
+      "summary": "Mental Health First Aid teaches participants how to notice and support individuals who may be experiencing mental health issues or exhibiting the signs of substance use in a work environment.",
+      "body": [
+        "They are also taught how to connect those people with appropriate help from fellow employees, community resources or healthcare professionals."
+      ],
+      "duration": "90 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & Gatehouse Awards",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=141",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=141"
+    },
+    {
+      "path": "elearning/social-care/fire-marshal-for-care-homes",
+      "group": "elearning/health-and-social-care",
+      "topic": "Fire safety",
+      "title": "Fire Marshal For Care Homes",
+      "summary": "The main outcome of this training course is to provide you with the knowledge to carry out the functions of a fire marshal.",
+      "body": [
+        "Please note, this course also contains all of the content in the Basic Fire Awareness and Fire Extinguisher courses.",
+        "This course is a variation on the Fire Marshal course that contains information that is specific to employees of care and residential homes."
+      ],
+      "duration": "220 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM, Gatehouse Awards & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=16",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=16"
+    },
+    {
+      "path": "elearning/social-care/moving-and-handling-people",
+      "group": "elearning/health-and-social-care",
+      "topic": "Health, care & wellbeing",
+      "title": "Moving and Handling People Training",
+      "summary": "The course outlines the dangers and legislation that applies to moving and handling people as well as showing a range of techniques and equipment that can be used.",
+      "body": [
+        "The course also highlights the importance of proper risk assessments and care plans."
+      ],
+      "duration": "150 mins",
+      "price": "£25.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=135",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=135"
+    },
+    {
+      "path": "elearning/social-care/safeguarding-adults",
+      "group": "elearning/health-and-social-care",
+      "topic": "Health, care & wellbeing",
+      "title": "Safeguarding Adults",
+      "summary": "This course is aimed at anyone who has a duty of care for, or comes into contact with, adults in need of care and support, either as a paid professional or a volunteer.",
+      "body": [
+        "You and the organisation you work for must take appropriate measures for the protection of adults in your care, while still ensuring they are supported and empowered.",
+        "This course can bring you one step closer to being able to do this."
+      ],
+      "duration": "75 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=30",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=30"
+    },
+    {
+      "path": "elearning/social-care/safeguarding-children",
+      "group": "elearning/health-and-social-care",
+      "topic": "Health, care & wellbeing",
+      "title": "Safeguarding Children",
+      "summary": "Safeguarding is a term that describes the work and processes undertaken to minimise and manage the risks involved to vulnerable children.",
+      "body": [
+        "During this training video you will hear many facts, figures and details surrounding the risk to children, the types of abuse suffered, how to recognise the signs of abuse and key safeguarding legislations put in place to minimise the abuse of children."
+      ],
+      "duration": "75 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=29",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=29"
+    },
+    {
+      "path": "elearning/social-care/supervising-mental-health-at-work",
+      "group": "elearning/health-and-social-care",
+      "topic": "Health, care & wellbeing",
+      "title": "Supervising Mental Health at Work",
+      "summary": "This course will look at supervising stress and mental health at work and show you how to create a good mental health culture in your workplace.",
+      "body": [
+        "It starts by examining the negative effects of poor mental health and considers the benefits of intervention by employers.",
+        "You’ll learn about the six main areas that can lead to work- related stress and discover how to recognise when individuals are at risk of stress.",
+        "Finally you will learn how to promote a good mental health culture within your workplace."
+      ],
+      "duration": "25 mins",
+      "price": "£35.00",
+      "approvedBy": "CPD & IIRSM",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=144",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=144"
+    },
+    {
+      "path": "elearning/social-care/the-care-certificate",
+      "group": "elearning/health-and-social-care",
+      "topic": "Health, care & wellbeing",
+      "title": "The Care Certificate",
+      "summary": "The Care Certificate is a nationally agreed set of standards that detail the learning outcomes and requirements that health and social care support workers are expected to be trained in before they can work unsupervised.",
+      "body": [
+        "You will learn about the theory and skills that you need to demonstrate when you are being assessed for the Care Certificate, and will learn how to deliver high-quality, person-centred care.",
+        "To fully implement the learning outcomes of the certificate, your employer must also assess your skills practically in your workplace against the Care Certificate Standards.",
+        "This online training program offers a collection of Interactive courses that will provide you with the knowledge components needed to complete the Care Certificate."
+      ],
+      "duration": "100 mins",
+      "price": "£35.00",
+      "approvedBy": "IIRSM & CPD",
+      "trialUrl": "https://www.videotilehost.com/crstraining/freeTrial.php?trial=26",
+      "purchaseUrl": "https://www.videotilehost.com/crstraining/purchaseCourse.php?nid=152"
+    }
+  ]
+}

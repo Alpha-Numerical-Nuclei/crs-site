@@ -1,0 +1,37 @@
+---
+// Migrated (condensed, without screenshots) from the live page of the same URL.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { platformLogin } from '../../lib/elearning.js';
+import { btnBook } from '../../lib/ui.js';
+const trail = [{ title: 'Home', href: '/' }, { title: 'eLearning', href: '/elearning/' }, { title: 'Using our online courses', href: '/elearning/using-our-courses-tips-and-hints/' }];
+---
+<Layout title="Using Our Online Courses: Tips and Hints" description="How businesses set up an eLearning account, buy courses and assign them to staff.">
+  <PageHero trail={trail} title="Using our online courses" lead="A quick guide for businesses buying online training for their staff." />
+  <section class="py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-6 prose-crs">
+      <p>These notes are for companies, owners and HR staff setting up training for employees. If you're an individual buying a course for yourself, choose a <strong>Personal account</strong> at checkout instead.</p>
+      <h2>Before you start</h2>
+      <ul>
+        <li>Each learner needs a desktop or laptop with sound, a tablet or a smartphone, and an internet connection.</li>
+        <li>Each learner receives an email to create their login, so check early that the email reaches them. If they don't have a company address, their personal email works.</li>
+        <li>The courses are in English, and learners can stop and start whenever they like.</li>
+      </ul>
+      <h2>1. Open an account</h2>
+      <p>Pick a course and click <strong>Purchase Course</strong>. If more than one person will take it, increase the number from 1. Click <strong>Add to cart</strong>, then the basket, then <strong>Checkout</strong>.</p>
+      <p>Choose a <strong>Business account</strong>. This gives you one administrator login where you assign courses to employees and monitor their progress. Enter your details, register and pay.</p>
+      <h2>2. Add a learner</h2>
+      <p>Log back in after payment (via the thank-you page) to see the courses you've bought. Assign a course to each learner using their:</p>
+      <ul>
+        <li><strong>First and last name</strong>, exactly as they should appear on the certificate. Don't use nicknames or abbreviations; the name on payroll works best.</li>
+        <li><strong>Email address</strong> they will use on the device they'll take the course on.</li>
+      </ul>
+      <h2>3. The learner starts the course</h2>
+      <p>The learner gets an email (allow a few minutes), clicks the link to create a password, can correct their name if needed, then clicks <strong>Open</strong> to start.</p>
+      <h2>Summary</h2>
+      <ol><li>Select a course</li><li>Create an admin (business) account</li><li>Pay</li><li>Assign courses to learners</li></ol>
+      <p><a href={platformLogin} rel="noopener">Log in to the eLearning platform</a> · Need help? Call 01594 563 820.</p>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 mt-10"><a href="/elearning/#catalogue" class={btnBook}>Browse online courses</a></div>
+  </section>
+</Layout>

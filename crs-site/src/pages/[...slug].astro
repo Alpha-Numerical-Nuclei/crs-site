@@ -1,11 +1,15 @@
 ---
 /**
  * One route file generates every category hub, group hub and course page from
- * src/data/*.json. URLs match the existing WordPress site exactly.
+ * src/data/*.json, plus the eLearning catalogue (src/data/elearning.json).
+ * URLs match the existing WordPress site exactly.
  */
 import CoursePage from '../components/pages/CoursePage.astro';
 import HubPage from '../components/pages/HubPage.astro';
+import ElearningPage from '../components/pages/ElearningPage.astro';
+import ElearningCoursePage from '../components/pages/ElearningCoursePage.astro';
 import { courses, categories, allGroups, category, group, course } from '../lib/data.js';
+import { elearning, elearningCourse } from '../lib/elearning.js';
 
 export function getStaticPaths() {
   const coursePaths = new Set(courses.map((c) => c.path));
@@ -13,12 +17,15 @@ export function getStaticPaths() {
     ...categories.filter((c) => !coursePaths.has(c.path)).map((c) => ({ params: { slug: c.path }, props: { kind: 'category' } })),
     ...allGroups.map((g) => ({ params: { slug: g.path }, props: { kind: 'group' } })),
     ...courses.map((c) => ({ params: { slug: c.path }, props: { kind: 'course' } })),
+    ...elearning.map((c) => ({ params: { slug: c.path }, props: { kind: 'elearning-course' } })),
   ];
 }
 
 const { kind } = Astro.props;
 const path = Astro.params.slug;
+const isElearning = path === 'elearning' || path.startsWith('elearning/');
 ---
 {kind === 'course' && <CoursePage data={course(path)} />}
-{kind === 'group' && <HubPage data={group(path)} kind="group" />}
-{kind === 'category' && <HubPage data={category(path)} kind="category" />}
+{kind === 'elearning-course' && <ElearningCoursePage c={elearningCourse(path)} />}
+{kind === 'group' && (isElearning ? <ElearningPage data={group(path)} kind="group" /> : <HubPage data={group(path)} kind="group" />)}
+{kind === 'category' && (isElearning ? <ElearningPage data={category(path)} kind="category" /> : <HubPage data={category(path)} kind="category" />)}

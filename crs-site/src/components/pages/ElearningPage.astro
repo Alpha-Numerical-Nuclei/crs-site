@@ -1,0 +1,121 @@
+---
+// eLearning hub (/elearning/) and area pages (/elearning/<group>/).
+// Client: "eLearning needs better organization and to include course bundles".
+// The hub shows how it works, bundles, then the full catalogue with topic filters and search;
+// area pages list their courses by topic.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import Reviews from '../Reviews.astro';
+import ElearningCard from '../elearning/ElearningCard.astro';
+import { Check, Search, Package, LogIn } from 'lucide-react';
+import { site, category, crumbs, url } from '../../lib/data.js';
+import { elearning, elearningIn, elearningCourse, byTopic, topics, bundles, platformLogin } from '../../lib/elearning.js';
+import { reviewsForPage } from '../../lib/reviews.js';
+import { btnBook, btnSecondary, eyebrow, h2 } from '../../lib/ui.js';
+
+const { data, kind } = Astro.props; // kind: 'category' (hub) | 'group'
+const isHub = kind === 'category';
+const path = data.path;
+const list = isHub ? elearning : elearningIn(path);
+const cat = category('elearning');
+const title = isHub ? 'eLearning: Online Training Courses' : `${data.title} Online Courses`;
+const chip = 'el-filter h-10 px-4 rounded-full border border-line-input bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand cursor-pointer aria-pressed:bg-brand aria-pressed:border-brand aria-pressed:text-white';
+---
+<Layout title={title} description={isHub ? `${elearning.length} video-based online courses, from manual handling and fire safety to food hygiene and Excel. Buy for yourself or assign to your staff.` : data.blurb}>
+  <PageHero trail={crumbs(path)} title={isHub ? 'eLearning' : `${data.title} online courses`} lead={isHub ? `${elearning.length} video-based online courses your staff complete at their own pace, on any device.` : data.blurb} eyebrow={isHub ? 'Online training' : 'eLearning'}>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#catalogue" class={btnBook}>Browse {list.length} courses</a>
+      <a href={platformLogin} rel="noopener" class="inline-flex items-center gap-2 min-h-12 px-7 rounded-full border-2 border-white/80 text-white font-bold hover:bg-white/10"><LogIn className="w-4 h-4" aria-hidden="true" />Learner login<span class="sr-only"> (VideoTile, opens the eLearning platform)</span></a>
+    </div>
+  </PageHero>
+
+  {isHub && (
+    <section class="py-14 md:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <p class={`${eyebrow} mb-2`}>How it works</p>
+          <h2 class={`${h2} mb-6`}>Buy once, assign to your team</h2>
+          <ol class="space-y-3">
+            {cat.howItWorks.map((h, i) => (
+              <li class="flex items-start gap-3 text-ink-muted"><span class="shrink-0 w-7 h-7 rounded-full grid place-items-center bg-brand text-white text-sm font-bold">{i + 1}</span><span class="pt-0.5">{h}</span></li>
+            ))}
+          </ol>
+          <a href="/elearning/using-our-courses-tips-and-hints/" class="mt-6 inline-block font-bold text-accent hover:underline underline-offset-4">Step-by-step guide for businesses →</a>
+        </div>
+        <div id="bundles" class="space-y-5">
+          {bundles.map((b) => (
+            <div class="rounded-2xl border-2 border-cta bg-[#fffaf0] p-7">
+              <p class="inline-flex items-center gap-2 text-sm font-bold text-[#9a4a00] mb-2"><Package className="w-4 h-4" aria-hidden="true" />Course bundle</p>
+              <h3 class="text-2xl font-extrabold text-ink">{b.title}</h3>
+              <p class="mt-2 text-ink-muted">{b.blurb}</p>
+              {b.draft && site.showDraftNotes && <p class="mt-3 text-sm rounded bg-[#fff7e0] border border-[#f2cf73] text-[#5c4400] px-3 py-2"><strong>Draft:</strong> suggested contents from the current catalogue. CRS to confirm the courses and bundle price ("tbd" in the brief).</p>}
+              <ul class="mt-4 space-y-1.5">
+                {b.courses.map((p) => elearningCourse(p)).map((c) => <li class="flex items-start gap-2 text-ink-muted"><Check className="w-5 h-5 text-brand shrink-0" aria-hidden="true" /><a href={`/${c.path}/`} class="hover:text-accent hover:underline underline-offset-4">{c.title}</a></li>)}
+              </ul>
+              <a href={`/contact/?course=${encodeURIComponent(b.title)}#book`} class={`${btnBook} mt-6`}>Ask about this bundle</a>
+            </div>
+          ))}
+          <p class="text-ink-muted">Want a bundle for your sector? <a href="/contact/#book" class="font-semibold text-accent underline underline-offset-4">Tell us which courses you need</a> and we'll put one together.</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="catalogue" class="py-14 md:py-20 bg-ground-alt scroll-mt-32">
+    <div class="max-w-6xl mx-auto px-6">
+      {isHub ? (
+        <>
+          <h2 class={`${h2} mb-6`}>All online courses</h2>
+          <div class="flex flex-col gap-4 mb-8">
+            <div class="relative max-w-xl">
+              <label for="el-q" class="sr-only">Search online courses</label>
+              <Search className="w-5 h-5 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+              <input id="el-q" type="search" placeholder="e.g. fire, food safety, asbestos, Excel" autocomplete="off" class="w-full h-13 bg-white border border-line-input rounded-full pl-12 pr-5 text-base focus:outline-2 focus:outline-brand focus:outline-offset-1" />
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+              <button type="button" class={chip} data-t="all" aria-pressed="true">All topics</button>
+              {topics.map((t) => <button type="button" class={chip} data-t={t} aria-pressed="false">{t}</button>)}
+            </div>
+          </div>
+          <p id="el-count" class="text-sm text-ink-subtle mb-4" aria-live="polite"></p>
+          <div id="el-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{list.map((c) => <ElearningCard c={c} />)}</div>
+          <p id="el-empty" class="p-10 text-center text-ink-muted" hidden>No courses match. <a href="/contact/#book" class="text-accent underline underline-offset-4">Ask us</a> — we may still be able to help.</p>
+          <div class="mt-14">
+            <h2 class="text-xl font-extrabold mb-4">Browse by area</h2>
+            <ul class="flex flex-wrap gap-2">{data.groups.map((g) => <li><a href={url(g.path)} class="inline-flex items-center min-h-11 px-4 rounded-full bg-white border border-line font-semibold text-ink hover:border-brand hover:text-brand">{g.title} ({elearningIn(g.path).length})</a></li>)}</ul>
+          </div>
+        </>
+      ) : (
+        byTopic(list).map((t) => (
+          <div class="[&+&]:mt-14">
+            <h2 class="text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold tracking-tight mb-6">{t.topic}</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{t.items.map((c) => <ElearningCard c={c} />)}</div>
+          </div>
+        ))
+      )}
+      <p class="mt-10 text-sm text-ink-subtle">Prices exclude VAT. Durations are approximate. Courses are provided through the VideoTile learning platform.</p>
+    </div>
+  </section>
+
+  <Reviews reviews={reviewsForPage('elearning')} title="What learners say" />
+</Layout>
+
+<script>
+  const q = document.getElementById('el-q') as HTMLInputElement | null;
+  if (q) {
+    const cards = [...document.querySelectorAll<HTMLElement>('#el-list [data-el-card]')];
+    const btns = [...document.querySelectorAll<HTMLButtonElement>('.el-filter')];
+    let t = 'all';
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      let n = 0;
+      cards.forEach((c) => { const show = (t === 'all' || c.dataset.topic === t) && (!term || c.dataset.search!.includes(term)); c.hidden = !show; if (show) n++; });
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+      document.getElementById('el-empty')!.hidden = n > 0;
+      document.getElementById('el-count')!.textContent = `Showing ${n} of ${cards.length} courses`;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { t = b.dataset.t!; apply(); }));
+    q.addEventListener('input', apply);
+    apply();
+  }
+</script>

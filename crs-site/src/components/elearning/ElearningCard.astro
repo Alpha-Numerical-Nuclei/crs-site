@@ -1,0 +1,15 @@
+---
+import { Clock, BadgeCheck, ArrowRight } from 'lucide-react';
+const { c } = Astro.props;
+---
+<a href={`/${c.path}/`} data-el-card data-topic={c.topic} data-search={`${c.title} ${c.summary} ${c.topic}`.toLowerCase()}
+   class="group flex flex-col bg-white border border-line rounded-xl p-5 hover:border-brand hover:shadow-lg transition">
+  <span class="text-xs font-bold uppercase tracking-wide text-[#9a4a00] mb-1.5">{c.topic}</span>
+  <h3 class="font-bold text-brand leading-snug group-hover:underline underline-offset-4">{c.title}</h3>
+  <p class="mt-2 text-[15px] text-ink-muted leading-relaxed line-clamp-2 flex-1">{c.summary}</p>
+  <div class="mt-4 pt-3 border-t border-line flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+    {c.duration && <span class="inline-flex items-center gap-1.5"><Clock className="w-4 h-4 text-brand" aria-hidden="true" />{c.duration}</span>}
+    {c.approvedBy && <span class="inline-flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-brand" aria-hidden="true" />Approved</span>}
+    {c.price && <span class="ml-auto font-bold text-ink">{c.price} <span class="font-normal text-ink-subtle">+VAT</span></span>}
+  </div>
+</a>
