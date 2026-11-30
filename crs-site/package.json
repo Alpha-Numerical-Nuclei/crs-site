@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "import:wp": "node scripts/import-wp.mjs"
+    "import:wp": "node scripts/import-wp.mjs",
+    "check": "node scripts/check-urls.mjs"
   },
   "keywords": [],
   "author": "",
