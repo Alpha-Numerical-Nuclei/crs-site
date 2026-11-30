@@ -1,0 +1,9 @@
+---
+// Visible marker on pages whose copy was drafted for client review (course "draft": true).
+// Turn off for launch with site.json "showDraftNotes": false.
+import { site } from '../../lib/data.js';
+const { show = false } = Astro.props;
+---
+{show && site.showDraftNotes && (
+  <p class="max-w-6xl mx-auto mt-6 px-6"><span class="block rounded-lg bg-[#fff7e0] border border-[#f2cf73] text-[#5c4400] px-4 py-3 text-sm"><strong>Draft copy for CRS to review.</strong> This page is new; its description was written from the site map spreadsheet, not supplied by CRS.</span></p>
+)}

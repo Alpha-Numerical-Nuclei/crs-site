@@ -189,6 +189,10 @@
       { "heading": "Course objectives", "body": "Build the core operating skills and job-related safety knowledge needed to run a very narrow aisle truck safely and efficiently." },
       { "heading": "What the course covers", "body": ["Introduction to the truck", "Driving the truck", "Manoeuvring laden and unladen", "Hydraulic controls", "Battery best practice", "Placing and retrieving loads", "Handling awkward loads"] },
       { "heading": "Durations – VNA Operator Up (F1 & F2)", "table": [["Course", "1 person", "2 people", "3 people"], ["Safety Refresher", "5 hrs", "6.25 hrs", "7.5 hrs"], ["Experienced Operator", "11.25 hrs", "15 hrs", "22.5 hrs"]] }
+    ],
+    "classes": [
+      { "code": "F1", "title": "VNA Operator Up – Rider" },
+      { "code": "F2", "title": "VNA Operator Down – Rider" }
     ]
   },
   {
@@ -211,7 +215,178 @@
       { "heading": "Courses offered", "table": [["Course", "Duration"], ["Novice", "3–5 days"], ["Conversion", "1 day"], ["Refresher", "1 day"]] },
       { "heading": "Novice course for farmers and construction workers", "body": "The 3-day novice course prepares operators to drive and operate a telehandler safely in the workplace, with both theory and practical tests." },
       { "heading": "Dumper trucks", "body": "Dumper truck training is also available. Contact us for details." }
+    ],
+    "classes": [
+      { "code": "J3", "title": "Rough Terrain Telescopic Lift Truck – Rider" },
+      { "code": "J5", "title": "Industrial Telescopic Lift Truck – Rider" }
     ]
+  },
+  {
+    "path": "forklift-training-courses/multi-directional",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Multi-directional Trucks",
+    "title": "Multi-directional Lift Truck Training",
+    "summary": "Training for multi-directional trucks that can travel forwards, backwards and sideways, used to move long loads such as timber, steel and pipe through narrow aisles and yards.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks and daily inspections", "Selecting and changing travel modes safely", "Load centres, capacity and stability with long loads", "Picking up, carrying and placing long and awkward loads", "Stacking and de-stacking in racking and narrow aisles", "Safe working around pedestrians and other vehicles"] }
+    ],
+    "classes": [
+      { "code": "M1", "title": "Multi-directional Counterbalance Lift Truck – Rider" },
+      { "code": "M2", "title": "Multi-directional Sideloader Lift Truck – Rider" },
+      { "code": "M3", "title": "Multi-directional Reach Lift Truck – Rider" },
+      { "code": "M4", "title": "Multi-directional Pallet Stacker Lift Truck – Pedestrian" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/sideloader",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Sideloader",
+    "title": "Sideloader Lift Truck Training",
+    "summary": "Training for sideloaders, which carry long loads alongside the truck so they can travel through narrow aisles and doorways. Common in timber, steel and building supplies.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Capacity plates, load centres and stability", "Using the mast, forks and platform safely", "Loading and unloading long loads from racking and vehicles", "Travelling in aisles and yards with long loads", "Safe working around pedestrians"] }
+    ],
+    "classes": [
+      { "code": "C1", "title": "Sideloader Lift Truck – Up to 5000kg" },
+      { "code": "C2", "title": "Sideloader Lift Truck – Up to 15000kg" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/order-picker",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Order Pickers",
+    "title": "Order Picker Training",
+    "summary": "Training for low, medium and high level order pickers, where the operator rises with the platform to pick goods directly from racking.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks, including fall protection equipment", "Travelling and positioning in aisles", "Raising and lowering the platform safely", "Picking from racking at height", "Emergency lowering procedures", "Safe working around pedestrians"] }
+    ],
+    "classes": [
+      { "code": "E0", "title": "Low Level Order Picker (up to 300mm) – Rider" },
+      { "code": "E1", "title": "Medium Level Order Picker (up to 3000mm)" },
+      { "code": "E2", "title": "High Level Order Picker (over 3000mm)" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/pallet-trucks",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Pallet Trucks & Stackers",
+    "title": "Pallet Truck and Stacker Training",
+    "summary": "Training for powered pallet trucks, stillage trucks and pallet stackers, both pedestrian-operated and rider. Ideal for warehouse, retail and distribution teams.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks and battery care", "Controls and safe manoeuvring", "Picking up, moving and setting down loads", "Using ramps, dock levellers and vehicle beds", "Stacking with pallet stackers", "Safe working around pedestrians"] }
+    ],
+    "classes": [
+      { "code": "A1", "title": "Pallet, stillage, low level lift truck (including fold-down platform) – Pedestrian" },
+      { "code": "A2", "title": "Pallet, stillage, low level lift truck (fixed platform) – Rider" },
+      { "code": "A4", "title": "Rider Pallet Stacker Lift Truck" },
+      { "code": "A5", "title": "Pedestrian Pallet Stacker Lift Truck" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/container-handler",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Container Handler",
+    "title": "Counterbalance Container Handler Training",
+    "summary": "Training for counterbalance container handlers used in ports, depots and yards to lift and stack shipping containers.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Spreader attachments and twist locks", "Stability, visibility and ground conditions", "Lifting, travelling with and stacking containers", "Loading and unloading vehicles", "Working safely in busy yards"] }
+    ],
+    "classes": [
+      { "code": "G2", "title": "Counterbalance Container Handler" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/pivot-steer",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Pivot Steer Trucks",
+    "title": "Pivot Steer Lift Truck Training",
+    "summary": "Training for articulated pivot steer trucks, which combine counterbalance and narrow aisle handling to work in tight racking and load vehicles.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Articulated steering and stability", "Stacking and de-stacking in narrow aisles", "Loading and unloading vehicles", "Safe working around pedestrians"] }
+    ],
+    "classes": [
+      { "code": "P1", "title": "Pivot Steer Lift Truck – Rider" }
+    ],
+    "draft": true
+  },
+  {
+    "path": "forklift-training-courses/truck-mounted-forklift",
+    "category": "forklift-training-courses",
+    "group": null,
+    "navTitle": "Truck-Mounted Forklift (Moffett)",
+    "title": "Truck-Mounted Forklift (Moffett) Training",
+    "summary": "Training for truck-mounted forklifts such as the Moffett, carried on the back of a lorry and used to unload deliveries at the kerbside or on site.",
+    "facts": {
+      "duration": null,
+      "delegates": "Max 3 per instructor",
+      "certification": "ITSSAR accredited",
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "Course levels", "body": "Novice, experienced operator, safety refresher and conversion courses. Duration depends on the course level and the number of candidates. Ask us for a quote." },
+      { "heading": "What the course covers", "body": ["Mounting and dismounting the truck from the vehicle", "Pre-use checks", "Travelling on rough and uneven ground", "Unloading and placing loads at delivery points", "Working safely on public roads and building sites"] }
+    ],
+    "draft": true
   },
   {
     "path": "operator-training/mechanical-lifting/mewps",
@@ -231,6 +406,12 @@
       { "heading": "Course content", "body": ["Health and safety legislation", "Basic MEWP types and specifications", "Safe working loads", "Outriggers and stabilisers", "Travelling in operational mode", "Main duties of the operator", "Safety precautions", "Daily operational checks", "Required safety equipment", "Barriers and signs"] },
       { "heading": "Practical training", "body": ["Setting up the MEWP", "Travelling with the MEWP", "Positioning the platform at height", "Emergency lowering procedures", "Inspection and servicing", "Theory test", "Practical assessment"] },
       { "heading": "Machine options", "body": ["Scissor lifts", "Telescopic boom", "Cherry picker"] }
+    ],
+    "classes": [
+      { "code": "1A", "title": "Static Vertical (Rider)" },
+      { "code": "1B", "title": "Static Boom (Rider & Pedestrian)" },
+      { "code": "3A", "title": "Mobile Vertical (Rider)" },
+      { "code": "3B", "title": "Mobile Boom (Rider)" }
     ]
   },
   {
@@ -514,5 +695,102 @@
       { "heading": "Transport consultancy", "body": "Correct driver and vehicle paperwork shortens roadside DVSA checks and protects contracts and reputation. Led by Clive Skinner, our consultancy also works with the local Traffic Commissioner to help operators fix compliance issues." },
       { "heading": "Free quotation", "body": "No-obligation quotes for operators with 1 to 20 vehicles." }
     ]
+  },
+  {
+    "path": "operator-training/plant/loading-shovel",
+    "category": "operator-training",
+    "group": "operator-training/plant",
+    "navTitle": "Loading Shovel",
+    "title": "Loading Shovel Training",
+    "summary": "Training for wheeled loading shovel operators working on stockpiles, in quarries, yards and on construction sites.",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Controls and safe travel", "Bucket loading techniques and stockpile work", "Loading vehicles and hoppers", "Working near people, plant and edges"] }
+    ],
+    "draft": true
+  },
+  {
+    "path": "operator-training/plant/excavator",
+    "category": "operator-training",
+    "group": "operator-training/plant",
+    "navTitle": "360 Excavator",
+    "title": "360 Excavator Training",
+    "summary": "Training for tracked and wheeled 360 excavator operators, from novices to experienced operators who need certification.",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Quick hitch safety and changing attachments", "Excavating, trenching and backfilling", "Slewing and working near services", "Loading vehicles", "Safe working near people and edges"] }
+    ],
+    "draft": true
+  },
+  {
+    "path": "operator-training/mechanical-lifting/slinger-signaller",
+    "category": "operator-training",
+    "group": "operator-training/mechanical-lifting",
+    "navTitle": "Slinger / Signaller",
+    "title": "Slinger / Signaller Training",
+    "summary": "Training for people who attach and detach loads and direct lifting operations with cranes, HIABs and other lifting equipment.",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "What the course covers", "body": ["The role of the slinger / signaller", "Lifting accessories, inspection and safe working loads", "Estimating load weights and centres of gravity", "Slinging methods and attaching loads", "Standard hand signals and radio communication", "LOLER and the lift plan"] }
+    ],
+    "draft": true
+  },
+  {
+    "path": "operator-training/driving/yard-shunter",
+    "category": "operator-training",
+    "group": "operator-training/driving",
+    "navTitle": "Yard Shunter",
+    "title": "Yard Shunter Training",
+    "summary": "Training for drivers who move trailers around distribution centres and yards using a yard shunter (terminal tractor).",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": null,
+      "prerequisites": null
+    },
+    "sections": [
+      { "heading": "What the course covers", "body": ["Pre-use checks", "Coupling and uncoupling trailers", "Fifth wheel, air lines and electrical connections", "Manoeuvring and reversing onto loading bays", "Yard rules and pedestrian safety"] }
+    ],
+    "draft": true
+  },
+  {
+    "path": "operator-training/health-safety-training/ladder-safety",
+    "category": "operator-training",
+    "group": "operator-training/health-safety-training",
+    "navTitle": "Ladder Safety",
+    "title": "Ladder Safety Training",
+    "summary": "Practical training on choosing, checking and using ladders and stepladders safely at work. Also available as an online course.",
+    "facts": {
+      "duration": null,
+      "delegates": null,
+      "certification": null,
+      "location": null,
+      "prerequisites": null,
+      "online": true
+    },
+    "sections": [
+      { "heading": "What the course covers", "body": ["When a ladder is the right equipment", "Types of ladder and stepladder", "Pre-use checks and inspections", "Setting up and securing a ladder", "Safe use and the three points of contact", "The Work at Height Regulations"] },
+      { "heading": "Online option", "body": "Prefer to learn online? Our Ladder Safety eLearning course covers the same essentials in about 40 minutes." }
+    ],
+    "draft": true
   }
 ]

@@ -1,0 +1,30 @@
+---
+// Course durations by candidates : trucks : instructors (client PDF format), plus the conversions note.
+const { durations, conversions = '' } = Astro.props;
+const fmt = (n) => (typeof n === 'number' ? String(n) : n);
+---
+{durations && (
+  <section id="durations" class="scroll-mt-32">
+    <h2 class="text-2xl font-extrabold tracking-tight text-ink mb-2">Course durations</h2>
+    <p class="text-ink-muted mb-5">{durations.caption}{durations.appliesTo && ` Applies to ${durations.appliesTo}.`} For example, 2.1.1 means two candidates sharing one truck with one instructor.</p>
+    <div class="overflow-x-auto bg-white border border-line rounded-xl max-w-2xl">
+      <table class="w-full text-left">
+        <caption class="sr-only">Course duration in hours for each course level and group size</caption>
+        <thead class="bg-ground-alt text-ink">
+          <tr><th scope="col" class="px-5 py-3 font-bold">Course</th>{durations.columns.map((c) => <th scope="col" class="px-5 py-3 font-bold text-right">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {durations.rows.map(([label, ...hrs]) => (
+            <tr class="border-t border-line"><th scope="row" class="px-5 py-3 font-semibold text-ink">{label}</th>{hrs.map((h) => <td class="px-5 py-3 text-right tabular-nums text-ink-muted">{fmt(h)} hrs</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {conversions && (
+      <div class="mt-6 max-w-2xl rounded-xl bg-ground-image border border-line-accent p-5">
+        <h3 class="font-bold text-ink mb-1">Conversions</h3>
+        <p class="text-ink-muted">{conversions}</p>
+      </div>
+    )}
+  </section>
+)}

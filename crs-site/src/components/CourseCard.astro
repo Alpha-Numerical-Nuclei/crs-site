@@ -1,11 +1,11 @@
 ---
 import { Clock, MapPin, Monitor, ArrowRight } from 'lucide-react';
-import { url, category } from '../lib/data.js';
+import { url, category, group } from '../lib/data.js';
 const { c } = Astro.props;
 const f = c.facts ?? {};
 const chip = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ground-alt border border-line text-[11px] font-medium text-ink-muted';
 ---
-<a href={url(c.path)} data-card data-section={Astro.props.section} data-search={`${c.title} ${c.navTitle} ${c.summary}`.toLowerCase()}
+<a href={url(c.path)} data-card data-section={Astro.props.section} data-search={`${c.title} ${c.navTitle} ${c.summary} ${(c.classes ?? []).map((k) => `${k.code} ${k.title}`).join(' ')} ${(group(c.group)?.classes ?? []).map((k) => k.code).join(' ')}`.toLowerCase()}
    class="group flex flex-col bg-white border border-line rounded-xl p-6 shadow-sm hover:border-accent hover:shadow-md transition-all">
   <span class="font-mono-crs text-[11px] uppercase tracking-widest text-accent font-semibold mb-2">{category(c.category)?.title}</span>
   <h3 class="font-disp font-bold text-lg text-ink leading-snug mb-2">{c.navTitle}</h3>

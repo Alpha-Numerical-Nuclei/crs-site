@@ -1,6 +1,7 @@
 {
   "name": "CRS Training Services",
   "useOriginalCopy": false,
+  "showDraftNotes": true,
   "phone": "01594 563 820",
   "phoneHref": "tel:+441594563820",
   "address": [
@@ -54,12 +55,110 @@
         {
           "path": "forklift-training-courses/counterbalance",
           "title": "Counterbalance",
-          "blurb": "The most common forklift. Novice, experienced, refresher and conversion courses at our Lydney centre."
+          "blurb": "The most common lift truck in industry. Pedestrian and rider trucks from 5000kg to over 15000kg, for novice, experienced, refresher and conversion candidates.",
+          "image": "counterbalance",
+          "classes": [
+            {
+              "code": "A3",
+              "title": "Pedestrian Counterbalance Lift Truck"
+            },
+            {
+              "code": "B1",
+              "title": "Counterbalance Lift Truck (Up to and Including 5000kg)",
+              "body": "The counterbalance truck is the most common lift truck in industry, used for loading vehicles, moving pallets and stacking in warehouses, factories and yards. This course trains operators to handle trucks up to and including 5000kg capacity safely and confidently.",
+              "covers": "pre-use checks, understanding load centres and capacity plates, stability, picking up, travelling with and stacking loads, loading and unloading vehicles, working at height, and safe operation around pedestrians and other vehicles."
+            },
+            {
+              "code": "B2",
+              "title": "Counterbalance Lift Truck (Up to and Including 15000kg)",
+              "body": "Heavier counterbalance trucks handle large, dense loads such as machinery, steel and bulk materials. This course trains operators to work safely with trucks up to and including 15000kg, where load weight and stability need extra care.",
+              "covers": "pre-use checks, capacity plates and load centres, stability with heavy and awkward loads, safe travel and braking, stacking and de-stacking, loading and unloading vehicles, and working safely in busy yards and workshops."
+            },
+            {
+              "code": "B3",
+              "title": "Counterbalance Lift Truck (Over 15000kg)",
+              "body": "Trucks over 15000kg are used in heavy industry, ports and steelworks to move the heaviest loads. This course trains operators to handle these large trucks safely, with a strong focus on stability, visibility and control.",
+              "covers": "pre-use checks, capacity plates and load centres, stability and ground conditions, safe handling of very heavy loads, travel, braking and turning, loading and unloading vehicles, and managing visibility and pedestrian risk."
+            }
+          ],
+          "durations": {
+            "caption": "Course durations in hours, by candidates : trucks : instructors.",
+            "columns": [
+              "1.1.1",
+              "2.1.1",
+              "3.1.1"
+            ],
+            "rows": [
+              [
+                "Safety Refresher",
+                5,
+                6.25,
+                7.5
+              ],
+              [
+                "Experienced Operator",
+                11.25,
+                15,
+                22.5
+              ],
+              [
+                "Novice",
+                22.5,
+                30,
+                37.5
+              ]
+            ],
+            "appliesTo": "B1, B2 and B3"
+          },
+          "conversions": "Conversion courses take 1 to 2 days, depending on the truck type being converted from."
         },
         {
           "path": "forklift-training-courses/reach",
           "title": "Reach & Straddle",
-          "blurb": "Warehouse reach truck courses for every experience level."
+          "blurb": "Reach and straddle trucks for high-bay racking and narrow aisles, for novice, experienced, refresher and conversion candidates.",
+          "image": "reach",
+          "classes": [
+            {
+              "code": "D1",
+              "title": "Reach Lift Truck",
+              "body": "Reach trucks are built for high-bay racking and narrow aisles, where space is tight and precision matters. This course trains operators to use the reach mechanism and work at height safely, accurately and efficiently.",
+              "covers": "pre-use checks, understanding load centres and capacity at different heights, using the reach and tilt functions, accurate stacking and retrieval in racking, travelling and turning in narrow aisles, and safe working around pedestrians and other vehicles."
+            },
+            {
+              "code": "A7",
+              "title": "Pedestrian Reach Lift Truck"
+            }
+          ],
+          "durations": {
+            "caption": "Course durations in hours, by candidates : trucks : instructors.",
+            "columns": [
+              "1.1.1",
+              "2.1.1",
+              "3.1.1"
+            ],
+            "rows": [
+              [
+                "Safety Refresher",
+                5,
+                6.25,
+                7.5
+              ],
+              [
+                "Experienced Operator",
+                11.25,
+                15,
+                22.5
+              ],
+              [
+                "Novice",
+                22.5,
+                30,
+                37.5
+              ]
+            ],
+            "appliesTo": "D1"
+          },
+          "conversions": "Conversion courses take 1 to 2 days, depending on the truck type being converted from."
         },
         {
           "path": null,
@@ -78,6 +177,11 @@
           "path": "operator-training/mechanical-lifting",
           "title": "Lifting & Crane",
           "blurb": "MEWPs (scissor lifts and cherry pickers), overhead cranes and lorry loaders (HIAB)."
+        },
+        {
+          "path": "operator-training/plant",
+          "title": "Plant",
+          "blurb": "Loading shovel and 360 excavator training for construction, quarry and yard operators."
         },
         {
           "path": "operator-training/driving",
@@ -177,13 +281,20 @@
         {
           "title": "Warehouse Trucks",
           "items": [
-            "forklift-training-courses/very-narrow-aisle"
+            "forklift-training-courses/very-narrow-aisle",
+            "forklift-training-courses/order-picker",
+            "forklift-training-courses/pallet-trucks",
+            "forklift-training-courses/sideloader",
+            "forklift-training-courses/multi-directional"
           ]
         },
         {
           "title": "Specialist Trucks",
           "items": [
-            "forklift-training-courses/telehandler-courses"
+            "forklift-training-courses/telehandler-courses",
+            "forklift-training-courses/container-handler",
+            "forklift-training-courses/pivot-steer",
+            "forklift-training-courses/truck-mounted-forklift"
           ]
         }
       ]
@@ -205,6 +316,21 @@
       ]
     },
     {
+      "title": "Plant",
+      "label": "Plant",
+      "path": "operator-training/plant",
+      "blurb": "Loading shovel and 360 excavator training.",
+      "columns": [
+        {
+          "title": "Plant",
+          "items": [
+            "operator-training/plant/loading-shovel",
+            "operator-training/plant/excavator"
+          ]
+        }
+      ]
+    },
+    {
       "title": "Other Courses",
       "label": "Other Courses",
       "path": "operator-training",
@@ -214,6 +340,7 @@
           "title": "Driving & Vehicles",
           "items": [
             "operator-training/driving/tow-tractor",
+            "operator-training/driving/yard-shunter",
             "operator-training/driving/trailer-caravan-be-towing",
             "operator-training/driving/quad-bike-training-course",
             "operator-training/driving/driver-assessment",
@@ -224,7 +351,9 @@
           "title": "Site Safety",
           "items": [
             "operator-training/driving/banksman",
-            "operator-training/abrasive-wheel-safety-training"
+            "operator-training/mechanical-lifting/slinger-signaller",
+            "operator-training/abrasive-wheel-safety-training",
+            "operator-training/health-safety-training/ladder-safety"
           ]
         },
         {
