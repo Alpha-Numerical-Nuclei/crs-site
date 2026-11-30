@@ -65,8 +65,8 @@ const cats = [
   </dialog>
 
   {showChatButton && (
-    <button type="button" id="cc-chat" class="fixed right-4 bottom-[68px] sm:bottom-5 z-50 inline-flex items-center gap-2 min-h-13 pl-4 pr-5 rounded-full bg-brand text-white font-bold shadow-xl hover:bg-accent-hover cursor-pointer" aria-haspopup="dialog">
-      <MessageCircle className="w-5 h-5" aria-hidden="true" />Chat with us
+    <button type="button" id="cc-chat" class="fixed right-4 bottom-[68px] sm:bottom-5 z-50 inline-flex items-center justify-center gap-2 min-w-13 min-h-13 sm:pl-4 sm:pr-5 rounded-full bg-brand text-white font-bold shadow-xl hover:bg-accent-hover cursor-pointer" aria-haspopup="dialog">
+      <MessageCircle className="w-6 h-6 sm:w-5 sm:h-5" aria-hidden="true" /><span class="max-sm:sr-only">Chat with us</span>
     </button>
   )}
   {showChatButton && !chatOn && (

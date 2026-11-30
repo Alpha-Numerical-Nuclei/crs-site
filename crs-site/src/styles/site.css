@@ -55,6 +55,8 @@
     transition: block-size .3s cubic-bezier(0.2, 0.7, 0, 1), content-visibility .3s allow-discrete;
   }
   .mnav details[open]::details-content { block-size: auto; }
+  /* Floating chat button steps aside while the mobile menu is open. */
+  body:has(.mnav[data-open]) #cc-chat { display: none; }
 }
 
 /* Long-form text (FAQs, legal pages, migrated copy) */
