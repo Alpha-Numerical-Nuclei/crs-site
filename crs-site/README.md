@@ -41,7 +41,7 @@ Accessibility target is WCAG 2.2 AA: keep text contrast ≥ 4.5:1 (use the token
 ## Cookies, analytics and chat
 Nothing non-essential loads until the visitor consents (banner + settings dialog, `src/components/Consent.astro`).
 - **GA4:** put CRS's measurement ID in `site.json` → `analytics.ga4Id`. Conversions sent: `generate_lead` (booking and call-back forms), `chat_started`, `phone_click`, `begin_checkout` / `elearning_trial` (eLearning clicks).
-- **Live chat:** create a Tawk.to account (free) owned by CRS and put its property/widget IDs in `site.json` → `chat`. Until then the chat button shows a "ready to connect" note while `showDraftNotes` is on, and is hidden when it's off.
+- **Live chat (Tawk.to):** connected. Property/widget IDs are in `site.json` → `chat` (taken from the Tawk embed URL `https://embed.tawk.to/<propertyId>/<widgetId>`). Don't paste Tawk's own snippet into the layout: it would load before consent. The "Chat with us" button asks for chat consent if needed, then loads Tawk and opens it; once Tawk loads, its own bubble replaces our button. If visitors have already accepted chat cookies, Tawk loads on every page. Clear `propertyId` to switch chat off.
 - **Google Maps** (contact page) loads only on consent or when the visitor clicks "Show map".
 
 ## Forms

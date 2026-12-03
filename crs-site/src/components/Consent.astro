@@ -149,6 +149,9 @@ const cats = [
     const h = show ? `${banner.offsetHeight}px` : '';
     document.body.style.paddingBottom = h;
     document.documentElement.style.scrollPaddingBottom = h;
+    // Lift the chat button above the banner so first-time visitors can still reach it.
+    const cb = document.getElementById('cc-chat');
+    if (cb) cb.style.bottom = show ? `${banner.offsetHeight + 16}px` : '';
   }
   function save(c: Choice) {
     choice = c;

@@ -492,9 +492,9 @@
   },
   "chat": {
     "provider": "tawk",
-    "propertyId": "",
-    "widgetId": "default",
-    "_note": "Tawk.to (free) property and widget IDs from CRS's own account. Loaded only after chat consent. Empty = chat button shows a 'not connected yet' message while showDraftNotes is on, and is hidden otherwise."
+    "propertyId": "6b117d6e82bf303d16b97482",
+    "widgetId": "1k8u53uij",
+    "_note": "Tawk.to property and widget IDs (from the embed URL https://embed.tawk.to/<propertyId>/<widgetId>). Loaded only after chat consent. Empty propertyId = chat off (button shows a 'not connected yet' message while showDraftNotes is on, and is hidden otherwise)."
   },
   "map": {
     "embedUrl": "https://www.google.com/maps?q=Princess+Royal+Industrial+Estate,+Whitecroft+Road,+Bream,+GL15+4SU&output=embed",
