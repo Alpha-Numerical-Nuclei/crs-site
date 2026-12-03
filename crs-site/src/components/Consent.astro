@@ -67,6 +67,7 @@ const cats = [
   {showChatButton && (
     <button type="button" id="cc-chat" class="fixed right-4 bottom-[68px] sm:bottom-5 z-50 inline-flex items-center justify-center gap-2 min-w-13 min-h-13 sm:pl-4 sm:pr-5 rounded-full bg-brand text-white font-bold shadow-xl hover:bg-accent-hover cursor-pointer" aria-haspopup="dialog">
       <MessageCircle className="w-6 h-6 sm:w-5 sm:h-5" aria-hidden="true" /><span class="max-sm:sr-only">Chat with us</span>
+      <span id="cc-chat-unread" hidden aria-hidden="true" class="absolute -top-1 -right-1 min-w-6 h-6 px-1.5 grid place-items-center rounded-full bg-cta text-cta-ink text-xs font-extrabold ring-2 ring-white"></span>
     </button>
   )}
   {showChatButton && !chatOn && (
@@ -108,14 +109,38 @@ const cats = [
   const track = (name: string, params: Record<string, unknown> = {}) => { if (gaLoaded && w.gtag) w.gtag('event', name, params); };
 
   let chatLoaded = false;
+  let chatWanted = false; // clicked before Tawk finished loading: open it once ready
+  function openChat() {
+    const T = w.Tawk_API;
+    if (!T?.maximize) { chatWanted = true; return; }
+    chatWanted = false;
+    T.showWidget(); T.maximize();
+    document.getElementById('cc-chat')?.setAttribute('hidden', '');
+  }
   function loadChat(open = false) {
     if (!chatProperty || chatProvider !== 'tawk') return;
-    if (chatLoaded) { if (open) w.Tawk_API?.maximize?.(); return; }
+    if (chatLoaded) { if (open) openChat(); return; }
     chatLoaded = true;
     w.Tawk_API = w.Tawk_API || {};
     w.Tawk_LoadStart = new Date();
-    w.Tawk_API.onLoad = () => { document.getElementById('cc-chat')?.setAttribute('hidden', ''); if (open) w.Tawk_API.maximize(); };
-    w.Tawk_API.onChatStarted = () => document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'chat' } }));
+    // Our "Chat with us" button is the only launcher: Tawk's own bubble stays hidden and its
+    // window shows only while open. Closing it hides Tawk again and brings our button back.
+    const T = w.Tawk_API;
+    const btn = document.getElementById('cc-chat');
+    if (open) chatWanted = true;
+    T.onBeforeLoad = () => { if (!chatWanted) T.hideWidget?.(); };
+    T.onLoad = () => { if (chatWanted || T.isChatMaximized?.()) openChat(); else T.hideWidget(); };
+    T.onChatMaximized = () => { if (btn) btn.hidden = true; };
+    T.onChatMinimized = () => { T.hideWidget(); if (btn) btn.hidden = false; };
+    // Tawk's bubble would show unread replies; with it hidden, show the count on our button.
+    T.onUnreadCountChanged = (n: number) => {
+      const badge = document.getElementById('cc-chat-unread');
+      if (!badge) return;
+      badge.textContent = n > 9 ? '9+' : String(n);
+      badge.hidden = !n;
+      btn?.setAttribute('aria-label', n ? `Chat with us (${n} unread)` : 'Chat with us');
+    };
+    T.onChatStarted = () => document.dispatchEvent(new CustomEvent('crs:conversion', { detail: { type: 'chat' } }));
     const s = document.createElement('script');
     s.async = true; s.src = `https://embed.tawk.to/${encodeURIComponent(chatProperty)}/${encodeURIComponent(chatWidget || 'default')}`;
     s.charset = 'UTF-8'; s.setAttribute('crossorigin', '*');
